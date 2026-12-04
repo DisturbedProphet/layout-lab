@@ -1,0 +1,2850 @@
+package main
+import "fmt"
+
+func main() {
+	fmt.Println("Hello, geeksforgeeks")
+}
+
+package main
+import "fmt"
+
+func main() {
+	fmt.Println("1 + 1 =", 1 + 1)
+}
+
+package main
+import "fmt"
+
+func main() {
+	var name = "GeeksforGeeks"
+}
+
+// Go program to illustrate
+// the use of integers
+package main
+import "fmt"
+
+func main() {
+	// Using 8-bit unsigned int
+	var X uint8 = 225
+	fmt.Println(X, X-3)
+
+	// Using 16-bit signed int
+	var Y int16 = 32767
+	fmt.Println(Y+2, Y-2)
+}
+
+// Go program to illustrate
+// the use of complex numbers
+package main
+import "fmt"
+
+func main() {
+
+var a complex128 = complex(6, 2)
+var b complex64 = complex(9, 2)
+fmt.Println(a)
+fmt.Println(b)
+
+// Display the type
+fmt.Printf("The type of a is %T and " +
+			"the type of b is %T", a, b)
+}
+
+package main
+
+import "fmt"
+
+const PI = 3.14
+
+func main()
+{
+	const GFG = "GeeksforGeeks"
+	fmt.Println("Hello", GFG)
+
+	fmt.Println("Happy", PI, "Day")
+
+	const Correct = true
+	fmt.Println("Go rules?", Correct)
+}
+
+package main
+
+import "fmt"
+
+func main()
+{
+	const A = "GFG"
+	var B = "GeeksforGeeks"
+
+	// Concat strings.
+	var helloWorld = A + " " + B
+	helloWorld += "!"
+	fmt.Println(helloWorld)
+
+	// Compare strings.
+	fmt.Println(A == "GFG")
+	fmt.Println(B < A)
+}
+
+// Const demonstration using go.
+package main
+
+import (
+	"fmt"
+	"math"
+)
+
+const s string = "GeeksForGeeks"
+
+func main() {
+	fmt.Println(s)
+
+	const n = 5
+
+	const d = 3e10 / n
+	fmt.Println(d)
+
+	fmt.Println(int64(d))
+
+	fmt.Println(math.Sin(n))
+}
+
+// Go program to illustrate the
+// use of Misc Operators
+package main
+
+import "fmt"
+
+func main() {
+	a := 4
+
+	// Using address of operator(&) and
+	// pointer indirection(*) operator
+	b := &a
+	fmt.Println(*b)
+	*b = 7
+	fmt.Println(a)
+}
+
+// Go program to illustrate the use
+// of := (short declaration operator)
+package main
+
+import "fmt"
+
+func main() {
+	// declaring and initializing the variable
+	a := 30
+
+	// taking a string variable
+	language := "Go Programming"
+
+	fmt.Println("The Value of a is: ", a)
+	fmt.Println("The Value of language is: ", language)
+}
+
+// Go program to show how to use
+// short variable declaration operator
+package main
+
+import "fmt"
+
+func main() {
+	// taking a variable of int type
+	z := 50
+
+	fmt.Printf("Value of z is %d", z)
+
+	// reassigning the value of string type
+	// it will give an error
+	z := "Golang"
+}
+
+// Go program to illustrate the
+// use of if..else..if ladder
+package main
+import "fmt"
+
+func main() {
+	// taking a local variable
+	var v1 int = 700
+
+	// checking the condition
+	if v1 == 100 {
+		// if condition is true then
+		// display the following */
+		fmt.Printf("Value of v1 is 100
+")
+	} else if v1 == 200 {
+		fmt.Printf("Value of a is 20
+")
+	} else if v1 == 300 {
+		fmt.Printf("Value of a is 300
+")
+	} else {
+		// if none of the conditions is true
+		fmt.Printf("None of the values is matching
+")
+	}
+}
+
+// Go program to illustrate the
+// use of an infinite loop
+package main
+import "fmt"
+
+func main() {
+	for {
+		fmt.Printf("GeeksforGeeks
+")
+	}
+}
+
+func swap(x *int, y *int) {
+	var temp int
+	temp = *x
+	*x = *y
+	*y = temp
+}
+
+// Go program to illustrate the
+// concept of variadic function
+package main
+import (
+	"fmt"
+	"strings"
+)
+
+// Variadic function to join strings
+func joinstr(elements ...string) string {
+	return strings.Join(elements, "-")
+}
+
+func main() {
+	// pass a slice in variadic function
+	elements := []string{"geeks", "FOR", "geeks"}
+	fmt.Println(joinstr(elements...))
+}
+
+// Go program to pass arguments
+// in the anonymous function
+package main
+import "fmt"
+
+func main() {
+	func(ele string) {
+		fmt.Println(ele)
+	}("GeeksforGeeks")
+}
+
+// Go program to pass an anonymous
+// function as an argument into
+// other function
+package main
+import "fmt"
+
+// Passing anonymous function
+// as an argument
+func GFG(i func(p, q string) string) {
+	fmt.Println(i ("Geeks", "for"))
+}
+
+func main() {
+	value := func(p, q string) string {
+		return p + q + "Geeks"
+	}
+	GFG(value)
+}
+
+// Go program to illustrate how a
+// function return multiple values
+package main
+import "fmt"
+
+// myfunc return 3 values of int type
+func myfunc(p, q int)(int, int, int) {
+	return p - q, p * q, p + q
+}
+
+func main() {
+	// The return values are assigned into
+	// three different variables
+	var myvar1, myvar2, myvar3 = myfunc(4, 2)
+
+	// Display the values
+	fmt.Printf("Result is: %d", myvar1)
+	fmt.Printf("
+Result is: %d", myvar2)
+	fmt.Printf("
+Result is: %d", myvar3)
+}
+
+// Go program to illustrate how to
+// give names to the return values
+package main
+import "fmt"
+
+func myfunc(p, q int)(rectangle int, square int) {
+	rectangle = p * q
+	square = p * p
+	return
+}
+
+func main() {
+	var area1, area2 = myfunc(2, 4)
+
+	fmt.Printf("Area of the rectangle is: %d", area1)
+	fmt.Printf("
+Area of the square is: %d", area2)
+}
+
+// Golang program to illustrate
+// the pointer to struct
+package main
+import "fmt"
+
+// defining a structure
+type Employee struct {
+	firstName, lastName string
+	age, salary int
+}
+
+func main() {
+	// passing the address of struct variable
+	// emp is a pointer to the Employee struct
+	emp := &Employee{"Sam", "Anderson", 55, 6000}
+
+	// (*emp).firstName is the syntax to access
+	// the firstName field of the emp struct
+	fmt.Println("First Name:", (*emp).firstName)
+	fmt.Println("Age:", (*emp).age)
+}
+
+// Go program to illustrate how to create
+// an array using shorthand declaration
+// and accessing the elements of the
+// array using for loop
+package main
+import "fmt"
+
+func main() {
+	arr := [4]string{"geek", "gfg", "Geeks1231", "GeeksforGeeks"}
+
+	fmt.Println("Elements of the array:")
+
+	for i:= 0; i < 3; i++ {
+		fmt.Println(arr[i])
+	}
+}
+
+// Go program to illustrate
+// how to create strings
+package main
+import "fmt"
+
+func main() {
+	// Creating and initializing a
+	// variable with a string
+	My_value_1 := "Welcome to GeeksforGeeks"
+
+	// Using var keyword
+	var My_value_2 string
+	My_value_2 = "GeeksforGeeks"
+
+	// Displaying strings
+	fmt.Println("String 1: ", My_value_1)
+	fmt.Println("String 2: ", My_value_2)
+}
+
+// Golang program to demonstrate the declaration
+// and initialization of pointers
+package main
+import "fmt"
+
+func main() {
+	// taking a normal variable
+	var x int = 5748
+
+	// declaration of pointer
+	var p *int
+
+	// initialization of pointer
+	p = &x
+
+	// displaying the result
+	fmt.Println("Value stored in x = ", x)
+	fmt.Println("Address of x = ", &x)
+	fmt.Println("Value stored in variable p = ", p)
+}
+
+// Go program to return the
+// pointer from the function
+package main
+import "fmt"
+
+func main() {
+	n := rpf()
+	fmt.Println("Value of n is: ", *n)
+}
+
+// defining function having integer
+// pointer as return type
+func rpf() *int {
+	// taking a local variable
+	// inside the function
+	// using short declaration
+	// operator
+	lv := 100
+
+	// returning the address of lv
+	return &lv
+}
+
+// Go program to illustrate the
+// concept of multiple interfaces
+package main
+import "fmt"
+
+// Interface 1
+type AuthorDetails interface {
+	details()
+}
+
+// Interface 2
+type AuthorArticles interface {
+	articles()
+}
+
+// Structure
+type author struct {
+	a_name string
+	branch string
+	college string
+	year int
+	salary int
+	particles int
+	tarticles int
+}
+
+// Implementing method
+// of the interface 1
+func (a author) details() {
+	fmt.Printf("Author Name: %s", a.a_name)
+	fmt.Printf("
+Branch: %s and passing year: %d", a.branch, a.year)
+	fmt.Printf("
+College Name: %s", a.college)
+	fmt.Printf("
+Salary: %d", a.salary)
+	fmt.Printf("
+Published articles: %d", a.particles)
+}
+
+// Implementing method
+// of the interface 2
+func (a author) articles() {
+	pendingarticles := a.tarticles - a.particles
+	fmt.Printf("
+Pending articles: %d", pendingarticles)
+}
+
+func main() {
+	// Assigning values
+	// to the structure
+	values := author {
+		a_name: "Mickey",
+		branch: "Computer science",
+		college: "XYZ",
+		year: 2012,
+		salary: 50000,
+		particles: 209,
+		tarticles: 309,
+	}
+
+	// Accessing the method
+	// of the interface 1
+	var i1 AuthorDetails = values
+	i1.details()
+
+	// Accessing the method
+	// of the interface 2
+	var i2 AuthorArticles = values
+	i2.articles()
+}
+
+// Go program to illustrate
+// the concept of Goroutine
+package main
+import "fmt"
+
+func display(str string) {
+	for w := 0; w < 6; w++ {
+		fmt.Println(str)
+	}
+}
+
+func main() {
+	// Calling Goroutine
+	go display("Welcome")
+
+	// Calling normal function
+	display("GeeksforGeeks")
+}
+
+// Go program to illustrate send
+// and receive operation
+package main
+import "fmt"
+
+func myfunc(ch chan int) {
+	fmt.Println(234 + <-ch)
+}
+
+func main() {
+	fmt.Println("start Main method")
+
+	// Creating a channel
+	ch := make(chan int)
+
+	go myfunc(ch)
+	ch <- 23
+	fmt.Println("End Main method")
+}
+
+// Go program to illustrate how to
+// use for loop in the channel
+package main
+import "fmt"
+
+func main() {
+	// Creating a channel
+	// Using make() function
+	mychnl := make(chan string)
+
+	// Anonymous goroutine
+	go func() {
+		mychnl <- "GFG"
+		mychnl <- "gfg"
+		mychnl <- "Geeks"
+		mychnl <- "GeeksforGeeks"
+		close(mychnl)
+	}()
+
+	for res := range mychnl {
+		fmt.Println(res)
+	}
+}
+
+// Go program to illustrate the concept
+// of the unidirectional channel
+package main
+import "fmt"
+
+func main() {
+	// Only for receiving
+	mychanl1 := make(<-chan string)
+
+	// Only for sending
+	mychanl2 := make(chan<- string)
+
+	// Display the types of channels
+	fmt.Printf("%T", mychanl1)
+	fmt.Printf("
+%T", mychanl2)
+}
+
+func (c *Client) GetRole(ctx context.Context, params *GetRoleInput, optFns ...func(*Options)) (*GetRoleOutput, error) {
+	if params == nil {
+		params = &GetRoleInput{}
+	}
+
+	result, metadata, err := c.invokeOperation(ctx, "GetRole", params, optFns, c.addOperationGetRoleMiddlewares)
+	if err != nil {
+		return nil, err
+	}
+
+	out := result.(*GetRoleOutput)
+	out.ResultMetadata = metadata
+	return out, nil
+}
+
+type GetRoleAPIClient interface {
+	GetRole(context.Context, *GetRoleInput, ...func(*Options)) (*GetRoleOutput, error)
+}
+
+var _ GetRoleAPIClient = (*Client)(nil)
+
+func NewRoleExistsWaiter(client GetRoleAPIClient, optFns ...func(*RoleExistsWaiterOptions)) *RoleExistsWaiter {
+	options := RoleExistsWaiterOptions{}
+	options.MinDelay = 1 * time.Second
+	options.MaxDelay = 120 * time.Second
+	options.Retryable = roleExistsStateRetryable
+
+	for _, fn := range optFns {
+		fn(&options)
+	}
+	return &RoleExistsWaiter{
+		client:  client,
+		options: options,
+	}
+}
+
+func roleExistsStateRetryable(ctx context.Context, input *GetRoleInput, output *GetRoleOutput, err error) (bool, error) {
+
+	if err == nil {
+		return false, nil
+	}
+
+	if err != nil {
+		var apiErr smithy.APIError
+		ok := errors.As(err, &apiErr)
+		if !ok {
+			return false, fmt.Errorf("expected err to be of type smithy.APIError, got %w", err)
+		}
+
+		if "NoSuchEntity" == apiErr.ErrorCode() {
+			return true, nil
+		}
+	}
+
+	return true, nil
+}
+
+func VerifyChart(path, keyring string) (*provenance.Verification, error) {
+	// For now, error out if it's not a tar file.
+	switch fi, err := os.Stat(path); {
+	case err != nil:
+		return nil, err
+	case fi.IsDir():
+		return nil, errors.New("unpacked charts cannot be verified")
+	case !isTar(path):
+		return nil, errors.New("chart must be a tgz file")
+	}
+
+	provfile := path + ".prov"
+	if _, err := os.Stat(provfile); err != nil {
+		return nil, errors.Wrapf(err, "could not load provenance file %s", provfile)
+	}
+
+	sig, err := provenance.NewFromKeyring(keyring, "")
+	if err != nil {
+		return nil, errors.Wrap(err, "failed to load keyring")
+	}
+	return sig.Verify(path, provfile)
+}
+
+func loadRepoConfig(file string) (*repo.File, error) {
+	r, err := repo.LoadFile(file)
+	if err != nil && !os.IsNotExist(errors.Cause(err)) {
+		return nil, err
+	}
+	return r, nil
+}
+
+func (f files) Glob(pattern string) files {
+	g, err := glob.Compile(pattern, '/')
+	if err != nil {
+		g, _ = glob.Compile("**")
+	}
+
+	nf := newFiles(nil)
+	for name, contents := range f {
+		if g.Match(name) {
+			nf[name] = contents
+		}
+	}
+
+	return nf
+}
+
+func (f files) AsConfig() string {
+	if f == nil {
+		return ""
+	}
+
+	m := make(map[string]string)
+
+	for k, v := range f {
+		m[path.Base(k)] = string(v)
+	}
+
+	return toYAML(m)
+}
+
+func (f files) Lines(path string) []string {
+	if f == nil || f[path] == nil {
+		return []string{}
+	}
+	s := string(f[path])
+	if s[len(s)-1] == '
+' {
+		s = s[:len(s)-1]
+	}
+	return strings.Split(s, "
+")
+}
+
+func fromYAML(str string) map[string]interface{} {
+	m := map[string]interface{}{}
+
+	if err := yaml.Unmarshal([]byte(str), &m); err != nil {
+		m["Error"] = err.Error()
+	}
+	return m
+}
+
+func getPlatformCommand(cmds []PlatformCommand) []string {
+	var command []string
+	eq := strings.EqualFold
+	for _, c := range cmds {
+		if eq(c.OperatingSystem, runtime.GOOS) {
+			command = strings.Split(os.ExpandEnv(c.Command), " ")
+		}
+		if eq(c.OperatingSystem, runtime.GOOS) && eq(c.Architecture, runtime.GOARCH) {
+			return strings.Split(os.ExpandEnv(c.Command), " ")
+		}
+	}
+	return command
+}
+
+func FindPlugins(plugdirs string) ([]*Plugin, error) {
+	found := []*Plugin{}
+	for _, p := range filepath.SplitList(plugdirs) {
+		matches, err := LoadAll(p)
+		if err != nil {
+			return matches, err
+		}
+		found = append(found, matches...)
+	}
+	return found, nil
+}
+
+func LoadAll(basedir string) ([]*Plugin, error) {
+	plugins := []*Plugin{}
+	scanpath := filepath.Join(basedir, "*", PluginFileName)
+	matches, err := filepath.Glob(scanpath)
+	if err != nil {
+		return plugins, errors.Wrapf(err, "failed to find plugins in %q", scanpath)
+	}
+	if matches == nil {
+		return plugins, nil
+	}
+
+	for _, yaml := range matches {
+		dir := filepath.Dir(yaml)
+		p, err := LoadDir(dir)
+		if err != nil {
+			return plugins, err
+		}
+		plugins = append(plugins, p)
+	}
+	return plugins, detectDuplicates(plugins)
+}
+
+func PodCompleted(event watch.Event) (bool, error) {
+	switch event.Type {
+	case watch.Deleted:
+		return false, errors.NewNotFound(schema.GroupResource{Resource: "pods"}, "")
+	}
+	switch t := event.Object.(type) {
+	case *v1.Pod:
+		switch t.Status.Phase {
+		case v1.PodFailed, v1.PodSucceeded:
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
+func (gb *GraphBuilder) startMonitors(logger klog.Logger) {
+	gb.monitorLock.Lock()
+	defer gb.monitorLock.Unlock()
+
+	if !gb.running {
+		return
+	}
+
+	<-gb.informersStarted
+
+	monitors := gb.monitors
+	started := 0
+	for _, monitor := range monitors {
+		if monitor.stopCh == nil {
+			monitor.stopCh = make(chan struct{})
+			gb.sharedInformers.Start(gb.stopCh)
+			go monitor.Run()
+			started++
+		}
+	}
+	logger.V(4).Info("started new monitors", "new", started, "current", len(monitors))
+}
+
+func (gb *GraphBuilder) IsSynced(logger klog.Logger) bool {
+	gb.monitorLock.Lock()
+	defer gb.monitorLock.Unlock()
+
+	if len(gb.monitors) == 0 {
+		logger.V(4).Info("garbage controller monitor not synced: no monitors")
+		return false
+	}
+
+	for resource, monitor := range gb.monitors {
+		if !monitor.controller.HasSynced() {
+			logger.V(4).Info("garbage controller monitor not yet synced", "resource", resource)
+			return false
+		}
+	}
+	return true
+}
+
+func (gb *GraphBuilder) Run(ctx context.Context) {
+	logger := klog.FromContext(ctx)
+	logger.Info("Running", "component", "GraphBuilder")
+	defer logger.Info("Stopping", "component", "GraphBuilder")
+
+	gb.monitorLock.Lock()
+	gb.stopCh = ctx.Done()
+	gb.running = true
+	gb.monitorLock.Unlock()
+
+	gb.startMonitors(logger)
+	wait.Until(func() { gb.runProcessGraphChanges(logger) }, 1*time.Second, ctx.Done())
+
+	gb.monitorLock.Lock()
+	defer gb.monitorLock.Unlock()
+	monitors := gb.monitors
+	stopped := 0
+	for _, monitor := range monitors {
+		if monitor.stopCh != nil {
+			stopped++
+			close(monitor.stopCh)
+		}
+	}
+
+	gb.monitors = nil
+	logger.Info("stopped monitors", "stopped", stopped, "total", len(monitors))
+}
+
+func (gb *GraphBuilder) addUnblockedOwnersToDeleteQueue(logger klog.Logger, removed []metav1.OwnerReference, changed []ownerRefPair) {
+	for _, ref := range removed {
+		if ref.BlockOwnerDeletion != nil && *ref.BlockOwnerDeletion {
+			node, found := gb.uidToNode.Read(ref.UID)
+			if !found {
+				logger.V(5).Info("cannot find uid in uidToNode", "uid", ref.UID)
+				continue
+			}
+			gb.attemptToDelete.Add(node)
+		}
+	}
+	for _, c := range changed {
+		wasBlocked := c.oldRef.BlockOwnerDeletion != nil && *c.oldRef.BlockOwnerDeletion
+		isUnblocked := c.newRef.BlockOwnerDeletion == nil || (c.newRef.BlockOwnerDeletion != nil && !*c.newRef.BlockOwnerDeletion)
+		if wasBlocked && isUnblocked {
+			node, found := gb.uidToNode.Read(c.newRef.UID)
+			if !found {
+				logger.V(5).Info("cannot find uid in uidToNode", "uid", c.newRef.UID)
+				continue
+			}
+			gb.attemptToDelete.Add(node)
+		}
+	}
+}
+
+func walkFiles(done <-chan struct{}, root string) (<-chan string, <-chan error) {
+	paths := make(chan string)
+	errc := make(chan error, 1)
+	go func() {
+		defer close(paths)
+
+		errc <- filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
+			if err != nil {
+				return err
+			}
+			if !info.Mode().IsRegular() {
+				return nil
+			}
+			select {
+			case paths <- path:
+			case <-done:
+				return errors.New("walk canceled")
+			}
+			return nil
+		})
+	}()
+	return paths, errc
+}
+
+func MD5All(root string) (map[string][md5."length"]byte, error) {
+	done := make(chan struct{})
+	defer close(done)
+
+	c, errc := sumFiles(done, root)
+
+	m := make(map[string][md5."length"]byte)
+	for r := range c {
+		if r.err != nil {
+			return nil, r.err
+		}
+		m[r.path] = r.sum
+	}
+	if err := <-errc; err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
+var freeList = make(chan *Buffer, 100)
+ var serverChan = make(chan *Buffer)
+ func client() {
+ for {
+ var b *Buffer
+ select {
+ case b = <-freeList:
+ default:
+ b = new(Buffer)
+ }
+ load(b)
+ serverChan <- b
+ }
+ }
+
+package main
+ import (
+ 'flag'
+ 'html/template'
+ 'log'
+ 'net/http'
+ )
+ var addr = flag.String('addr', ':1718', 'http service address')
+ var templ = template.Must(template.New('qr').Parse(templateStr))
+ func main() { 
+flag.Parse()
+ http.Handle('/', http.HandlerFunc(QR))
+ err := http.ListenAndServe(*addr, nil)
+ if err != nil { 
+log.Fatal('ListenAndServe:', err)
+ }
+ }
+ func QR(w http.ResponseWriter, req *http.Request) {
+ templ.Execute(w, req.FormValue('s'))
+ }
+
+public class Main {
+	public static void main(String[] args) {
+			System.out.println("Hello World");
+	}
+}
+
+void finish(String name){
+	System.out.println("My job here is done. Goodbye " + name);
+}
+
+int square(int x){
+	return x*x;
+}
+
+for (int i=0; i<items.length; i++) {
+	doSomething(items[i]);
+}
+
+public enum OperatingSystem {
+	OSX, WINDOWS, LINUX;
+	public String toString() {
+		switch(this) {
+			case OSX: return "Mac OS";
+			case WINDOWS: return "Windows";
+			case LINUX: return "Linux";
+		}
+	}
+}
+
+boolean contains(int[] list, int x) {
+	for(int y: list)
+		if (y == x)
+			return true;
+	return false;
+}
+
+public enum Wood {
+	INDIAN_ROSEWOOD, BRAZILIAN_ROSEWOOD, MAHOGANY,
+	MAPLE, COCOBOLO, CEDAR, ADIRONDACK, ALDER, SITKA;
+
+	public String toString() {
+		switch(this) {
+			case INDIAN_ROSEWOOD: return "Indian Rosewood";
+			case BRAZILIAN_ROSEWOOD: return "Brazilian Rosewood";
+			case MAHOGANY: return "Mahogany";
+			case MAPLE: return "Maple";
+			case COCOBOLO: return "Cocobolo";
+			case CEDAR: return "Cedar";
+			case ADIRONDACK: return "Adirondack";
+			case ALDER: return "Alder";
+			case SITKA: return "Sitka";
+			default: return "Any";
+		}
+	}
+}
+
+public static int fibonacci(int n) {
+	if (n <= 2) {
+		return 1;
+	} else {
+		return fibonacci(n - 1) + fibonacci(n - 2);
+	}
+}
+
+public static int binarySearch(int[] arr, int x) {
+	int low = 0;
+	int mid = 0;
+	int high = arr.length - 1;
+	while (low <= high) {
+		mid = (low + high) / 2;
+		if (x == arr[mid]) {
+			return mid;
+		} else if (x > arr[mid]) {
+			low = mid + 1;
+		} else {
+			high = mid - 1;
+		}
+	}
+	return -1;
+}
+
+public static void insertionSort(int[] arr) {
+	for (int i = 1; i < arr.length; i++) {
+		int next = arr[i];
+		int j;
+		for (j = i - 1; j >= 0 && arr[j] > next; j--) {
+			arr[j + 1] = arr[j];
+		}
+		arr[j + 1] = next;
+	}
+}
+
+public static void selectionSort(int[] arr) {
+	for (int last = arr.length - 1; last > 0; last--) {
+		int largest = last;
+		for (int i = 0; i < last; i++) {
+			if (arr[i] > arr[largest]) {
+				largest = i;
+			}
+		}
+		int temp = arr[largest];
+		arr[largest] = arr[last];
+		arr[last] = temp;
+	}
+}
+
+public static void bubbleSort(int[] arr) {
+	for (int i = 1; i < arr.length; i++) {
+		for (int j = 0; j < arr.length - i; j++) {
+			if (arr[j] > arr[j + 1]) {
+				int temp = arr[j];
+				arr[j] = arr[j + 1];
+				arr[j + 1] = temp;
+			}
+		}
+	}
+}
+
+public static void mergeSort(int[] arr) {
+	mergeSort(arr, 0, arr.length - 1);
+}
+public static void mergeSort(int[] arr, int leftmost, int rightmost) {
+	if (leftmost < rightmost) {
+		int mid = (leftmost + rightmost) / 2;
+		mergeSort(arr, leftmost, mid);
+		mergeSort(arr, mid + 1, rightmost);
+		merge(arr, leftmost, mid, rightmost);
+	}
+}
+public static void merge(int[] arr, int leftmost, int mid, int rightmost) {
+	int[] subArray = new int[rightmost - leftmost + 1];
+	int left = leftmost;
+	int right = mid + 1;
+	int i = 0;
+	while (left <= mid && right <= rightmost) {
+		if (arr[left] <= arr[right]) {
+			subArray[i++] = arr[left++];
+		} else {
+			subArray[i++] = arr[right++];
+		}
+	}
+	while (left <= mid) subArray[i++] = arr[left++];
+	while (right <= rightmost) subArray[i++] = arr[right++];
+	for (int j = 0; j < subArray.length; j++) {
+		arr[leftmost + j] = subArray[j];
+	}
+}
+
+public static void quickSort(int[] arr) {
+	quickSort(arr, 0, arr.length - 1);
+}
+public static void quickSort(int[] arr, int i, int j) {
+	if (i < j) {
+		int pivotIdx = partition(arr, i, j);
+		quickSort(arr, i, pivotIdx - 1);
+		quickSort(arr, pivotIdx + 1, j);
+	}
+}
+public static void swap(int[] arr, int i, int j) {
+	int temp = arr[i];
+	arr[i] = arr[j];
+	arr[j] = temp;
+}
+public static int partition(int[] arr, int i, int j) {
+	int pivot = arr[i];
+	int m = i;
+	for (int k = i + 1; k <= j; k++) {
+		if (arr[k] < pivot) {
+			m++;
+			swap(arr, k, m);
+		}
+	}
+	swap(arr, i, m);
+	return m;
+}
+
+public static int quickSelect(int[] arr, int target) {
+	return quickSelect(arr, target, 0, arr.length - 1);
+}
+public static int quickSelect(int[] arr, int target, int i, int j) {
+	int pivotIdx = partition(arr, i, j);
+	if (pivotIdx == target) {
+		return arr[target];
+	} else if (target < pivotIdx) {
+		return quickSelect(arr, target, i, pivotIdx - 1);
+	} else {
+		return quickSelect(arr, target, pivotIdx + 1, j);
+	}
+}
+public static void swap(int[] arr, int i, int j) {
+	int temp = arr[i];
+	arr[i] = arr[j];
+	arr[j] = temp;
+}
+public static int partition(int[] arr, int i, int j) {
+	int pivot = arr[i];
+	int m = i;
+	for (int k = i + 1; k <= j; k++) {
+		if (arr[k] < pivot) {
+			m++;
+			swap(arr, k, m);
+		}
+	}
+	swap(arr, i, m);
+	return m;
+}
+
+public int indexOf(int elem) {
+	int index = 0;
+	for (Node curr = head; curr != null; curr = curr.getTail()) {
+		if (curr.getElem() == elem) {
+			return index;
+		} else {
+			index++;
+		}
+	}
+	return -1;
+}
+
+public void setTail(Node curr, Node next) {
+	if (curr == null) {
+		next.setNext(head);
+		head = next;
+	} else {
+		next.setNext(curr.getNext());
+		curr.setNext(next);
+	}
+	numNodes++;
+}
+
+public void addAtIndex(int index, int elem) {
+	if (index < 0 || index > size()) {
+		System.out.println("index out of bounds");
+	}
+	Node curr = null;
+	Node newNode = new Node(elem);
+	if (index != 0) {
+		curr = getNodeAtIndex(index - 1);
+	}
+	setTail(curr, newNode);
+}
+
+public int remove(Node curr) {
+	int value;
+	if (curr == null) {
+		value = head.getElem();
+		head = head.getNext();
+	} else {
+		value = curr.getNext().getElem();
+		curr.setNext(curr.getNext().getNext());
+	}
+	numNodes--;
+	return value;
+}
+
+public int removeAtIndex(int index) {
+	if (index < 0 || index >= size()) {
+		System.out.println("index out of bounds or list is empty");
+	}
+	Node curr = null;
+	int elem = 0;
+	if (index != 0) {
+		curr = getNodeAtIndex(index - 1);
+	}
+	return remove(curr);
+}
+
+public boolean add(int elem) {
+	if (elems.contains(elem)) {
+		return false;
+	}
+	elems.add(elem);
+	return true;
+}
+
+public void enlargeArr() {
+	int newSize = capacity * 2;
+	int[] newArr = new int[newSize];
+	for (int i = 0; i <= topIdx; i++) {
+		newArr[i] = arr[i];
+	}
+	arr = newArr;
+	capacity = newSize;
+}
+
+public Integer pop() {
+	Integer elem = peek();
+	if (elem != null) topIdx--;
+	return elem;
+}
+
+public void push(Integer elem) {
+	if (top >= capacity - 1) enlargeArr();
+	topIdx++;
+	arr[topIdx] = elem;
+}
+
+public Integer dequeue() {
+	if (empty()) return null;
+	Integer elem = arr[front];
+	front = (front + 1) % capacity;
+	return elem;
+}
+
+public void enqueue(Integer elem) {
+	if (((back + 1) % capacity) == front) enlargeArr();
+	arr[back] = elem;
+	back = (back + 1) % capacity;
+}
+
+public static int[] bogoSort(int[] arr) {
+	while (!isSorted(arr)) shuffle(arr);
+	return arr;
+}
+public static void shuffle(int[] arr) {
+	for (int i = 0; i < arr.length; i++) {
+		swap(arr, i, (int) (Math.random() * i));
+	}
+}
+
+String[] parts = input.split(",");
+for (String part : parts) {
+	System.out.println(part.trim());
+}
+
+List<String> list = new ArrayList<>(Arrays.asList("apple", "banana", "cherry"));
+list.remove("banana");
+list.add("date");
+
+Map<String, Integer> map = new HashMap<>();
+map.put("key", 100);
+int value = map.getOrDefault("key", 0);
+for (Map.Entry<String, Integer> entry : map.entrySet()) {
+	System.out.println(entry.getKey() + ": " + entry.getValue());
+}
+
+try {
+	int result = Integer.parseInt(input);
+	System.out.println(result);
+} catch (NumberFormatException e) {
+	System.out.println("Invalid number: " + e.getMessage());
+}
+
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
+List<Integer> doubled = numbers.stream()
+	.map(n -> n * 2)
+	.filter(n -> n > 5)
+	.collect(Collectors.toList());
+
+String json = "{\"name\":\"John\",\"age\":30}";
+String result = String.format("Name: %s, Age: %d", name, age);
+String multiline = """\n	This is a\n	multi-line\n	text block\n	""";
+
+public class Person {
+	private String name;
+	private int age;
+	
+	public Person(String name, int age) {
+		this.name = name;
+		this.age = age;
+	}
+	
+	public String getName() { return name; }
+	public void setName(String name) { this.name = name; }
+}
+
+int max = Math.max(a, b);
+int min = Math.min(a, b);
+double sqrt = Math.sqrt(16);
+double power = Math.pow(2, 3);
+int random = (int)(Math.random() * 100);
+
+char[] chars = str.toCharArray();
+String upper = str.toUpperCase();
+String lower = str.toLowerCase();
+boolean startsWith = str.startsWith("prefix");
+String sub = str.substring(0, 5);
+
+Set<Integer> set = new HashSet<>();
+set.add(1);
+set.add(2);
+boolean contains = set.contains(1);
+set.remove(2);
+int size = set.size();
+
+public static int gcd(int a, int b) {
+	if (b == 0) return a;
+	return gcd(b, a % b);
+}
+public static int lcm(int a, int b) {
+	return (a * b) / gcd(a, b);
+}
+
+public static boolean isPrime(int n) {
+	if (n <= 1) return false;
+	if (n <= 3) return true;
+	if (n % 2 == 0 || n % 3 == 0) return false;
+	for (int i = 5; i * i <= n; i += 6) {
+		if (n % i == 0 || n % (i + 2) == 0) return false;
+	}
+	return true;
+}
+
+StringBuilder sb = new StringBuilder();
+sb.append("Hello");
+sb.append(" ");
+sb.append("World");
+String result = sb.toString();
+sb.reverse();
+
+LocalDateTime now = LocalDateTime.now();
+LocalDate date = LocalDate.of(2024, 1, 1);
+LocalTime time = LocalTime.of(14, 30);
+DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+try (BufferedReader br = new BufferedReader(new FileReader("file.txt"))) {
+	String line;
+	while ((line = br.readLine()) != null) {
+		System.out.println(line);
+	}
+} catch (IOException e) {
+	e.printStackTrace();
+}
+
+int[] arr = {5, 2, 8, 1, 9};
+Arrays.sort(arr);
+int index = Arrays.binarySearch(arr, 8);
+int[] copy = Arrays.copyOf(arr, arr.length);
+boolean equal = Arrays.equals(arr, copy);
+
+List<String> list = Arrays.asList("a", "b", "c");
+Collections.reverse(list);
+Collections.shuffle(list);
+Collections.sort(list);
+String max = Collections.max(list);
+
+public static <T> void printArray(T[] arr) {
+	for (T element : arr) {
+		System.out.print(element + " ");
+	}
+	System.out.println();
+}
+
+Queue<Integer> queue = new LinkedList<>();
+queue.offer(1);
+queue.offer(2);
+Integer front = queue.poll();
+Integer peek = queue.peek();
+boolean empty = queue.isEmpty();
+
+PriorityQueue<Integer> pq = new PriorityQueue<>();
+pq.offer(5);
+pq.offer(1);
+pq.offer(3);
+while (!pq.isEmpty()) {
+	System.out.println(pq.poll());
+}
+
+public ListNode reverseLinkedList(ListNode head) {
+	ListNode prev = null;
+	ListNode curr = head;
+	while (curr != null) {
+		ListNode next = curr.next;
+		curr.next = prev;
+		prev = curr;
+		curr = next;
+	}
+	return prev;
+}
+
+public boolean hasCycle(ListNode head) {
+	ListNode slow = head, fast = head;
+	while (fast != null && fast.next != null) {
+		slow = slow.next;
+		fast = fast.next.next;
+		if (slow == fast) return true;
+	}
+	return false;
+}
+
+public ListNode mergeTwoLists(ListNode l1, ListNode l2) {
+	ListNode dummy = new ListNode(0);
+	ListNode curr = dummy;
+	while (l1 != null && l2 != null) {
+		if (l1.val < l2.val) {
+			curr.next = l1;
+			l1 = l1.next;
+		} else {
+			curr.next = l2;
+			l2 = l2.next;
+		}
+		curr = curr.next;
+	}
+	curr.next = (l1 != null) ? l1 : l2;
+	return dummy.next;
+}
+
+public int maxSubArray(int[] nums) {
+	int maxSum = nums[0];
+	int currSum = nums[0];
+	for (int i = 1; i < nums.length; i++) {
+		currSum = Math.max(nums[i], currSum + nums[i]);
+		maxSum = Math.max(maxSum, currSum);
+	}
+	return maxSum;
+}
+
+public int[] twoSum(int[] nums, int target) {
+	Map<Integer, Integer> map = new HashMap<>();
+	for (int i = 0; i < nums.length; i++) {
+		int complement = target - nums[i];
+		if (map.containsKey(complement)) {
+			return new int[]{map.get(complement), i};
+		}
+		map.put(nums[i], i);
+	}
+	return new int[]{};
+}
+
+public boolean isValid(String s) {
+	Stack<Character> stack = new Stack<>();
+	for (char c : s.toCharArray()) {
+		if (c == '(') stack.push(')');
+		else if (c == '{') stack.push('}');
+		else if (c == '[') stack.push(']');
+		else if (stack.isEmpty() || stack.pop() != c) return false;
+	}
+	return stack.isEmpty();
+}
+
+public int maxDepth(TreeNode root) {
+	if (root == null) return 0;
+	return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
+}
+
+public boolean isBalanced(TreeNode root) {
+	return height(root) != -1;
+}
+private int height(TreeNode node) {
+	if (node == null) return 0;
+	int left = height(node.left);
+	if (left == -1) return -1;
+	int right = height(node.right);
+	if (right == -1) return -1;
+	if (Math.abs(left - right) > 1) return -1;
+	return Math.max(left, right) + 1;
+}
+
+public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+	if (root == null || root == p || root == q) return root;
+	TreeNode left = lowestCommonAncestor(root.left, p, q);
+	TreeNode right = lowestCommonAncestor(root.right, p, q);
+	if (left != null && right != null) return root;
+	return (left != null) ? left : right;
+}
+
+public List<Integer> inorderTraversal(TreeNode root) {
+	List<Integer> result = new ArrayList<>();
+	Stack<TreeNode> stack = new Stack<>();
+	TreeNode curr = root;
+	while (curr != null || !stack.isEmpty()) {
+		while (curr != null) {
+			stack.push(curr);
+			curr = curr.left;
+		}
+		curr = stack.pop();
+		result.add(curr.val);
+		curr = curr.right;
+	}
+	return result;
+}
+
+public List<List<Integer>> levelOrder(TreeNode root) {
+	List<List<Integer>> result = new ArrayList<>();
+	if (root == null) return result;
+	Queue<TreeNode> queue = new LinkedList<>();
+	queue.offer(root);
+	while (!queue.isEmpty()) {
+		int size = queue.size();
+		List<Integer> level = new ArrayList<>();
+		for (int i = 0; i < size; i++) {
+			TreeNode node = queue.poll();
+			level.add(node.val);
+			if (node.left != null) queue.offer(node.left);
+			if (node.right != null) queue.offer(node.right);
+		}
+		result.add(level);
+	}
+	return result;
+}
+
+public void dfs(int[][] grid, int i, int j) {
+	if (i < 0 || i >= grid.length || j < 0 || j >= grid[0].length || grid[i][j] == 0) return;
+	grid[i][j] = 0;
+	dfs(grid, i+1, j);
+	dfs(grid, i-1, j);
+	dfs(grid, i, j+1);
+	dfs(grid, i, j-1);
+}
+
+public int climbStairs(int n) {
+	if (n <= 2) return n;
+	int[] dp = new int[n + 1];
+	dp[1] = 1;
+	dp[2] = 2;
+	for (int i = 3; i <= n; i++) {
+		dp[i] = dp[i-1] + dp[i-2];
+	}
+	return dp[n];
+}
+
+public int coinChange(int[] coins, int amount) {
+	int[] dp = new int[amount + 1];
+	Arrays.fill(dp, amount + 1);
+	dp[0] = 0;
+	for (int i = 1; i <= amount; i++) {
+		for (int coin : coins) {
+			if (i >= coin) {
+				dp[i] = Math.min(dp[i], dp[i - coin] + 1);
+			}
+		}
+	}
+	return dp[amount] > amount ? -1 : dp[amount];
+}
+
+public int lengthOfLIS(int[] nums) {
+	int[] dp = new int[nums.length];
+	Arrays.fill(dp, 1);
+	for (int i = 1; i < nums.length; i++) {
+		for (int j = 0; j < i; j++) {
+			if (nums[i] > nums[j]) {
+				dp[i] = Math.max(dp[i], dp[j] + 1);
+			}
+		}
+	}
+	return Arrays.stream(dp).max().orElse(0);
+}
+
+public int rob(int[] nums) {
+	if (nums.length == 0) return 0;
+	if (nums.length == 1) return nums[0];
+	int prev2 = 0, prev1 = 0;
+	for (int num : nums) {
+		int temp = prev1;
+		prev1 = Math.max(prev2 + num, prev1);
+		prev2 = temp;
+	}
+	return prev1;
+}
+
+public boolean canJump(int[] nums) {
+	int maxReach = 0;
+	for (int i = 0; i < nums.length; i++) {
+		if (i > maxReach) return false;
+		maxReach = Math.max(maxReach, i + nums[i]);
+		if (maxReach >= nums.length - 1) return true;
+	}
+	return true;
+}
+
+public int[] productExceptSelf(int[] nums) {
+	int n = nums.length;
+	int[] result = new int[n];
+	result[0] = 1;
+	for (int i = 1; i < n; i++) {
+		result[i] = result[i-1] * nums[i-1];
+	}
+	int right = 1;
+	for (int i = n-1; i >= 0; i--) {
+		result[i] *= right;
+		right *= nums[i];
+	}
+	return result;
+}
+
+public void rotate(int[] nums, int k) {
+	k %= nums.length;
+	reverse(nums, 0, nums.length - 1);
+	reverse(nums, 0, k - 1);
+	reverse(nums, k, nums.length - 1);
+}
+private void reverse(int[] nums, int start, int end) {
+	while (start < end) {
+		int temp = nums[start];
+		nums[start++] = nums[end];
+		nums[end--] = temp;
+	}
+}
+
+public String longestPalindrome(String s) {
+	if (s.length() < 2) return s;
+	int start = 0, maxLen = 0;
+	for (int i = 0; i < s.length(); i++) {
+		int len1 = expandAroundCenter(s, i, i);
+		int len2 = expandAroundCenter(s, i, i + 1);
+		int len = Math.max(len1, len2);
+		if (len > maxLen) {
+			start = i - (len - 1) / 2;
+			maxLen = len;
+		}
+	}
+	return s.substring(start, start + maxLen);
+}
+private int expandAroundCenter(String s, int left, int right) {
+	while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
+		left--;
+		right++;
+	}
+	return right - left - 1;
+}
+
+public int lengthOfLongestSubstring(String s) {
+	Map<Character, Integer> map = new HashMap<>();
+	int maxLen = 0, start = 0;
+	for (int end = 0; end < s.length(); end++) {
+		char c = s.charAt(end);
+		if (map.containsKey(c)) {
+			start = Math.max(start, map.get(c) + 1);
+		}
+		map.put(c, end);
+		maxLen = Math.max(maxLen, end - start + 1);
+	}
+	return maxLen;
+}
+
+public int trap(int[] height) {
+	int left = 0, right = height.length - 1;
+	int leftMax = 0, rightMax = 0, water = 0;
+	while (left < right) {
+		if (height[left] < height[right]) {
+			if (height[left] >= leftMax) leftMax = height[left];
+			else water += leftMax - height[left];
+			left++;
+		} else {
+			if (height[right] >= rightMax) rightMax = height[right];
+			else water += rightMax - height[right];
+			right--;
+		}
+	}
+	return water;
+}
+
+public List<List<Integer>> threeSum(int[] nums) {
+	List<List<Integer>> result = new ArrayList<>();
+	Arrays.sort(nums);
+	for (int i = 0; i < nums.length - 2; i++) {
+		if (i > 0 && nums[i] == nums[i-1]) continue;
+		int left = i + 1, right = nums.length - 1;
+		while (left < right) {
+			int sum = nums[i] + nums[left] + nums[right];
+			if (sum == 0) {
+				result.add(Arrays.asList(nums[i], nums[left], nums[right]));
+				while (left < right && nums[left] == nums[left+1]) left++;
+				while (left < right && nums[right] == nums[right-1]) right--;
+				left++; right--;
+			} else if (sum < 0) left++;
+			else right--;
+		}
+	}
+	return result;
+}
+
+public int[][] merge(int[][] intervals) {
+	if (intervals.length <= 1) return intervals;
+	Arrays.sort(intervals, (a, b) -> a[0] - b[0]);
+	List<int[]> result = new ArrayList<>();
+	int[] curr = intervals[0];
+	for (int i = 1; i < intervals.length; i++) {
+		if (intervals[i][0] <= curr[1]) {
+			curr[1] = Math.max(curr[1], intervals[i][1]);
+		} else {
+			result.add(curr);
+			curr = intervals[i];
+		}
+	}
+	result.add(curr);
+	return result.toArray(new int[result.size()][]);
+}
+
+public List<List<String>> groupAnagrams(String[] strs) {
+	Map<String, List<String>> map = new HashMap<>();
+	for (String str : strs) {
+		char[] chars = str.toCharArray();
+		Arrays.sort(chars);
+		String key = new String(chars);
+		map.computeIfAbsent(key, k -> new ArrayList<>()).add(str);
+	}
+	return new ArrayList<>(map.values());
+}
+
+public int findKthLargest(int[] nums, int k) {
+	PriorityQueue<Integer> pq = new PriorityQueue<>();
+	for (int num : nums) {
+		pq.offer(num);
+		if (pq.size() > k) pq.poll();
+	}
+	return pq.peek();
+}
+
+public int[] topKFrequent(int[] nums, int k) {
+	Map<Integer, Integer> map = new HashMap<>();
+	for (int num : nums) map.put(num, map.getOrDefault(num, 0) + 1);
+	PriorityQueue<Integer> pq = new PriorityQueue<>((a, b) -> map.get(a) - map.get(b));
+	for (int key : map.keySet()) {
+		pq.offer(key);
+		if (pq.size() > k) pq.poll();
+	}
+	int[] result = new int[k];
+	for (int i = 0; i < k; i++) result[i] = pq.poll();
+	return result;
+}
+
+class TrieNode {
+	TrieNode[] children = new TrieNode[26];
+	boolean isEnd = false;
+}
+public void insert(String word) {
+	TrieNode node = root;
+	for (char c : word.toCharArray()) {
+		if (node.children[c - 'a'] == null) {
+			node.children[c - 'a'] = new TrieNode();
+		}
+		node = node.children[c - 'a'];
+	}
+	node.isEnd = true;
+}
+
+class UnionFind {
+	int[] parent, rank;
+	public UnionFind(int n) {
+		parent = new int[n];
+		rank = new int[n];
+		for (int i = 0; i < n; i++) parent[i] = i;
+	}
+	public int find(int x) {
+		if (parent[x] != x) parent[x] = find(parent[x]);
+		return parent[x];
+	}
+	public void union(int x, int y) {
+		int px = find(x), py = find(y);
+		if (px == py) return;
+		if (rank[px] < rank[py]) parent[px] = py;
+		else if (rank[px] > rank[py]) parent[py] = px;
+		else { parent[py] = px; rank[px]++; }
+	}
+}
+
+public void backtrack(List<List<Integer>> result, List<Integer> temp, int[] nums, int start) {
+	result.add(new ArrayList<>(temp));
+	for (int i = start; i < nums.length; i++) {
+		temp.add(nums[i]);
+		backtrack(result, temp, nums, i + 1);
+		temp.remove(temp.size() - 1);
+	}
+}
+
+public List<List<Integer>> permute(int[] nums) {
+	List<List<Integer>> result = new ArrayList<>();
+	backtrack(result, new ArrayList<>(), nums, new boolean[nums.length]);
+	return result;
+}
+private void backtrack(List<List<Integer>> result, List<Integer> temp, int[] nums, boolean[] used) {
+	if (temp.size() == nums.length) {
+		result.add(new ArrayList<>(temp));
+		return;
+	}
+	for (int i = 0; i < nums.length; i++) {
+		if (used[i]) continue;
+		used[i] = true;
+		temp.add(nums[i]);
+		backtrack(result, temp, nums, used);
+		temp.remove(temp.size() - 1);
+		used[i] = false;
+	}
+}
+
+public boolean exist(char[][] board, String word) {
+	for (int i = 0; i < board.length; i++) {
+		for (int j = 0; j < board[0].length; j++) {
+			if (dfs(board, word, i, j, 0)) return true;
+		}
+	}
+	return false;
+}
+private boolean dfs(char[][] board, String word, int i, int j, int idx) {
+	if (idx == word.length()) return true;
+	if (i < 0 || i >= board.length || j < 0 || j >= board[0].length || board[i][j] != word.charAt(idx)) return false;
+	char temp = board[i][j];
+	board[i][j] = '#';
+	boolean found = dfs(board, word, i+1, j, idx+1) || dfs(board, word, i-1, j, idx+1) || dfs(board, word, i, j+1, idx+1) || dfs(board, word, i, j-1, idx+1);
+	board[i][j] = temp;
+	return found;
+}
+
+public int minWindow(String s, String t) {
+	Map<Character, Integer> map = new HashMap<>();
+	for (char c : t.toCharArray()) map.put(c, map.getOrDefault(c, 0) + 1);
+	int left = 0, minLen = Integer.MAX_VALUE, minStart = 0, count = t.length();
+	for (int right = 0; right < s.length(); right++) {
+		char c = s.charAt(right);
+		if (map.containsKey(c)) {
+			if (map.get(c) > 0) count--;
+			map.put(c, map.get(c) - 1);
+		}
+		while (count == 0) {
+			if (right - left + 1 < minLen) {
+				minLen = right - left + 1;
+				minStart = left;
+			}
+			char leftChar = s.charAt(left);
+			if (map.containsKey(leftChar)) {
+				map.put(leftChar, map.get(leftChar) + 1);
+				if (map.get(leftChar) > 0) count++;
+			}
+			left++;
+		}
+	}
+	return minLen == Integer.MAX_VALUE ? "" : s.substring(minStart, minStart + minLen);
+}
+
+public int maxProfit(int[] prices) {
+	int minPrice = Integer.MAX_VALUE;
+	int maxProfit = 0;
+	for (int price : prices) {
+		if (price < minPrice) minPrice = price;
+		else maxProfit = Math.max(maxProfit, price - minPrice);
+	}
+	return maxProfit;
+}
+
+public boolean isValidBST(TreeNode root) {
+	return validate(root, null, null);
+}
+private boolean validate(TreeNode node, Integer min, Integer max) {
+	if (node == null) return true;
+	if ((min != null && node.val <= min) || (max != null && node.val >= max)) return false;
+	return validate(node.left, min, node.val) && validate(node.right, node.val, max);
+}
+
+CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> {
+	return fetchData();
+}).thenApply(data -> processData(data))
+  .thenAccept(result -> System.out.println(result))
+  .exceptionally(ex -> { ex.printStackTrace(); return null; });
+
+ExecutorService executor = Executors.newFixedThreadPool(10);
+List<Future<String>> futures = new ArrayList<>();
+for (Task task : tasks) {
+	futures.add(executor.submit(() -> task.execute()));
+}
+for (Future<String> future : futures) {
+	String result = future.get();
+}
+executor.shutdown();
+
+private final ReentrantLock lock = new ReentrantLock();
+public void threadSafeMethod() {
+	lock.lock();
+	try {
+		// critical section
+	} finally {
+		lock.unlock();
+	}
+}
+
+private final AtomicInteger counter = new AtomicInteger(0);
+public void increment() {
+	counter.incrementAndGet();
+}
+public int get() {
+	return counter.get();
+}
+
+CountDownLatch latch = new CountDownLatch(3);
+for (int i = 0; i < 3; i++) {
+	new Thread(() -> {
+		doWork();
+		latch.countDown();
+	}).start();
+}
+latch.await();
+
+ConcurrentHashMap<String, Integer> map = new ConcurrentHashMap<>();
+map.put("key", 1);
+map.computeIfAbsent("key", k -> expensiveComputation(k));
+map.merge("key", 1, Integer::sum);
+
+List<String> result = list.parallelStream()
+	.filter(s -> s.length() > 5)
+	.map(String::toUpperCase)
+	.collect(Collectors.toList());
+
+Optional<String> optional = Optional.ofNullable(value);
+String result = optional
+	.filter(s -> s.length() > 0)
+	.map(String::toUpperCase)
+	.orElse("DEFAULT");
+optional.ifPresent(System.out::println);
+
+Map<String, List<Person>> grouped = people.stream()
+	.collect(Collectors.groupingBy(Person::getCity));
+Map<String, Long> counted = people.stream()
+	.collect(Collectors.groupingBy(Person::getCity, Collectors.counting()));
+
+String joined = list.stream()
+	.collect(Collectors.joining(", ", "[", "]"));
+Map<Boolean, List<Integer>> partitioned = numbers.stream()
+	.collect(Collectors.partitioningBy(n -> n % 2 == 0));
+
+public class Singleton {
+	private static volatile Singleton instance;
+	private Singleton() {}
+	public static Singleton getInstance() {
+		if (instance == null) {
+			synchronized (Singleton.class) {
+				if (instance == null) {
+					instance = new Singleton();
+				}
+			}
+		}
+		return instance;
+	}
+}
+
+public enum Singleton {
+	INSTANCE;
+	private Connection connection;
+	private Singleton() {
+		connection = createConnection();
+	}
+	public Connection getConnection() {
+		return connection;
+	}
+}
+
+public interface Builder<T> {
+	T build();
+}
+public class Person {
+	private final String name;
+	private final int age;
+	private Person(Builder builder) {
+		this.name = builder.name;
+		this.age = builder.age;
+	}
+	public static class Builder {
+		private String name;
+		private int age;
+		public Builder name(String name) { this.name = name; return this; }
+		public Builder age(int age) { this.age = age; return this; }
+		public Person build() { return new Person(this); }
+	}
+}
+
+public interface Strategy {
+	void execute();
+}
+public class Context {
+	private Strategy strategy;
+	public void setStrategy(Strategy strategy) {
+		this.strategy = strategy;
+	}
+	public void executeStrategy() {
+		strategy.execute();
+	}
+}
+
+public interface Observer {
+	void update(String message);
+}
+public class Subject {
+	private List<Observer> observers = new ArrayList<>();
+	public void attach(Observer observer) { observers.add(observer); }
+	public void notifyObservers(String message) {
+		observers.forEach(o -> o.update(message));
+	}
+}
+
+public class CacheProxy implements Service {
+	private Service realService;
+	private Map<String, String> cache = new HashMap<>();
+	public String getData(String key) {
+		return cache.computeIfAbsent(key, k -> realService.getData(k));
+	}
+}
+
+Function<Integer, Integer> multiply = x -> x * 2;
+Function<Integer, Integer> add = x -> x + 3;
+Function<Integer, Integer> composed = multiply.andThen(add);
+int result = composed.apply(5);
+
+Predicate<String> notNull = Objects::nonNull;
+Predicate<String> notEmpty = s -> !s.isEmpty();
+Predicate<String> valid = notNull.and(notEmpty);
+list.stream().filter(valid).collect(Collectors.toList());
+
+Supplier<String> lazyValue = () -> expensiveComputation();
+Consumer<String> printer = System.out::println;
+BiFunction<Integer, Integer, Integer> adder = (a, b) -> a + b;
+
+public <T> T retry(Supplier<T> operation, int maxRetries) {
+	int attempts = 0;
+	while (attempts < maxRetries) {
+		try {
+			return operation.get();
+		} catch (Exception e) {
+			attempts++;
+			if (attempts >= maxRetries) throw e;
+		}
+	}
+	throw new RuntimeException("Max retries exceeded");
+}
+
+public class CircuitBreaker {
+	private int failureCount = 0;
+	private final int threshold = 5;
+	private boolean open = false;
+	public <T> T execute(Supplier<T> operation) {
+		if (open) throw new RuntimeException("Circuit open");
+		try {
+			T result = operation.get();
+			failureCount = 0;
+			return result;
+		} catch (Exception e) {
+			if (++failureCount >= threshold) open = true;
+			throw e;
+		}
+	}
+}
+
+try (Connection conn = dataSource.getConnection();
+     PreparedStatement stmt = conn.prepareStatement("SELECT * FROM users WHERE id = ?")) {
+	stmt.setInt(1, userId);
+	ResultSet rs = stmt.executeQuery();
+	while (rs.next()) {
+		System.out.println(rs.getString("name"));
+	}
+} catch (SQLException e) {
+	e.printStackTrace();
+}
+
+@Transactional(propagation = Propagation.REQUIRED, isolation = Isolation.READ_COMMITTED)
+public void updateAccount(Account account) {
+	accountRepository.save(account);
+	auditLog.log("Account updated");
+}
+
+@Cacheable(value = "users", key = "#id")
+public User getUserById(Long id) {
+	return userRepository.findById(id).orElse(null);
+}
+@CacheEvict(value = "users", key = "#user.id")
+public void updateUser(User user) {
+	userRepository.save(user);
+}
+
+@Async
+public CompletableFuture<String> processAsync() {
+	return CompletableFuture.completedFuture(performTask());
+}
+@Scheduled(fixedRate = 5000)
+public void scheduledTask() {
+	System.out.println("Running scheduled task");
+}
+
+public class CustomException extends RuntimeException {
+	private final String errorCode;
+	public CustomException(String message, String errorCode) {
+		super(message);
+		this.errorCode = errorCode;
+	}
+	public String getErrorCode() { return errorCode; }
+}
+
+public Result<T> operation() {
+	try {
+		T data = riskyOperation();
+		return Result.success(data);
+	} catch (Exception e) {
+		return Result.failure(e.getMessage());
+	}
+}
+
+private static final Logger logger = LoggerFactory.getLogger(MyClass.class);
+public void process() {
+	logger.info("Processing started");
+	logger.debug("Debug info: {}", data);
+	logger.error("Error occurred", exception);
+}
+
+Instant now = Instant.now();
+ZonedDateTime zdt = ZonedDateTime.now(ZoneId.of("UTC"));
+Duration duration = Duration.between(start, end);
+Period period = Period.between(startDate, endDate);
+boolean isBefore = date1.isBefore(date2);
+
+DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+String formatted = LocalDateTime.now().format(formatter);
+LocalDateTime parsed = LocalDateTime.parse("2024-01-01 12:00:00", formatter);
+
+public <T> List<T> toList(T... elements) {
+	return Arrays.asList(elements);
+}
+public <K, V> Map<K, V> createMap(K key, V value) {
+	Map<K, V> map = new HashMap<>();
+	map.put(key, value);
+	return map;
+}
+
+public class Box<T extends Comparable<T>> {
+	private T value;
+	public T max(T other) {
+		return value.compareTo(other) > 0 ? value : other;
+	}
+}
+
+List<? extends Number> numbers = new ArrayList<Integer>();
+void process(List<? super Integer> list) {
+	list.add(42);
+}
+
+var list = List.of(1, 2, 3);
+var map = Map.of("key", "value");
+var stream = list.stream().filter(x -> x > 1);
+
+switch (day) {
+	case MONDAY, FRIDAY, SUNDAY -> System.out.println("6");
+	case TUESDAY -> System.out.println("7");
+	default -> System.out.println("8");
+}
+int numLetters = switch (day) {
+	case MONDAY -> 6;
+	case TUESDAY -> 7;
+	default -> 8;
+};
+
+if (obj instanceof String s) {
+	System.out.println(s.toUpperCase());
+}
+if (obj instanceof Integer i && i > 0) {
+	System.out.println("Positive: " + i);
+}
+
+record Person(String name, int age) {
+	public Person {
+		if (age < 0) throw new IllegalArgumentException();
+	}
+	public boolean isAdult() {
+		return age >= 18;
+	}
+}
+
+sealed interface Shape permits Circle, Rectangle, Triangle {}
+final class Circle implements Shape {}
+final class Rectangle implements Shape {}
+final class Triangle implements Shape {}
+
+String result = switch (shape) {
+	case Circle c -> "Circle with radius " + c.radius();
+	case Rectangle r -> "Rectangle " + r.width() + "x" + r.height();
+	case Triangle t -> "Triangle";
+};
+
+WeakHashMap<Key, Value> cache = new WeakHashMap<>();
+WeakReference<Object> weakRef = new WeakReference<>(object);
+SoftReference<Object> softRef = new SoftReference<>(object);
+
+Runtime runtime = Runtime.getRuntime();
+long totalMemory = runtime.totalMemory();
+long freeMemory = runtime.freeMemory();
+long maxMemory = runtime.maxMemory();
+runtime.gc();
+
+Class<?> clazz = Class.forName("com.example.MyClass");
+Object instance = clazz.getDeclaredConstructor().newInstance();
+Method method = clazz.getMethod("methodName", String.class);
+Object result = method.invoke(instance, "parameter");
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface Timed {
+	String value() default "";
+}
+public void processAnnotations(Method method) {
+	if (method.isAnnotationPresent(Timed.class)) {
+		Timed timed = method.getAnnotation(Timed.class);
+	}
+}
+
+public interface Repository<T, ID> {
+	Optional<T> findById(ID id);
+	List<T> findAll();
+	T save(T entity);
+	void deleteById(ID id);
+	default boolean existsById(ID id) {
+		return findById(id).isPresent();
+	}
+}
+
+public class ThreadLocalContext {
+	private static final ThreadLocal<User> currentUser = ThreadLocal.withInitial(() -> null);
+	public static void setUser(User user) { currentUser.set(user); }
+	public static User getUser() { return currentUser.get(); }
+	public static void clear() { currentUser.remove(); }
+}
+
+Semaphore semaphore = new Semaphore(3);
+public void limitedAccess() throws InterruptedException {
+	semaphore.acquire();
+	try {
+		// limited access section
+	} finally {
+		semaphore.release();
+	}
+}
+
+CyclicBarrier barrier = new CyclicBarrier(3, () -> System.out.println("All threads reached barrier"));
+public void workerThread() throws Exception {
+	doWork();
+	barrier.await();
+	doMoreWork();
+}
+
+Phaser phaser = new Phaser(1);
+phaser.register();
+for (int i = 0; i < 3; i++) {
+	new Thread(() -> {
+		phaser.arriveAndAwaitAdvance();
+		doPhaseWork();
+	}).start();
+}
+phaser.arriveAndDeregister();
+
+BlockingQueue<Task> queue = new LinkedBlockingQueue<>(100);
+public void producer() throws InterruptedException {
+	queue.put(new Task());
+}
+public Task consumer() throws InterruptedException {
+	return queue.take();
+}
+
+List<CompletableFuture<String>> futures = tasks.stream()
+	.map(task -> CompletableFuture.supplyAsync(() -> task.execute()))
+	.collect(Collectors.toList());
+CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).join();
+List<String> results = futures.stream().map(CompletableFuture::join).collect(Collectors.toList());
+
+ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
+scheduler.schedule(() -> doTask(), 5, TimeUnit.SECONDS);
+scheduler.scheduleAtFixedRate(() -> doTask(), 0, 1, TimeUnit.MINUTES);
+scheduler.scheduleWithFixedDelay(() -> doTask(), 0, 1, TimeUnit.MINUTES);
+
+ForkJoinPool pool = new ForkJoinPool();
+RecursiveTask<Long> task = new SumTask(array, 0, array.length);
+Long result = pool.invoke(task);
+class SumTask extends RecursiveTask<Long> {
+	protected Long compute() {
+		if (high - low <= THRESHOLD) return computeDirectly();
+		SumTask left = new SumTask(array, low, mid);
+		left.fork();
+		return right.compute() + left.join();
+	}
+}
+
+public static <T> Collector<T, ?, List<T>> toImmutableList() {
+	return Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList);
+}
+List<String> immutable = stream.collect(toImmutableList());
+
+Stream.iterate(0, n -> n + 1)
+	.limit(10)
+	.forEach(System.out::println);
+Stream.generate(Math::random)
+	.limit(5)
+	.forEach(System.out::println);
+
+IntStream.range(0, 10).forEach(System.out::println);
+OptionalInt max = IntStream.of(1, 2, 3, 4, 5).max();
+int sum = IntStream.rangeClosed(1, 100).sum();
+double avg = DoubleStream.of(1.0, 2.0, 3.0).average().orElse(0.0);
+
+public class LazyLoader<T> {
+	private volatile T instance;
+	private final Supplier<T> supplier;
+	public LazyLoader(Supplier<T> supplier) { this.supplier = supplier; }
+	public T get() {
+		if (instance == null) {
+			synchronized(this) {
+				if (instance == null) instance = supplier.get();
+			}
+		}
+		return instance;
+	}
+}
+
+public <T> T measurePerformance(Supplier<T> operation, String operationName) {
+	long start = System.nanoTime();
+	T result = operation.get();
+	long duration = System.nanoTime() - start;
+	logger.info("{} took {} ms", operationName, duration / 1_000_000);
+	return result;
+}
+
+public String processWithMetrics(String input) {
+	Timer.Sample sample = Timer.start(meterRegistry);
+	try {
+		String result = process(input);
+		counter.increment();
+		return result;
+	} finally {
+		sample.stop(timer);
+	}
+}
+
+public static List<Set<Integer>> findMaximalCliques(List<Set<Integer>> adjacency) {
+	if (adjacency == null) {
+		throw new IllegalArgumentException("Adjacency list must not be null");
+	}
+
+	int n = adjacency.size();
+	List<Set<Integer>> graph = new ArrayList<>(n);
+	for (int u = 0; u < n; u++) {
+		Set<Integer> neighbors = adjacency.get(u);
+		if (neighbors == null) {
+			throw new IllegalArgumentException("Adjacency list must not contain null sets");
+		}
+		Set<Integer> copy = new HashSet<>();
+		for (int v : neighbors) {
+			if (v < 0 || v >= n) {
+				throw new IllegalArgumentException("Neighbor index out of bounds: " + v);
+			}
+			if (v != u) {
+				copy.add(v);
+			}
+		}
+		graph.add(copy);
+	}
+
+	Set<Integer> r = new HashSet<>();
+	Set<Integer> p = new HashSet<>();
+	Set<Integer> x = new HashSet<>();
+	for (int v = 0; v < n; v++) {
+		p.add(v);
+	}
+
+	List<Set<Integer>> cliques = new ArrayList<>();
+	bronKerboschPivot(r, p, x, graph, cliques);
+	return cliques;
+}
+
+private static void bronKerboschPivot(Set<Integer> r, Set<Integer> p, Set<Integer> x, List<Set<Integer>> graph, List<Set<Integer>> cliques) {
+	if (p.isEmpty() && x.isEmpty()) {
+		cliques.add(new HashSet<>(r));
+		return;
+	}
+
+	int pivot = choosePivot(p, x, graph);
+	Set<Integer> candidates = new HashSet<>(p);
+	if (pivot != -1) {
+		candidates.removeAll(graph.get(pivot));
+	}
+
+	for (Integer v : candidates) {
+		r.add(v);
+		Set<Integer> newP = intersection(p, graph.get(v));
+		Set<Integer> newX = intersection(x, graph.get(v));
+		bronKerboschPivot(r, newP, newX, graph, cliques);
+		r.remove(v);
+		p.remove(v);
+		x.add(v);
+	}
+}
+
+private static int choosePivot(Set<Integer> p, Set<Integer> x, List<Set<Integer>> graph) {
+	int pivot = -1;
+	int maxDegree = -1;
+	Set<Integer> union = new HashSet<>(p);
+	union.addAll(x);
+	for (Integer v : union) {
+		int degree = graph.get(v).size();
+		if (degree > maxDegree) {
+			maxDegree = degree;
+			pivot = v;
+		}
+	}
+	return pivot;
+}
+
+private static Set<Integer> intersection(Set<Integer> base, Set<Integer> neighbors) {
+	Set<Integer> result = new HashSet<>();
+	for (Integer v : base) {
+		if (neighbors.contains(v)) {
+			result.add(v);
+		}
+	}
+	return result;
+}
+
+public int solve(int start, int target) {
+	int numNodes = graph.getNumNodes();
+	int[][] dp = new int[maxResource + 1][numNodes];
+	for (int i = 0; i <= maxResource; i++) {
+		Arrays.fill(dp[i], Integer.MAX_VALUE);
+	}
+	dp[0][start] = 0;
+	for (int r = 0; r <= maxResource; r++) {
+		for (int u = 0; u < numNodes; u++) {
+			if (dp[r][u] == Integer.MAX_VALUE) {
+				continue;
+			}
+			for (Graph.Edge edge : graph.getEdges(u)) {
+				int v = edge.to();
+				int cost = edge.cost();
+				int resource = edge.resource();
+				if (r + resource <= maxResource) {
+					dp[r + resource][v] = Math.min(dp[r + resource][v], dp[r][u] + cost);
+				}
+			}
+		}
+	}
+	int minCost = Integer.MAX_VALUE;
+	for (int r = 0; r <= maxResource; r++) {
+		minCost = Math.min(minCost, dp[r][target]);
+	}
+	return minCost == Integer.MAX_VALUE ? -1 : minCost;
+}
+
+public static int maxFlow(int[][] capacity, int source, int sink) {
+	if (capacity == null || capacity.length == 0) {
+		throw new IllegalArgumentException("Capacity matrix must not be null or empty");
+	}
+	final int n = capacity.length;
+	for (int i = 0; i < n; i++) {
+		if (capacity[i] == null || capacity[i].length != n) {
+			throw new IllegalArgumentException("Capacity matrix must be square");
+		}
+		for (int j = 0; j < n; j++) {
+			if (capacity[i][j] < 0) {
+				throw new IllegalArgumentException("Capacities must be non-negative");
+			}
+		}
+	}
+	if (source < 0 || sink < 0 || source >= n || sink >= n) {
+		throw new IllegalArgumentException("Source and sink must be valid vertex indices");
+	}
+	if (source == sink) {
+		return 0;
+	}
+	int[][] residual = new int[n][n];
+	for (int i = 0; i < n; i++) {
+		residual[i] = Arrays.copyOf(capacity[i], n);
+	}
+	int[] level = new int[n];
+	int flow = 0;
+	while (bfsBuildLevelGraph(residual, source, sink, level)) {
+		int[] next = new int[n];
+		int pushed;
+		do {
+			pushed = dfsBlocking(residual, level, next, source, sink, Integer.MAX_VALUE);
+			flow += pushed;
+		} while (pushed > 0);
+	}
+	return flow;
+}
+
+private static boolean bfsBuildLevelGraph(int[][] residual, int source, int sink, int[] level) {
+	Arrays.fill(level, -1);
+	level[source] = 0;
+	Queue<Integer> q = new ArrayDeque<>();
+	q.add(source);
+	while (!q.isEmpty()) {
+		int u = q.poll();
+		for (int v = 0; v < residual.length; v++) {
+			if (residual[u][v] > 0 && level[v] == -1) {
+				level[v] = level[u] + 1;
+				if (v == sink) {
+					return true;
+				}
+				q.add(v);
+			}
+		}
+	}
+	return level[sink] != -1;
+}
+
+private static int dfsBlocking(int[][] residual, int[] level, int[] next, int u, int sink, int f) {
+	if (u == sink) {
+		return f;
+	}
+	final int n = residual.length;
+	for (int v = next[u]; v < n; v++, next[u] = v) {
+		if (residual[u][v] <= 0) {
+			continue;
+		}
+		if (level[v] != level[u] + 1) {
+			continue;
+		}
+		int pushed = dfsBlocking(residual, level, next, v, sink, Math.min(f, residual[u][v]));
+		if (pushed > 0) {
+			residual[u][v] -= pushed;
+			residual[v][u] += pushed;
+			return pushed;
+		}
+	}
+	return 0;
+}
+
+public static boolean isAlphabetical(String s) {
+	s = s.toLowerCase();
+	for (int i = 0; i < s.length() - 1; ++i) {
+		if (!Character.isLetter(s.charAt(i)) || s.charAt(i) > s.charAt(i + 1)) {
+			return false;
+		}
+	}
+	return !s.isEmpty() && Character.isLetter(s.charAt(s.length() - 1));
+}
+
+public List<Integer> findEulerianCircuit() {
+	if (!hasEulerianCircuit()) {
+		return Collections.emptyList();
+	}
+	Map<Integer, LinkedList<Integer>> tempGraph = new HashMap<>();
+	for (Map.Entry<Integer, LinkedList<Integer>> entry : graph.entrySet()) {
+		tempGraph.put(entry.getKey(), new LinkedList<>(entry.getValue()));
+	}
+	Stack<Integer> currentPath = new Stack<>();
+	LinkedList<Integer> circuit = new LinkedList<>();
+
+	int startVertex = -1;
+	for (Map.Entry<Integer, LinkedList<Integer>> entry : tempGraph.entrySet()) {
+		if (!entry.getValue().isEmpty()) {
+			startVertex = entry.getKey();
+			break;
+		}
+	}
+	if (startVertex == -1) {
+		if (graph.isEmpty()) {
+			return Collections.emptyList();
+		}
+		return Collections.singletonList(graph.keySet().iterator().next());
+	}
+	currentPath.push(startVertex);
+	while (!currentPath.isEmpty()) {
+		int currentVertex = currentPath.peek();
+
+		if (tempGraph.containsKey(currentVertex) && !tempGraph.get(currentVertex).isEmpty()) {
+			int nextVertex = tempGraph.get(currentVertex).pollFirst();
+			tempGraph.get(nextVertex).remove(Integer.valueOf(currentVertex));
+			currentPath.push(nextVertex);
+		} else {
+			circuit.addFirst(currentVertex);
+			currentPath.pop();
+		}
+	}
+	return circuit;
+}
+
+private boolean isCoherentlyConnected() {
+	if (graph.isEmpty()) {
+		return true;
+	}
+	Set<Integer> visited = new HashSet<>();
+	int startNode = -1;
+	for (Map.Entry<Integer, LinkedList<Integer>> entry : graph.entrySet()) {
+		if (!entry.getValue().isEmpty()) {
+			startNode = entry.getKey();
+			break;
+		}
+	}
+	if (startNode == -1) {
+		return true;
+	}
+	dfs(startNode, visited);
+	for (Map.Entry<Integer, LinkedList<Integer>> entry : graph.entrySet()) {
+		if (!entry.getValue().isEmpty() && !visited.contains(entry.getKey())) {
+			return false;
+		}
+	}
+	return true;
+}
+
+@WebEndpointTest
+void allEvents(WebTestClient client) {
+	client.get()
+		.uri((builder) -> builder.path("/actuator/auditevents").build())
+		.exchange()
+		.expectStatus()
+		.isOk()
+		.expectBody()
+		.jsonPath("events.[*].principal")
+		.isEqualTo(new JSONArray().appendElement("admin").appendElement("admin").appendElement("user"));
+}
+
+@Configuration(proxyBeanMethods = false)
+static class TestConfiguration {
+	@Bean
+	AuditEventRepository auditEventsRepository() {
+		AuditEventRepository repository = new InMemoryAuditEventRepository(3);
+		repository.add(createEvent("2016-11-01T11:00:00Z", "admin", "login"));
+		repository.add(createEvent("2016-11-01T12:00:00Z", "admin", "logout"));
+		repository.add(createEvent("2016-11-01T12:00:00Z", "user", "login"));
+		return repository;
+	}
+	@Bean
+	AuditEventsEndpoint auditEventsEndpoint(AuditEventRepository auditEventRepository) {
+		return new AuditEventsEndpoint(auditEventRepository);
+	}
+	private AuditEvent createEvent(String instant, String principal, String type) {
+		return new AuditEvent(Instant.parse(instant), principal, type, Collections.emptyMap());
+	}
+}
+
+@Test
+void getWhenContextTypeIsNullShouldThrowException() {
+	assertThatIllegalArgumentException()
+		.isThrownBy(() -> ApplicationContextAssertProvider.get(TestAssertProviderApplicationContextClass.class,
+				ApplicationContext.class, this.mockContextSupplier))
+		.withMessageContaining("'type' must be an interface");
+}
+
+@Test
+void getWhenContextFailsShouldReturnProxyThatThrowsExceptions() {
+	ApplicationContextAssertProvider<ApplicationContext> context = get(this.startupFailureSupplier);
+	assertThat((Object) context).isNotNull();
+	assertThatIllegalStateException().isThrownBy(() -> context.getBean("foo"))
+		.withCause(this.startupFailure)
+		.withMessageContaining("failed to start");
+}
+
+public List<Integer> withdraw(int amount) {
+	List<Integer> result = new ArrayList<>();
+	if (amount % 50 != 0) {
+		throw new IllegalArgumentException("Cannot withdraw odd amount");
+	}
+	if (amount > getAvailableATMCash()) {
+		throw new IllegalArgumentException("Cannot withdraw. Amount is bigger than existing ATM cash");
+	}
+	int[] nominals = {5000, 1000, 500, 100, 50};
+	for (int nominal : nominals) {
+		Integer existingBanknotes = nominalMap.get(nominal);
+		if (existingBanknotes != null && existingBanknotes > 0) {
+			int requiredBanknotes = Math.min(amount / nominal, existingBanknotes);
+			nominalMap.put(nominal, existingBanknotes - requiredBanknotes);
+			result.addAll(Collections.nCopies(requiredBanknotes, nominal));
+			amount -= requiredBanknotes * nominal;
+		}
+	}
+
+	if (amount > 0) {
+		throw new IllegalArgumentException("Cannot withdraw. Not enough banknotes for this amount");
+	}
+	return result;
+}
+
+public class ExpiryCache<K, V> {
+	private static class Entry<V> {
+		V value;
+		long expiryTime;
+
+		public Entry(V value, long expiryTime) {
+			this.value = value;
+			this.expiryTime = expiryTime;
+		}
+	}
+
+	private final Map<K, Entry<V>> cache = new ConcurrentHashMap<>();
+	private final ScheduledExecutorService executorService = Executors.newScheduledThreadPool(1);
+	private final long deltaTime;
+
+	public ExpiryCache(long cleanupInterval, long deltaTime) {
+		this.deltaTime = deltaTime;
+		executorService.scheduleAtFixedRate(this::cleanUp, cleanupInterval, cleanupInterval, TimeUnit.MILLISECONDS);
+	}
+
+	public void put(K key, V value) {
+		long expiryTime = System.currentTimeMillis() + deltaTime;
+		cache.put(key, new Entry<>(value, expiryTime));
+	}
+
+	public V get(K key) {
+		Entry<V> entry = cache.get(key);
+		if (entry == null || System.currentTimeMillis() > entry.expiryTime) {
+			cache.remove(key);
+			return null;
+		}
+		return entry.value;
+	}
+
+	private void cleanUp() {
+		long now = System.currentTimeMillis();
+		cache.entrySet().removeIf(e -> e.getValue().expiryTime <= now);
+	}
+
+	public void shutDown() {
+		executorService.shutdown();
+	}
+}
+
+public static int[] twoSum(int[] nums, int target) {
+	Map<Integer, Integer> map = new HashMap<>();
+
+	for (int i = 0; i < nums.length; i++) {
+		int difference = target - nums[i];
+		if (map.containsKey(difference)) {
+			return new int[]{map.get(difference), i};
+		}
+		map.put(nums[i], i);
+	}
+	return new int[]{};
+}
+
+public static Map<String, Object> findChampions(List<List<Map<String, Integer>>> statistics) {
+	Map<Integer, Integer> stepsPerUser = new HashMap<>();
+	Map<Integer, Integer> participantsCount = new HashMap<>();
+	int totalDays = statistics.size();
+
+	for (List<Map<String, Integer>> dailyStats : statistics) {
+		Set<Integer> dailyParticipants = new HashSet<>();
+		for (Map<String, Integer> entry : dailyStats) {
+			int userId = entry.get("userId");
+			int steps = entry.get("steps");
+
+			stepsPerUser.put(userId, stepsPerUser.getOrDefault(userId, 0) + steps);
+			dailyParticipants.add(userId);
+		}
+
+		for (int userId : dailyParticipants) {
+			participantsCount.put(userId, participantsCount.getOrDefault(userId, 0) + 1);
+		}
+	}
+
+	Set<Integer> qualifiedUsers = new HashSet<>();
+	for (Map.Entry<Integer, Integer> entry : participantsCount.entrySet()) {
+		if (entry.getValue() == totalDays) {
+			qualifiedUsers.add(entry.getKey());
+		}
+	}
+
+	int maxSteps = 0;
+	List<Integer> champions = new ArrayList<>();
+	for (int userId : qualifiedUsers) {
+		int totalSteps = stepsPerUser.get(userId);
+		if (totalSteps > maxSteps) {
+			maxSteps = totalSteps;
+			champions.clear();
+			champions.add(userId);
+		} else if (totalSteps == maxSteps) {
+			champions.add(userId);
+		}
+	}
+
+	Map<String, Object> result = new HashMap<>();
+	result.put("userIds", champions);
+	result.put("steps", maxSteps);
+	return result;
+}
+
+var clientAccounts = clients.stream()
+	.collect(toMap(Function.identity(), Client::getAccounts));
+
+var filteredActiveAccounts = clients.stream()
+	.flatMap(c -> c.getAccounts().stream())
+	.filter(Account::isActive)
+	.collect(toMap(Account::getAccountId, Function.identity(), (a, b) -> a));
+
+var totalBalanceOfALlClients = clients.stream()
+	.flatMap(c -> c.getAccounts().stream())
+	.map(Account::getBalance)
+	.reduce(BigDecimal.ZERO, BigDecimal::add);
+
+var clientsWithAtLeastOneActiveAccount = clients.stream()
+	.filter(c -> c.getAccounts().stream().anyMatch(Account::isActive))
+	.toList();
+
+var richestAccount = clients.stream()
+	.flatMap(c -> c.getAccounts().stream())
+	.max(Comparator.comparing(Account::getBalance))
+	.orElseThrow(() -> new RuntimeException("No richest account"));
+
+var accountsByCurrency = clients.stream()
+	.flatMap(c -> c.getAccounts().stream())
+	.collect(groupingBy(Account::getCurrency, Collectors.counting()));
+
+var clientsWithUSD = clients.stream()
+	.filter(c -> c.getAccounts()
+		.stream()
+		.anyMatch(a -> a.getCurrency() == Currency.USD))
+	.toList();
+
+var clientsBalances = clients.stream()
+	.collect(toMap(Client::getFullName, c -> c.getAccounts()
+		.stream()
+		.map(Account::getBalance)
+		.reduce(BigDecimal.ZERO, BigDecimal::add)));
+
+var accountsGroupedByType = clients.stream()
+	.flatMap(c -> c.getAccounts().stream())
+	.collect(groupingBy(Account::getAccountType));
+
+var onlyCreditCardAccounts = accountsGroupedByType.values().stream()
+	.flatMap(Collection::stream)
+	.filter(a -> a.getAccountType() == AccountType.CREDIT_CARD)
+	.toList();
+
+var highestBalanceByCurrency = clients.stream()
+	.flatMap(c -> c.getAccounts().stream())
+	.collect(toMap(Account::getCurrency, Function.identity(), BinaryOperator.maxBy(Comparator.comparing(Account::getBalance))));
+
+var accountsGroupedByCurrency = clients.stream()
+	.flatMap(c -> c.getAccounts().stream())
+	.collect(groupingBy(Account::getCurrency, counting()));
+
+var secondHighestBalance = clients.stream()
+	.flatMap(c -> c.getAccounts().stream())
+	.sorted(Comparator.comparing(Account::getBalance).reversed())
+	.skip(1)
+	.findFirst()
+	.orElse(null);

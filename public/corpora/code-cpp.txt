@@ -1,0 +1,3247 @@
+asmlinkage __visible void __init __no_sanitize_address start_kernel(void)
+
+void reverse(char s[]) {
+	int c, i, j;
+	for ( i = 0, j = strlen(s)-1; i < j; i++, j--) {
+		c = s[i];
+		s[i] = s[j];
+		s[j] = c;
+	}
+}
+void itoa(int n, char s[], int width) {
+	int i, sign;
+	if ((sign = n) < 0)
+		n = -n;
+	i = 0;
+	do {
+		s[i++] = n % 10 + '0';
+		printf("%d %% %d + '0' = %d
+", n, 10, s[i-1]);
+	} while ((n /= 10) > 0);
+	if (sign < 0)
+		s[i++] = '-';
+	while (i < width)
+		s[i++] = ' ';
+	s[i] = '\\0';
+	reverse(s);
+}
+
+int hexalpha_to_int(int c)
+{
+	char hexalpha[] = "aAbBcCdDeEfF";
+	int i;
+	int answer = 0;
+	for(i = 0; answer == 0 && hexalpha[i] != '\\0'; i++)
+	{
+		if(hexalpha[i] == c)
+		{
+			answer = 10 + (i / 2);
+		}
+	}
+	return answer;
+}
+unsigned int htoi(const char s[])
+{
+	unsigned int answer = 0;
+	int i = 0;
+	int valid = 1;
+	int hexit;
+
+	if(s[i] == '0')
+	{
+		++i;
+		if(s[i] == 'x' || s[i] == 'X')
+		{
+			++i;
+		}
+	}
+	while(valid && s[i] != '\\0')
+	{
+		answer = answer * 16;
+		if(s[i] >= '0' && s[i] <= '9')
+		{
+			answer = answer + (s[i] - '0');
+		}
+		else
+		{
+			hexit = hexalpha_to_int(s[i]);
+			if(hexit == 0)
+			{
+				valid = 0;
+			}
+			else
+			{
+				answer = answer + hexit;
+			}
+		}
+		++i;
+	}
+	if(!valid)
+	{
+		answer = 0;
+	}
+	return answer;
+}
+
+unsigned rightrot(unsigned x, unsigned n)
+{
+	while (n > 0) {
+		if ((x & 1) == 1)
+			x = (x >> 1) | ~(~0U >> 1);
+		else
+			x = (x >> 1);
+		n--;
+	}
+	return x;
+}
+
+#include <stdio.h>
+int fib(int n)
+{
+	if (n <= 1)
+		return n;
+	return fib(n - 1) + fib(n - 2);
+}
+int main()
+{
+	int n = 9;
+	printf("%d", fib(n));
+	getchar();
+	return 0;
+}
+
+int
+main(int argc, char **argv)
+{
+	struct api_signature *sig = NULL;
+	int load_type, load_unit, load_slice, load_partition;
+	int i;
+	const char *ldev;
+
+tree
+c_sizeof (exp)
+	tree exp;
+{
+	if (pedantic)
+	{
+		enum tree_code code = TREE_CODE (TREE_TYPE (exp));
+		if (code == FUNCTION_TYPE)
+			warning ("sizeof applied to a value of function type");
+		if (code == VOID_TYPE)
+			warning ("sizeof applied to a value of void type");
+	}
+	return size_in_bytes (exp);
+}
+
+static int initialized;
+static void PyThread__init_thread(void); /* Forward */
+void
+PyThread_init_thread(void)
+{
+#ifdef Py_DEBUG
+	const char *p = Py_GETENV("PYTHONTHREADDEBUG");
+	if (p) {
+		if (*p)
+			thread_debug = atoi(p);
+		else
+			thread_debug = 1;
+	}
+#endif /* Py_DEBUG */
+	if (initialized)
+		return;
+	initialized = 1;
+	dprintf(("PyThread_init_thread called"));
+	PyThread__init_thread();
+}
+
+static bool read_shader(struct vkd3d_shader_code *shader, FILE *f)
+{
+	size_t size = 4096;
+	struct stat st;
+	size_t pos = 0;
+	uint8_t *data;
+	size_t ret;
+	memset(shader, 0, sizeof(*shader));
+	if (fstat(fileno(f), &st) == -1)
+	{
+		fprintf(stderr, "Could not stat input.");
+		return false;
+	}
+	if (S_ISREG(st.st_mode))
+		size = st.st_size;
+	if (!(data = malloc(size)))
+	{
+		fprintf(stderr, "Out of memory.");
+		return false;
+	}
+	for (;;)
+	{
+		if (pos >= size)
+		{
+			if (size > SIZE_MAX / 2 || !(data = realloc(data, size * 2)))
+			{
+				fprintf(stderr, "Out of memory.");
+				free(data);
+				return false;
+			}
+			size *= 2;
+		}
+		if (!(ret = fread(&data[pos], 1, size - pos, f)))
+			break;
+		pos += ret;
+	}
+	if (!feof(f))
+	{
+		free(data);
+		return false;
+	}
+	shader->code = data;
+	shader->size = pos;
+	return true;
+}
+
+struct nlist *lookup(char *);
+char *strdup(char *);
+
+struct nlist *install(char *name, char *defn)
+{
+	struct nlist *np;
+	unsigned hashval;
+	if ((np = lookup(name)) == NULL) {
+		np = (struct nlist *) malloc(sizeof(*np));
+		if (np == NULL || (np->name = strdup(name)) == NULL)
+			return NULL;
+		hashval = hash(name);
+		np->next = hashtab[hashval];
+		hashtab[hashval] = np;
+	} else
+		free((void *) np->defn);
+	if ((np->defn = strdup(defn)) == NULL)
+		return NULL;
+	return np;
+}
+
+int strcmp(char *s, char *t)
+{
+	for ( ; *s == *t; s++, t++)
+		if (*s == '\0')
+			return 0;
+	return *s - *t;
+}
+
+void vterm_keyboard_start_paste(VTerm *vt)
+{
+	if(vt->state->mode.bracketpaste)
+		vterm_push_output_sprintf_ctrl(vt, C1_CSI, "200~");
+}
+
+void vterm_keyboard_end_paste(VTerm *vt)
+{
+	if(vt->state->mode.bracketpaste)
+		vterm_push_output_sprintf_ctrl(vt, C1_CSI, "201~");
+}
+
+void
+gtk_css_section_unref (GtkCssSection *section)
+{
+	g_return_if_fail (section != NULL);
+
+	section->ref_count -= 1;
+	if (section->ref_count > 0)
+		return;
+
+	if (section->parent)
+		gtk_css_section_unref (section->parent);
+	if (section->file)
+		g_object_unref (section->file);
+
+	g_free (section);
+}
+
+long
+_ttelldir (_TDIR * dirp)
+{
+	errno = 0;
+
+	if (!dirp)
+		{
+			errno = EFAULT;
+			return -1;
+		}
+	return dirp->dd_stat;
+}
+
+static int had_init_audio_ctrl(struct snd_pcm_substream *substream, struct snd_intelhad *intelhaddata)
+
+for (; t->map; t++) {
+	if (t->spk_mask == spk)
+		return t->map;
+	}
+	return 0;
+}
+
+static int had_calculate_maud_value(u32 aud_samp_freq, u32 link_rate)
+
+unsigned long long elfcorehdr_addr = ELFCORE_ADDR_MAX;
+EXPORT_SYMBOL_GPL(elfcorehdr_addr);
+
+static int __init setup_elfcorehdr(char *arg)
+{
+	char *end;
+	if (!arg)
+		return -EINVAL;
+	elfcorehdr_addr = memparse(arg, &end);
+	if (*end == '@') {
+		elfcorehdr_size = elfcorehdr_addr;
+		elfcorehdr_addr = memparse(end + 1, &end);
+	}
+	return end > arg ? 0 : -EINVAL;
+}
+
+rcu_read_lock();
+dec_rlimit_ucounts(task_ucounts(p), UCOUNT_RLIMIT_NPROC, 1);
+rcu_read_unlock();
+
+#ifdef CONFIG_POSIX_TIMERS
+	posix_cpu_timers_exit(tsk);
+	if (group_dead)
+		posix_cpu_timers_exit_group(tsk);
+#endif
+
+fail_nomem_anon_vma_fork:
+	mpol_put(vma_policy(tmp));
+fail_nomem_policy:
+	vm_area_free(tmp);
+fail_nomem:
+	retval = -ENOMEM;
+	vm_unacct_memory(charge);
+	goto loop_out;
+
+#define short_option(c) ((c) <= CHAR_MAX)
+
+static int silent_flag;
+static const int default_silent_flag = 0;
+static enum variable_origin silent_origin = o_default;
+
+const char *shell;
+char pwdbuf[256];
+char *pwd;
+shell = getenv ("SHELL");
+if (shell != NULL)
+	vms_gnv_shell = 1;
+
+# if defined SIGCHLD
+	bsd_signal (SIGCHLD, child_handler);
+# endif
+# if defined SIGCLD && SIGCLD != SIGCHLD
+	bsd_signal (SIGCLD, child_handler);
+# endif
+
+printf ("%sGNU Make %s
+", precede, version_string);
+	if (!remote_description || *remote_description == '\0')
+		printf (_("%sBuilt for %s
+"), precede, make_host);
+	else
+		printf (_("%sBuilt for %s (%s)
+"), precede, make_host, remote_description);
+#if MK_OS_W32
+	printf (_("%sANSI code page: %u
+"), precede, GetACP ());
+	printf (_("%sConsole code page: %u
+"), precede, GetConsoleOutputCP ());
+#endif
+
+GOptionContext *context;
+GError *error = NULL;
+ShellGlobal *global;
+GjsContext *js_context;
+const char *filename;
+char *title;
+uint8_t code;
+
+#define MIN_DOWNSCALE_SIZE 256.f
+#define MAX_RADIUS 12.f
+typedef enum
+{
+	ACTOR_PAINTED = 1 << 0,
+	BLUR_APPLIED = 1 << 1,
+} CacheFlags;
+
+typedef struct
+{
+	CoglFramebuffer *framebuffer;
+	CoglPipeline *pipeline;
+	CoglTexture *texture;
+} FramebufferData;
+
+if (error)
+	keyval = mods = 0;
+if (accelerator_key)
+	*accelerator_key = keyval;
+if (accelerator_mods)
+	*accelerator_mods = mods;
+
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+	int len;
+	cin >> len;
+	vector <int> array(len);
+	int sum = 0;
+	for(int i = 0; i < len; i++){
+		cin >> array[i];
+		sum += array[i];
+	}
+	cout << sum;
+	return 0;
+}
+
+float Q_rsqrt( float number )
+{
+	long i;
+	float x2, y;
+	const float threehalfs = 1.5F;
+
+	x2 = number * 0.5F;
+	y  = number;
+	i  = * ( long * ) &y;
+	i  = 0x5f3759df - ( i >> 1 );
+	y  = * ( float * ) &i;
+	y  = y * ( threehalfs - ( x2 * y * y ) );
+	return y;
+}
+
+#include <iostream>
+int main() {
+	int arr1[10];
+	const int n = 10;
+	int arr2[n];
+	return 0;
+}
+
+int main() { int arr[6] = {10, 20, 30, 40}; }
+
+#include <stdio.h>
+int main() {
+	int arr[5];
+	arr[0] = 5;
+	arr[2] = -10;
+	arr[3 / 2] = 2;
+	arr[3] = arr[0];
+	printf("%d %d %d %d", arr[0], arr[1], arr[2], arr[3]);
+	return 0;
+}
+
+#include <iostream>
+using namespace std;
+int main() {
+	int x[3][2] = {{0, 1}, {2, 3}, {4, 5}};
+	for (int i = 0; i < 3; i++) {
+		for (int j = 0; j < 2; j++) {
+			cout << "Element at x[" << i << "][" << j << "]: ";
+			cout << x[i][j] << endl;
+		}
+	}
+	return 0;
+}
+
+#include <cstring>
+#include <iostream>
+using namespace std;
+int main() {
+	char str[] = "This is a string";
+	char *ch = strrchr(str, 'a');
+	cout << ch - str + 1;
+	return 0;
+}
+
+#include <iostream>
+int max(int x, int y) {
+	if (x > y)
+		return x;
+	else
+		return y;
+}
+
+#include <iostream>
+using namespace std;
+int main() {
+	int a = 10, b = 20;
+	int m = max(a, b);
+	cout << "m is " << m;
+	return 0;
+}
+
+void fun(int x) { x = 30; }
+
+void fun(int *ptr) { *ptr = 30; }
+
+class CImage {
+public:
+	CImage();
+	~CImage();
+	struct SImageInfo *pImageInfo;
+	void Rotate(double angle);
+	void Scale(double scaleFactorX, double scaleFactorY);
+	void Move(int toX, int toY);
+private:
+	void InitImageInfo();
+};
+
+#include <iostream>
+using namespace std;
+void swap(int &first, int &second) {
+	int temp = first;
+	first = second;
+	second = temp;
+}
+
+struct Student {
+	string name;
+	string address;
+	int rollNo;
+};
+
+void print(const Student &s) {
+	cout << s.name << "  " << s.address << "  " << s.rollNo << '\n';
+}
+
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+	vector<int> vect{10, 20, 30, 40};
+	for (int &x : vect) {
+		x = x + 5;
+	}
+	for (int x : vect) {
+		cout << x << " ";
+	}
+	cout << '\n';
+	return 0;
+}
+
+int &fun() {
+	static int x = 10;
+	return x;
+}
+
+int fun(int &x) { return x; }
+
+class Test {
+private:
+	int x;
+public:
+	void setX(int x) { this->x = x; }
+	void print() { cout << "x = " << x << endl; }
+};
+
+Test &Test::func() {
+	// Some processing
+	return *this;
+}
+
+class Test {
+private:
+	int x;
+public:
+	Test(int x = 0) { this->x = x; }
+	void change(Test *t) { this = t; }
+	void print() { cout << "x = " << x << endl; }
+};
+
+class person {
+	char name[20];
+	int id;
+public:
+	void getdetails() {}
+};
+
+class Geeks {
+public:
+	string geekname;
+	void printname() { cout << "Geekname is: " << geekname; }
+};
+
+class Geeks {
+public:
+	int id;
+	~Geeks() { cout << "Destructor called for id: " << id << endl; }
+};
+
+int main() {
+	Geeks obj1;
+	obj1.id = 7;
+	int i = 0;
+	while (i < 5) {
+		Geeks obj2;
+		obj2.id = i;
+		i++;
+	}
+	return 0;
+}
+
+class Person {
+	int id;
+	char name[100];
+public:
+	void set_p();
+	void display_p();
+};
+void Person::set_p() {
+	cout << "Enter the Id:";
+	cin >> id;
+	fflush(stdin);
+	cout << "Enter the Name:";
+	cin.get(name, 100);
+}
+
+class Student : private Person {
+	char course[50];
+	int fee;
+public:
+	void set_s();
+	void display_s();
+};
+
+void Student::set_s() {
+	set_p();
+	cout << "Enter the Course Name:";
+	fflush(stdin);
+	cin.getline(course, 50);
+	cout << "Enter the Course Fee:";
+	cin >> fee;
+}
+
+void Student::display_s() {
+	display_p();
+	cout << "t" << course << "	" << fee;
+}
+
+int main() {
+	Student s;
+	s.set_s();
+	s.display_s();
+	return 0;
+}
+
+void Person::set_p(int id, char n[]) {
+	this->id = id;
+	strcpy(this->name, n);
+}
+
+void setup() {
+	Serial.begin(9600);
+}
+void loop() {
+	int sensorValue = analogRead(A0);
+	Serial.println(sensorValue);
+	delay(1);
+}
+
+void setup() {
+	pinMode(LED_BUILTIN, OUTPUT);
+}
+void loop() {
+	digitalWrite(LED_BUILTIN, HIGH);
+	delay(1000);
+	digitalWrite(LED_BUILTIN, LOW);
+	delay(1000);
+}
+
+int pushButton = 2;
+void setup() {
+	Serial.begin(9600);
+	pinMode(pushButton, INPUT);
+}
+void loop() {
+	int buttonState = digitalRead(pushButton);
+	Serial.println(buttonState);
+}
+
+int led = 9;
+int brightness = 0;
+int fadeAmount = 5;
+void setup() {
+	pinMode(led, OUTPUT);
+}
+void loop() {
+	analogWrite(led, brightness);
+	brightness = brightness + fadeAmount;
+	if (brightness <= 0 || brightness >= 255) {
+		fadeAmount = -fadeAmount;
+	}
+	delay(30);
+}
+
+void setup() {
+	Serial.begin(9600);
+}
+void loop() {
+	int sensorValue = analogRead(A0);
+	float voltage = sensorValue * (5.0 / 1023.0);
+	Serial.println(voltage);
+}
+
+const int ledPin = LED_BUILTIN;
+int ledState = LOW;
+unsigned long previousMillis = 0;
+const long interval = 1000;
+void setup() {
+	pinMode(ledPin, OUTPUT);
+}
+void loop() {
+	unsigned long currentMillis = millis();
+	if (currentMillis - previousMillis >= interval) {
+		previousMillis = currentMillis;
+		if (ledState == LOW) {
+			ledState = HIGH;
+		} else {
+			ledState = LOW;
+		}
+		digitalWrite(ledPin, ledState);
+	}
+}
+
+const int buttonPin = 2;
+const int ledPin = 13;
+int buttonState = 0;
+void setup() {
+	pinMode(ledPin, OUTPUT);
+	pinMode(buttonPin, INPUT);
+}
+void loop() {
+	buttonState = digitalRead(buttonPin);
+	if (buttonState == HIGH) {
+		digitalWrite(ledPin, HIGH);
+	} else {
+		digitalWrite(ledPin, LOW);
+	}
+}
+
+const int buttonPin = 2;
+const int ledPin = 13;
+int ledState = HIGH;
+int buttonState;
+int lastButtonState = LOW;
+unsigned long lastDebounceTime = 0;
+unsigned long debounceDelay = 50;
+void setup() {
+	pinMode(buttonPin, INPUT);
+	pinMode(ledPin, OUTPUT);
+	digitalWrite(ledPin, ledState);
+}
+void loop() {
+	int reading = digitalRead(buttonPin);
+	if (reading != lastButtonState) {
+		lastDebounceTime = millis();
+	}
+	if ((millis() - lastDebounceTime) > debounceDelay) {
+		if (reading != buttonState) {
+			buttonState = reading;
+			if (buttonState == HIGH) {
+				ledState = !ledState;
+			}
+		}
+	}
+	digitalWrite(ledPin, ledState);
+	lastButtonState = reading;
+}
+
+void setup() {
+	Serial.begin(9600);
+	pinMode(2, INPUT_PULLUP);
+	pinMode(13, OUTPUT);
+}
+void loop() {
+	int sensorVal = digitalRead(2);
+	Serial.println(sensorVal);
+	if (sensorVal == HIGH) {
+		digitalWrite(13, LOW);
+	} else {
+		digitalWrite(13, HIGH);
+	}
+}
+
+const int buttonPin = 2;
+const int ledPin = 13;
+int buttonPushCounter = 0;
+int buttonState = 0;
+int lastButtonState = 0;
+void setup() {
+	pinMode(buttonPin, INPUT);
+	pinMode(ledPin, OUTPUT);
+	Serial.begin(9600);
+}
+void loop() {
+	buttonState = digitalRead(buttonPin);
+	if (buttonState != lastButtonState) {
+		if (buttonState == HIGH) {
+			buttonPushCounter++;
+			Serial.println("on");
+			Serial.print("number of button pushes: ");
+			Serial.println(buttonPushCounter);
+		} else {
+			Serial.println("off");
+		}
+		delay(50);
+	}
+	lastButtonState = buttonState;
+	if (buttonPushCounter % 4 == 0) {
+		digitalWrite(ledPin, HIGH);
+	} else {
+		digitalWrite(ledPin, LOW);
+	}
+}
+
+#include "pitches.h"
+const int threshold = 10;
+int notes[] = {
+	NOTE_A4, NOTE_B4, NOTE_C3
+};
+void setup() {
+}
+void loop() {
+	for (int thisSensor = 0; thisSensor < 3; thisSensor++) {
+		int sensorReading = analogRead(thisSensor);
+		if (sensorReading > threshold) {
+			tone(8, notes[thisSensor], 20);
+		}
+	}
+}
+
+#include "pitches.h"
+int melody[] = {
+	NOTE_C4, NOTE_G3, NOTE_G3, NOTE_A3, NOTE_G3, 0, NOTE_B3, NOTE_C4
+};
+int noteDurations[] = {
+	4, 8, 8, 4, 4, 4, 4, 4
+};
+void setup() {
+	for (int thisNote = 0; thisNote < 8; thisNote++) {
+		int noteDuration = 1000 / noteDurations[thisNote];
+		tone(8, melody[thisNote], noteDuration);
+		int pauseBetweenNotes = noteDuration * 1.30;
+		delay(pauseBetweenNotes);
+		noTone(8);
+	}
+}
+void loop() {
+}
+
+void setup() {
+}
+void loop() {
+	noTone(8);
+	tone(6, 440, 200);
+	delay(200);
+	noTone(6);
+	tone(7, 494, 500);
+	delay(500);
+	noTone(7);
+	tone(8, 523, 300);
+	delay(300);
+}
+
+void setup() {
+	Serial.begin(9600);
+}
+void loop() {
+	int sensorReading = analogRead(A0);
+	Serial.println(sensorReading);
+	int thisPitch = map(sensorReading, 400, 1000, 120, 1500);
+	tone(9, thisPitch, 10);
+	delay(1);
+}
+
+const int analogInPin = A0;
+const int analogOutPin = 9;
+int sensorValue = 0;
+int outputValue = 0;
+void setup() {
+	Serial.begin(9600);
+}
+void loop() {
+	sensorValue = analogRead(analogInPin);
+	outputValue = map(sensorValue, 0, 1023, 0, 255);
+	analogWrite(analogOutPin, outputValue);
+	Serial.print("sensor = ");
+	Serial.print(sensorValue);
+	Serial.print("	 output = ");
+	Serial.println(outputValue);
+	delay(2);
+}
+
+int sensorPin = A0;
+int ledPin = 13;
+int sensorValue = 0;
+void setup() {
+	pinMode(ledPin, OUTPUT);
+}
+void loop() {
+	sensorValue = analogRead(sensorPin);
+	digitalWrite(ledPin, HIGH);
+	delay(sensorValue);
+	digitalWrite(ledPin, LOW);
+	delay(sensorValue);
+}
+
+const int lowestPin = 2;
+const int highestPin = 13;
+void setup() {
+	for (int thisPin = lowestPin; thisPin <= highestPin; thisPin++) {
+		pinMode(thisPin, OUTPUT);
+	}
+}
+void loop() {
+	for (int thisPin = lowestPin; thisPin <= highestPin; thisPin++) {
+		for (int brightness = 0; brightness < 255; brightness++) {
+			analogWrite(thisPin, brightness);
+			delay(2);
+		}
+		for (int brightness = 255; brightness >= 0; brightness--) {
+			analogWrite(thisPin, brightness);
+			delay(2);
+		}
+		delay(100);
+	}
+}
+
+const int sensorPin = A0;
+const int ledPin = 9;
+int sensorValue = 0;
+int sensorMin = 1023;
+int sensorMax = 0;
+void setup() {
+	pinMode(13, OUTPUT);
+	digitalWrite(13, HIGH);
+	while (millis() < 5000) {
+		sensorValue = analogRead(sensorPin);
+		if (sensorValue > sensorMax) {
+			sensorMax = sensorValue;
+		}
+		if (sensorValue < sensorMin) {
+			sensorMin = sensorValue;
+		}
+	}
+	digitalWrite(13, LOW);
+}
+void loop() {
+	sensorValue = analogRead(sensorPin);
+	sensorValue = constrain(sensorValue, sensorMin, sensorMax);
+	sensorValue = map(sensorValue, sensorMin, sensorMax, 0, 255);
+	analogWrite(ledPin, sensorValue);
+}
+
+int ledPin = 9;
+void setup() {
+}
+void loop() {
+	for (int fadeValue = 0 ; fadeValue <= 255; fadeValue += 5) {
+		analogWrite(ledPin, fadeValue);
+		delay(30);
+	}
+	for (int fadeValue = 255 ; fadeValue >= 0; fadeValue -= 5) {
+		analogWrite(ledPin, fadeValue);
+		delay(30);
+	}
+}
+
+const int numReadings = 10;
+int readings[numReadings];
+int readIndex = 0;
+int total = 0;
+int average = 0;
+int inputPin = A0;
+void setup() {
+	Serial.begin(9600);
+	for (int thisReading = 0; thisReading < numReadings; thisReading++) {
+		readings[thisReading] = 0;
+	}
+}
+void loop() {
+	total = total - readings[readIndex];
+	readings[readIndex] = analogRead(inputPin);
+	total = total + readings[readIndex];
+	readIndex = readIndex + 1;
+	if (readIndex >= numReadings) {
+		readIndex = 0;
+	}
+	average = total / numReadings;
+	Serial.println(average);
+}
+
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	Serial.println("ASCII Table ~ Character Map");
+}
+int thisByte = 33;
+void loop() {
+	Serial.write(thisByte);
+	Serial.print(", dec: ");
+	Serial.print(thisByte);
+	Serial.print(", hex: ");
+	Serial.print(thisByte, HEX);
+	Serial.print(", oct: ");
+	Serial.print(thisByte, OCT);
+	Serial.print(", bin: ");
+	Serial.println(thisByte, BIN);
+	if (thisByte == 126) {
+		while (true) {
+			continue;
+		}
+	}
+	thisByte++;
+}
+
+const int ledPin = 9;
+void setup() {
+	Serial.begin(9600);
+	pinMode(ledPin, OUTPUT);
+}
+void loop() {
+	byte brightness;
+	if (Serial.available()) {
+		brightness = Serial.read();
+		analogWrite(ledPin, brightness);
+	}
+}
+
+void setup() {
+	Serial.begin(9600);
+}
+void loop() {
+	Serial.println(analogRead(A0));
+	delay(2);
+}
+
+void setup() {
+	Serial.begin(31250);
+}
+void loop() {
+	for (int note = 0x1E; note < 0x5A; note ++) {
+		noteOn(0x90, note, 0x45);
+		delay(100);
+		noteOn(0x90, note, 0x00);
+		delay(100);
+	}
+}
+void noteOn(int cmd, int pitch, int velocity) {
+	Serial.write(cmd);
+	Serial.write(pitch);
+	Serial.write(velocity);
+}
+
+void setup() {
+	Serial.begin(9600);
+	Serial1.begin(9600);
+}
+void loop() {
+	if (Serial1.available()) {
+		int inByte = Serial1.read();
+		Serial.write(inByte);
+	}
+	if (Serial.available()) {
+		int inByte = Serial.read();
+		Serial1.write(inByte);
+	}
+}
+
+const int ledPin = 13;
+int incomingByte;
+void setup() {
+	Serial.begin(9600);
+	pinMode(ledPin, OUTPUT);
+}
+void loop() {
+	if (Serial.available() > 0) {
+		incomingByte = Serial.read();
+		if (incomingByte == 'H') {
+			digitalWrite(ledPin, HIGH);
+		}
+		if (incomingByte == 'L') {
+			digitalWrite(ledPin, LOW);
+		}
+	}
+}
+
+const int redPin = 3;
+const int greenPin = 5;
+const int bluePin = 6;
+void setup() {
+	Serial.begin(9600);
+	pinMode(redPin, OUTPUT);
+	pinMode(greenPin, OUTPUT);
+	pinMode(bluePin, OUTPUT);
+}
+void loop() {
+	while (Serial.available() > 0) {
+		int red = Serial.parseInt();
+		int green = Serial.parseInt();
+		int blue = Serial.parseInt();
+		if (Serial.read() == '
+') {
+			red = 255 - constrain(red, 0, 255);
+			green = 255 - constrain(green, 0, 255);
+			blue = 255 - constrain(blue, 0, 255);
+			analogWrite(redPin, red);
+			analogWrite(greenPin, green);
+			analogWrite(bluePin, blue);
+			Serial.print(red, HEX);
+			Serial.print(green, HEX);
+			Serial.println(blue, HEX);
+		}
+	}
+}
+
+int firstSensor = 0;
+int secondSensor = 0;
+int thirdSensor = 0;
+int inByte = 0;
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	pinMode(2, INPUT);
+	establishContact();
+}
+void loop() {
+	if (Serial.available() > 0) {
+		inByte = Serial.read();
+		firstSensor = analogRead(A0) / 4;
+		delay(10);
+		secondSensor = analogRead(1) / 4;
+		thirdSensor = map(digitalRead(2), 0, 1, 0, 255);
+		Serial.write(firstSensor);
+		Serial.write(secondSensor);
+		Serial.write(thirdSensor);
+	}
+}
+void establishContact() {
+	while (Serial.available() <= 0) {
+		Serial.print('A');
+		delay(300);
+	}
+}
+
+int firstSensor = 0;
+int secondSensor = 0;
+int thirdSensor = 0;
+int inByte = 0;
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	pinMode(2, INPUT);
+	establishContact();
+}
+void loop() {
+	if (Serial.available() > 0) {
+		inByte = Serial.read();
+		firstSensor = analogRead(A0);
+		secondSensor = analogRead(A1);
+		thirdSensor = map(digitalRead(2), 0, 1, 0, 255);
+		Serial.print(firstSensor);
+		Serial.print(",");
+		Serial.print(secondSensor);
+		Serial.print(",");
+		Serial.println(thirdSensor);
+	}
+}
+void establishContact() {
+	while (Serial.available() <= 0) {
+		Serial.println("0,0,0");
+		delay(300);
+	}
+}
+
+String inputString = "";
+bool stringComplete = false;
+void setup() {
+	Serial.begin(9600);
+	inputString.reserve(200);
+}
+void loop() {
+	if (stringComplete) {
+		Serial.println(inputString);
+		inputString = "";
+		stringComplete = false;
+	}
+}
+void serialEvent() {
+	while (Serial.available()) {
+		char inChar = (char)Serial.read();
+		inputString += inChar;
+		if (inChar == '
+') {
+			stringComplete = true;
+		}
+	}
+}
+
+void setup() {
+	Serial.begin(9600);
+	Serial1.begin(9600);
+}
+void loop() {
+	if (Serial.available()) {
+		Serial1.write(Serial.read());
+	}
+	if (Serial1.available()) {
+		Serial.write(Serial1.read());
+	}
+}
+
+const int redPin = A0;
+const int greenPin = A1;
+const int bluePin = A2;
+void setup() {
+	Serial.begin(9600);
+}
+void loop() {
+	Serial.print(analogRead(redPin));
+	Serial.print(",");
+	Serial.print(analogRead(greenPin));
+	Serial.print(",");
+	Serial.println(analogRead(bluePin));
+}
+
+int timer = 100;
+int ledPins[] = {
+	2, 7, 4, 6, 5, 3
+};
+int pinCount = 6;
+void setup() {
+	for (int thisPin = 0; thisPin < pinCount; thisPin++) {
+		pinMode(ledPins[thisPin], OUTPUT);
+	}
+}
+void loop() {
+	for (int thisPin = 0; thisPin < pinCount; thisPin++) {
+		digitalWrite(ledPins[thisPin], HIGH);
+		delay(timer);
+		digitalWrite(ledPins[thisPin], LOW);
+	}
+	for (int thisPin = pinCount - 1; thisPin >= 0; thisPin--) {
+		digitalWrite(ledPins[thisPin], HIGH);
+		delay(timer);
+		digitalWrite(ledPins[thisPin], LOW);
+	}
+}
+
+int timer = 100;
+void setup() {
+	for (int thisPin = 2; thisPin < 8; thisPin++) {
+		pinMode(thisPin, OUTPUT);
+	}
+}
+void loop() {
+	for (int thisPin = 2; thisPin < 8; thisPin++) {
+		digitalWrite(thisPin, HIGH);
+		delay(timer);
+		digitalWrite(thisPin, LOW);
+	}
+	for (int thisPin = 7; thisPin >= 2; thisPin--) {
+		digitalWrite(thisPin, HIGH);
+		delay(timer);
+		digitalWrite(thisPin, LOW);
+	}
+}
+
+const int analogPin = A0;
+const int ledPin = 13;
+const int threshold = 400;
+void setup() {
+	pinMode(ledPin, OUTPUT);
+	Serial.begin(9600);
+}
+void loop() {
+	int analogValue = analogRead(analogPin);
+	if (analogValue > threshold) {
+		digitalWrite(ledPin, HIGH);
+	} else {
+		digitalWrite(ledPin, LOW);
+	}
+	Serial.println(analogValue);
+	delay(1);
+}
+
+const int sensorPin = A0;
+const int ledPin = 9;
+const int indicatorLedPin = 13;
+const int buttonPin = 2;
+int sensorMin = 1023;
+int sensorMax = 0;
+int sensorValue = 0;
+void setup() {
+	pinMode(indicatorLedPin, OUTPUT);
+	pinMode(ledPin, OUTPUT);
+	pinMode(buttonPin, INPUT);
+}
+void loop() {
+	while (digitalRead(buttonPin) == HIGH) {
+		calibrate();
+	}
+	digitalWrite(indicatorLedPin, LOW);
+	sensorValue = analogRead(sensorPin);
+	sensorValue = map(sensorValue, sensorMin, sensorMax, 0, 255);
+	sensorValue = constrain(sensorValue, 0, 255);
+	analogWrite(ledPin, sensorValue);
+}
+void calibrate() {
+	digitalWrite(indicatorLedPin, HIGH);
+	sensorValue = analogRead(sensorPin);
+	if (sensorValue > sensorMax) {
+		sensorMax = sensorValue;
+	}
+	if (sensorValue < sensorMin) {
+		sensorMin = sensorValue;
+	}
+}
+
+const int sensorMin = 0;
+const int sensorMax = 600;
+void setup() {
+	Serial.begin(9600);
+}
+void loop() {
+	int sensorReading = analogRead(A0);
+	int range = map(sensorReading, sensorMin, sensorMax, 0, 3);
+	switch (range) {
+		case 0:
+			Serial.println("dark");
+			break;
+		case 1:
+			Serial.println("dim");
+			break;
+		case 2:
+			Serial.println("medium");
+			break;
+		case 3:
+			Serial.println("bright");
+			break;
+	}
+	delay(1);
+}
+
+void setup() {
+	Serial.begin(9600);
+	for (int thisPin = 2; thisPin < 7; thisPin++) {
+		pinMode(thisPin, OUTPUT);
+	}
+}
+void loop() {
+	if (Serial.available() > 0) {
+		int inByte = Serial.read();
+		switch (inByte) {
+			case 'a':
+				digitalWrite(2, HIGH);
+				break;
+			case 'b':
+				digitalWrite(3, HIGH);
+				break;
+			case 'c':
+				digitalWrite(4, HIGH);
+				break;
+			case 'd':
+				digitalWrite(5, HIGH);
+				break;
+			case 'e':
+				digitalWrite(6, HIGH);
+				break;
+			default:
+				for (int thisPin = 2; thisPin < 7; thisPin++) {
+					digitalWrite(thisPin, LOW);
+				}
+		}
+	}
+}
+
+const int ledPin = 13;
+const int knockSensor = A0;
+const int threshold = 100;
+int sensorReading = 0;
+int ledState = LOW;
+void setup() {
+	pinMode(ledPin, OUTPUT);
+	Serial.begin(9600);
+}
+void loop() {
+	sensorReading = analogRead(knockSensor);
+	if (sensorReading >= threshold) {
+		ledState = !ledState;
+		digitalWrite(ledPin, ledState);
+		Serial.println("Knock!");
+	}
+	delay(100);
+}
+
+const int xPin = 2;
+const int yPin = 3;
+void setup() {
+	Serial.begin(9600);
+	pinMode(xPin, INPUT);
+	pinMode(yPin, INPUT);
+}
+void loop() {
+	int pulseX, pulseY;
+	int accelerationX, accelerationY;
+	pulseX = pulseIn(xPin, HIGH);
+	pulseY = pulseIn(yPin, HIGH);
+	accelerationX = ((pulseX / 10) - 500) * 8;
+	accelerationY = ((pulseY / 10) - 500) * 8;
+	Serial.print(accelerationX);
+	Serial.print("	");
+	Serial.print(accelerationY);
+	Serial.println();
+	delay(100);
+}
+
+const int pingPin = 7;
+void setup() {
+	Serial.begin(9600);
+}
+void loop() {
+	long duration, inches, cm;
+	pinMode(pingPin, OUTPUT);
+	digitalWrite(pingPin, LOW);
+	delayMicroseconds(2);
+	digitalWrite(pingPin, HIGH);
+	delayMicroseconds(5);
+	digitalWrite(pingPin, LOW);
+	pinMode(pingPin, INPUT);
+	duration = pulseIn(pingPin, HIGH);
+	inches = microsecondsToInches(duration);
+	cm = microsecondsToCentimeters(duration);
+	Serial.print(inches);
+	Serial.print("in, ");
+	Serial.print(cm);
+	Serial.print("cm");
+	Serial.println();
+	delay(100);
+}
+long microsecondsToInches(long microseconds) {
+	return microseconds / 74 / 2;
+}
+long microsecondsToCentimeters(long microseconds) {
+	return microseconds / 29 / 2;
+}
+
+const int row[8] = {
+	2, 7, 19, 5, 13, 18, 12, 16
+};
+const int col[8] = {
+	6, 11, 10, 3, 17, 4, 8, 9
+};
+int pixels[8][8];
+int x = 5;
+int y = 5;
+void setup() {
+	for (int thisPin = 0; thisPin < 8; thisPin++) {
+		pinMode(col[thisPin], OUTPUT);
+		pinMode(row[thisPin], OUTPUT);
+		digitalWrite(col[thisPin], HIGH);
+	}
+	for (int x = 0; x < 8; x++) {
+		for (int y = 0; y < 8; y++) {
+			pixels[x][y] = HIGH;
+		}
+	}
+}
+void loop() {
+	readSensors();
+	refreshScreen();
+}
+void readSensors() {
+	pixels[x][y] = HIGH;
+	x = 7 - map(analogRead(A0), 0, 1023, 0, 7);
+	y = map(analogRead(A1), 0, 1023, 0, 7);
+	pixels[x][y] = LOW;
+}
+void refreshScreen() {
+	for (int thisRow = 0; thisRow < 8; thisRow++) {
+		digitalWrite(row[thisRow], HIGH);
+		for (int thisCol = 0; thisCol < 8; thisCol++) {
+			int thisPixel = pixels[thisRow][thisCol];
+			digitalWrite(col[thisCol], thisPixel);
+			if (thisPixel == LOW) {
+				digitalWrite(col[thisCol], HIGH);
+			}
+		}
+		digitalWrite(row[thisRow], LOW);
+	}
+}
+
+const int analogPin = A0;
+const int ledCount = 10;
+int ledPins[] = {
+	2, 3, 4, 5, 6, 7, 8, 9, 10, 11
+};
+void setup() {
+	for (int thisLed = 0; thisLed < ledCount; thisLed++) {
+		pinMode(ledPins[thisLed], OUTPUT);
+	}
+}
+void loop() {
+	int sensorReading = analogRead(analogPin);
+	int ledLevel = map(sensorReading, 0, 1023, 0, ledCount);
+	for (int thisLed = 0; thisLed < ledCount; thisLed++) {
+		if (thisLed < ledLevel) {
+			digitalWrite(ledPins[thisLed], HIGH);
+		}
+		else {
+			digitalWrite(ledPins[thisLed], LOW);
+		}
+	}
+}
+
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	Serial.println("send any byte and I'll tell you everything I can about it");
+	Serial.println();
+}
+void loop() {
+	if (Serial.available() > 0) {
+		int thisChar = Serial.read();
+		Serial.print("You sent me: \\'");
+		Serial.write(thisChar);
+		Serial.print("\\' ASCII Value: ");
+		Serial.println(thisChar);
+		if (isAlphaNumeric(thisChar)) {
+			Serial.println("it's alphanumeric");
+		}
+		if (isAlpha(thisChar)) {
+			Serial.println("it's alphabetic");
+		}
+		if (isAscii(thisChar)) {
+			Serial.println("it's ASCII");
+		}
+		if (isWhitespace(thisChar)) {
+			Serial.println("it's whitespace");
+		}
+		if (isControl(thisChar)) {
+			Serial.println("it's a control character");
+		}
+		if (isDigit(thisChar)) {
+			Serial.println("it's a numeric digit");
+		}
+		if (isGraph(thisChar)) {
+			Serial.println("it's a printable character that's not whitespace");
+		}
+		if (isLowerCase(thisChar)) {
+			Serial.println("it's lower case");
+		}
+		if (isPrintable(thisChar)) {
+			Serial.println("it's printable");
+		}
+		if (isPunct(thisChar)) {
+			Serial.println("it's punctuation");
+		}
+		if (isSpace(thisChar)) {
+			Serial.println("it's a space character");
+		}
+		if (isUpperCase(thisChar)) {
+			Serial.println("it's upper case");
+		}
+		if (isHexadecimalDigit(thisChar)) {
+			Serial.println("it's a valid hexadecimaldigit (i.e. 0 - 9, a - F, or A - F)");
+		}
+		Serial.println();
+		Serial.println("Give me another byte:");
+		Serial.println();
+	}
+}
+
+String stringOne, stringTwo, stringThree;
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	stringOne = String("You added ");
+	stringTwo = String("this string");
+	stringThree = String();
+	Serial.println("
+
+Adding Strings together (concatenation):");
+	Serial.println();
+}
+void loop() {
+	stringThree = stringOne + 123;
+	Serial.println(stringThree);
+	stringThree = stringOne + 123456789;
+	Serial.println(stringThree);
+	stringThree = stringOne + 'A';
+	Serial.println(stringThree);
+	stringThree = stringOne + "abc";
+	Serial.println(stringThree);
+	stringThree = stringOne + stringTwo;
+	Serial.println(stringThree);
+	int sensorValue = analogRead(A0);
+	stringOne = "Sensor value: ";
+	stringThree = stringOne + sensorValue;
+	Serial.println(stringThree);
+	stringOne = "millis() value: ";
+	stringThree = stringOne + millis();
+	Serial.println(stringThree);
+	while (true);
+}
+
+String stringOne, stringTwo;
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	stringOne = String("Sensor ");
+	stringTwo = String("value");
+	Serial.println("
+
+Appending to a String:");
+	Serial.println();
+}
+void loop() {
+	Serial.println(stringOne);
+	stringOne += stringTwo;
+	Serial.println(stringOne);
+	stringOne += " for input ";
+	Serial.println(stringOne);
+	stringOne += 'A';
+	Serial.println(stringOne);
+	stringOne += 0;
+	Serial.println(stringOne);
+	stringOne += ": ";
+	Serial.println(stringOne);
+	stringOne += analogRead(A0);
+	Serial.println(stringOne);
+	Serial.println("
+
+changing the Strings' values");
+	stringOne = "A long integer: ";
+	stringTwo = "The millis(): ";
+	stringOne += 123456789;
+	Serial.println(stringOne);
+	stringTwo.concat(millis());
+	Serial.println(stringTwo);
+	while (true);
+}
+
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	Serial.println("
+
+String case changes:");
+	Serial.println();
+}
+void loop() {
+	String stringOne = "<html><head><body>";
+	Serial.println(stringOne);
+	stringOne.toUpperCase();
+	Serial.println(stringOne);
+	String stringTwo = "</BODY></HTML>";
+	Serial.println(stringTwo);
+	stringTwo.toLowerCase();
+	Serial.println(stringTwo);
+	while (true);
+}
+
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	Serial.println("
+
+String charAt() and setCharAt():");
+}
+void loop() {
+	String reportString = "SensorReading: 456";
+	Serial.println(reportString);
+	char mostSignificantDigit = reportString.charAt(15);
+	String message = "Most significant digit of the sensor reading is: ";
+	Serial.println(message + mostSignificantDigit);
+	Serial.println();
+	reportString.setCharAt(13, '=');
+	Serial.println(reportString);
+	while (true);
+}
+
+String stringOne, stringTwo;
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	stringOne = String("this");
+	stringTwo = String("that");
+	Serial.println("
+
+Comparing Strings:");
+	Serial.println();
+}
+void loop() {
+	if (stringOne == "this") {
+		Serial.println("StringOne == \\"this\\"");
+	}
+	if (stringOne != stringTwo) {
+		Serial.println(stringOne + " =! " + stringTwo);
+	}
+	stringOne = "This";
+	stringTwo = "this";
+	if (stringOne != stringTwo) {
+		Serial.println(stringOne + " =! " + stringTwo);
+	}
+	if (stringOne.equals(stringTwo)) {
+		Serial.println(stringOne + " equals " + stringTwo);
+	} else {
+		Serial.println(stringOne + " does not equal " + stringTwo);
+	}
+	if (stringOne.equalsIgnoreCase(stringTwo)) {
+		Serial.println(stringOne + " equals (ignoring case) " + stringTwo);
+	} else {
+		Serial.println(stringOne + " does not equal (ignoring case) " + stringTwo);
+	}
+	stringOne = "1";
+	int numberOne = 1;
+	if (stringOne.toInt() == numberOne) {
+		Serial.println(stringOne + " = " + numberOne);
+	}
+	stringOne = "2";
+	stringTwo = "1";
+	if (stringOne >= stringTwo) {
+		Serial.println(stringOne + " >= " + stringTwo);
+	}
+	stringOne = String("Brown");
+	if (stringOne < "Charles") {
+		Serial.println(stringOne + " < Charles");
+	}
+	if (stringOne > "Adams") {
+		Serial.println(stringOne + " > Adams");
+	}
+	if (stringOne <= "Browne") {
+		Serial.println(stringOne + " <= Browne");
+	}
+	if (stringOne >= "Brow") {
+		Serial.println(stringOne + " >= Brow");
+	}
+	stringOne = "Cucumber";
+	stringTwo = "Cucuracha";
+	if (stringOne.compareTo(stringTwo) < 0) {
+		Serial.println(stringOne + " comes before " + stringTwo);
+	} else {
+		Serial.println(stringOne + " comes after " + stringTwo);
+	}
+	delay(10000);
+	while (true) {
+		stringOne = "Sensor: ";
+		stringTwo = "Sensor: ";
+		stringOne += analogRead(A0);
+		stringTwo += analogRead(A5);
+		if (stringOne.compareTo(stringTwo) < 0) {
+			Serial.println(stringOne + " comes before " + stringTwo);
+		} else {
+			Serial.println(stringOne + " comes after " + stringTwo);
+		}
+	}
+}
+
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	Serial.println("
+
+String Constructors:");
+	Serial.println();
+}
+void loop() {
+	String stringOne = "Hello String";
+	Serial.println(stringOne);
+	stringOne = String('a');
+	Serial.println(stringOne);
+	String stringTwo = String("This is a string");
+	Serial.println(stringTwo);
+	stringOne = String(stringTwo + " with more");
+	Serial.println(stringOne);
+	stringOne = String(13);
+	Serial.println(stringOne);
+	stringOne = String(analogRead(A0), DEC);
+	Serial.println(stringOne);
+	stringOne = String(45, HEX);
+	Serial.println(stringOne);
+	stringOne = String(255, BIN);
+	Serial.println(stringOne);
+	stringOne = String(millis(), DEC);
+	Serial.println(stringOne);
+	stringOne = String(5.698, 3);
+	Serial.println(stringOne);
+	stringOne = String(5.698, 2);
+	Serial.println(stringOne);
+	while (true);
+}
+
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	Serial.println("
+
+String indexOf() and lastIndexOf() functions:");
+	Serial.println();
+}
+void loop() {
+	String stringOne = "<HTML><HEAD><BODY>";
+	int firstClosingBracket = stringOne.indexOf('>');
+	Serial.println("The index of > in the string " + stringOne + " is " + firstClosingBracket);
+	stringOne = "<HTML><HEAD><BODY>";
+	int secondOpeningBracket = firstClosingBracket + 1;
+	int secondClosingBracket = stringOne.indexOf('>', secondOpeningBracket);
+	Serial.println("The index of the second > in the string " + stringOne + " is " + secondClosingBracket);
+	stringOne = "<HTML><HEAD><BODY>";
+	int bodyTag = stringOne.indexOf("<BODY>");
+	Serial.println("The index of the body tag in the string " + stringOne + " is " + bodyTag);
+	stringOne = "<UL><LI>item<LI>item<LI>item</UL>";
+	int firstListItem = stringOne.indexOf("<LI>");
+	int secondListItem = stringOne.indexOf("<LI>", firstListItem + 1);
+	Serial.println("The index of the second list tag in the string " + stringOne + " is " + secondListItem);
+	int lastOpeningBracket = stringOne.lastIndexOf('<');
+	Serial.println("The index of the last < in the string " + stringOne + " is " + lastOpeningBracket);
+	int lastListItem = stringOne.lastIndexOf("<LI>");
+	Serial.println("The index of the last list tag in the string " + stringOne + " is " + lastListItem);
+	stringOne = "<p>Lorem ipsum dolor sit amet</p><p>Ipsem</p><p>Quod</p>";
+	int lastParagraph = stringOne.lastIndexOf("<p");
+	int secondLastGraf = stringOne.lastIndexOf("<p", lastParagraph - 1);
+	Serial.println("The index of the second to last paragraph tag " + stringOne + " is " + secondLastGraf);
+	while (true);
+}
+
+String txtMsg = "";
+unsigned int lastStringLength = txtMsg.length();
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	Serial.println("
+
+String length():");
+	Serial.println();
+}
+void loop() {
+	while (Serial.available() > 0) {
+		char inChar = Serial.read();
+		txtMsg += inChar;
+	}
+	if (txtMsg.length() != lastStringLength) {
+		Serial.println(txtMsg);
+		Serial.println(txtMsg.length());
+		if (txtMsg.length() < 140) {
+			Serial.println("That's a perfectly acceptable text message");
+		} else {
+			Serial.println("That's too long for a text message.");
+		}
+		lastStringLength = txtMsg.length();
+	}
+}
+
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	Serial.println("
+
+String length() and trim():");
+	Serial.println();
+}
+void loop() {
+	String stringOne = "Hello!			";
+	Serial.print(stringOne);
+	Serial.print("<--- end of string. Length: ");
+	Serial.println(stringOne.length());
+	stringOne.trim();
+	Serial.print(stringOne);
+	Serial.print("<--- end of trimmed string. Length: ");
+	Serial.println(stringOne.length());
+	while (true);
+}
+
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	Serial.println("
+
+String replace:
+");
+	Serial.println();
+}
+void loop() {
+	String stringOne = "<html><head><body>";
+	Serial.println(stringOne);
+	String stringTwo = stringOne;
+	stringTwo.replace("<", "</");
+	Serial.println("Original string: " + stringOne);
+	Serial.println("Modified string: " + stringTwo);
+	String normalString = "bookkeeper";
+	Serial.println("normal: " + normalString);
+	String leetString = normalString;
+	leetString.replace('o', '0');
+	leetString.replace('e', '3');
+	Serial.println("l33tspeak: " + leetString);
+	while (true);
+}
+
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	Serial.println("
+
+String startsWith() and endsWith():");
+	Serial.println();
+}
+void loop() {
+	String stringOne = "HTTP/1.1 200 OK";
+	Serial.println(stringOne);
+	if (stringOne.startsWith("HTTP/1.1")) {
+		Serial.println("Server's using http version 1.1");
+	}
+	stringOne = "HTTP/1.1 200 OK";
+	if (stringOne.startsWith("200 OK", 9)) {
+		Serial.println("Got an OK from the server");
+	}
+	String sensorReading = "sensor = ";
+	sensorReading += analogRead(A0);
+	Serial.print(sensorReading);
+	if (sensorReading.endsWith("0")) {
+		Serial.println(". This reading is divisible by ten");
+	} else {
+		Serial.println(". This reading is not divisible by ten");
+	}
+	while (true);
+}
+
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	Serial.println("
+
+String substring():");
+	Serial.println();
+}
+void loop() {
+	String stringOne = "Content-Type: text/html";
+	Serial.println(stringOne);
+	if (stringOne.substring(19) == "html") {
+		Serial.println("It's an html file");
+	}
+	if (stringOne.substring(14, 18) == "text") {
+		Serial.println("It's a text-based file");
+	}
+	while (true);
+}
+
+String inString = "";
+void setup() {
+	Serial.begin(9600);
+	while (!Serial) {
+		;
+	}
+	Serial.println("
+
+String toInt():");
+	Serial.println();
+}
+void loop() {
+	while (Serial.available() > 0) {
+		int inChar = Serial.read();
+		if (isDigit(inChar)) {
+			inString += (char)inChar;
+		}
+		if (inChar == '
+') {
+			Serial.print("Value:");
+			Serial.println(inString.toInt());
+			Serial.print("String: ");
+			Serial.println(inString);
+			inString = "";
+		}
+	}
+}
+
+#define OSX 0
+#define WINDOWS 1
+#define UBUNTU 2
+#include "Keyboard.h"
+int platform = OSX;
+void setup() {
+	pinMode(2, INPUT_PULLUP);
+	Keyboard.begin();
+}
+void loop() {
+	while (digitalRead(2) == HIGH) {
+		delay(500);
+	}
+	delay(1000);
+	switch (platform) {
+		case OSX:
+			Keyboard.press(KEY_LEFT_GUI);
+			Keyboard.press(KEY_LEFT_SHIFT);
+			Keyboard.press('Q');
+			delay(100);
+			Keyboard.releaseAll();
+			Keyboard.write(KEY_RETURN);
+			break;
+		case WINDOWS:
+			Keyboard.press(KEY_LEFT_CTRL);
+			Keyboard.press(KEY_LEFT_ALT);
+			Keyboard.press(KEY_DELETE);
+			delay(100);
+			Keyboard.releaseAll();
+			delay(2000);
+			Keyboard.press(KEY_LEFT_ALT);
+			Keyboard.press('l');
+			Keyboard.releaseAll();
+			break;
+		case UBUNTU:
+			Keyboard.press(KEY_LEFT_CTRL);
+			Keyboard.press(KEY_LEFT_ALT);
+			Keyboard.press(KEY_DELETE);
+			delay(1000);
+			Keyboard.releaseAll();
+			Keyboard.write(KEY_RETURN);
+			break;
+	}
+	while (true);
+}
+
+#include "Keyboard.h"
+const int buttonPin = 4;
+int previousButtonState = HIGH;
+int counter = 0;
+void setup() {
+	pinMode(buttonPin, INPUT);
+	Keyboard.begin();
+}
+void loop() {
+	int buttonState = digitalRead(buttonPin);
+	if ((buttonState != previousButtonState)
+			&& (buttonState == HIGH)) {
+		counter++;
+		Keyboard.print("You pressed the button ");
+		Keyboard.print(counter);
+		Keyboard.println(" times.");
+	}
+	previousButtonState = buttonState;
+}
+
+#include "Keyboard.h"
+char ctrlKey = KEY_LEFT_GUI;
+void setup() {
+	pinMode(2, INPUT_PULLUP);
+	Keyboard.begin();
+}
+void loop() {
+	while (digitalRead(2) == HIGH) {
+		delay(500);
+	}
+	delay(1000);
+	Keyboard.press(ctrlKey);
+	Keyboard.press('n');
+	delay(100);
+	Keyboard.releaseAll();
+	delay(1000);
+	Keyboard.press(ctrlKey);
+	Keyboard.press('a');
+	delay(500);
+	Keyboard.releaseAll();
+	Keyboard.write(KEY_BACKSPACE);
+	delay(500);
+	Keyboard.println("void setup() {");
+	Keyboard.println("pinMode(13, OUTPUT);");
+	Keyboard.println("}");
+	Keyboard.println();
+	Keyboard.println("void loop() {");
+	Keyboard.println("digitalWrite(13, HIGH);");
+	Keyboard.print("delay(3000);");
+	for (int keystrokes = 0; keystrokes < 6; keystrokes++) {
+		delay(500);
+		Keyboard.write(KEY_BACKSPACE);
+	}
+	Keyboard.println("1000);");
+	Keyboard.println("digitalWrite(13, LOW);");
+	Keyboard.println("delay(1000);");
+	Keyboard.println("}");
+	Keyboard.press(ctrlKey);
+	Keyboard.press('t');
+	delay(100);
+	Keyboard.releaseAll();
+	delay(3000);
+	Keyboard.press(ctrlKey);
+	Keyboard.press('u');
+	delay(100);
+	Keyboard.releaseAll();
+	while (true);
+}
+
+#include "Keyboard.h"
+void setup() {
+	Serial.begin(9600);
+	Keyboard.begin();
+}
+void loop() {
+	if (Serial.available() > 0) {
+		char inChar = Serial.read();
+		Keyboard.write(inChar + 1);
+	}
+}
+
+#include "Keyboard.h"
+#include "Mouse.h"
+const int upButton = 2;
+const int downButton = 3;
+const int leftButton = 4;
+const int rightButton = 5;
+const int mouseButton = 6;
+void setup() {
+	pinMode(upButton, INPUT);
+	pinMode(downButton, INPUT);
+	pinMode(leftButton, INPUT);
+	pinMode(rightButton, INPUT);
+	pinMode(mouseButton, INPUT);
+	Serial.begin(9600);
+	Mouse.begin();
+	Keyboard.begin();
+}
+void loop() {
+	if (Serial.available() > 0) {
+		char inChar = Serial.read();
+		switch (inChar) {
+			case 'u':
+				Mouse.move(0, -40);
+				break;
+			case 'd':
+				Mouse.move(0, 40);
+				break;
+			case 'l':
+				Mouse.move(-40, 0);
+				break;
+			case 'r':
+				Mouse.move(40, 0);
+				break;
+			case 'm':
+				Mouse.click(MOUSE_LEFT);
+				break;
+		}
+	}
+	if (digitalRead(upButton) == HIGH) {
+		Keyboard.write('u');
+	}
+	if (digitalRead(downButton) == HIGH) {
+		Keyboard.write('d');
+	}
+	if (digitalRead(leftButton) == HIGH) {
+		Keyboard.write('l');
+	}
+	if (digitalRead(rightButton) == HIGH) {
+		Keyboard.write('r');
+	}
+	if (digitalRead(mouseButton) == HIGH) {
+		Keyboard.write('m');
+	}
+}
+
+#include "Mouse.h"
+const int upButton = 2;
+const int downButton = 3;
+const int leftButton = 4;
+const int rightButton = 5;
+const int mouseButton = 6;
+int range = 5;
+int responseDelay = 10;
+void setup() {
+	pinMode(upButton, INPUT);
+	pinMode(downButton, INPUT);
+	pinMode(leftButton, INPUT);
+	pinMode(rightButton, INPUT);
+	pinMode(mouseButton, INPUT);
+	Mouse.begin();
+}
+void loop() {
+	int upState = digitalRead(upButton);
+	int downState = digitalRead(downButton);
+	int rightState = digitalRead(rightButton);
+	int leftState = digitalRead(leftButton);
+	int clickState = digitalRead(mouseButton);
+	int xDistance = (leftState - rightState) * range;
+	int yDistance = (upState - downState) * range;
+	if ((xDistance != 0) || (yDistance != 0)) {
+		Mouse.move(xDistance, yDistance, 0);
+	}
+	if (clickState == HIGH) {
+		if (!Mouse.isPressed(MOUSE_LEFT)) {
+			Mouse.press(MOUSE_LEFT);
+		}
+	}
+	else {
+		if (Mouse.isPressed(MOUSE_LEFT)) {
+			Mouse.release(MOUSE_LEFT);
+		}
+	}
+	delay(responseDelay);
+}
+
+#include "Mouse.h"
+const int switchPin = 2;
+const int mouseButton = 3;
+const int xAxis = A0;
+const int yAxis = A1;
+const int ledPin = 5;
+int range = 12;
+int responseDelay = 5;
+int threshold = range / 4;
+int center = range / 2;
+bool mouseIsActive = false;
+int lastSwitchState = LOW;
+void setup() {
+	pinMode(switchPin, INPUT);
+	pinMode(ledPin, OUTPUT);
+	Mouse.begin();
+}
+void loop() {
+	int switchState = digitalRead(switchPin);
+	if (switchState != lastSwitchState) {
+		if (switchState == HIGH) {
+			mouseIsActive = !mouseIsActive;
+			digitalWrite(ledPin, mouseIsActive);
+		}
+	}
+	lastSwitchState = switchState;
+	int xReading = readAxis(A0);
+	int yReading = readAxis(A1);
+	if (mouseIsActive) {
+		Mouse.move(xReading, yReading, 0);
+	}
+	if (digitalRead(mouseButton) == HIGH) {
+		if (!Mouse.isPressed(MOUSE_LEFT)) {
+			Mouse.press(MOUSE_LEFT);
+		}
+	}
+	else {
+		if (Mouse.isPressed(MOUSE_LEFT)) {
+			Mouse.release(MOUSE_LEFT);
+		}
+	}
+	delay(responseDelay);
+}
+int readAxis(int thisAxis) {
+	int reading = analogRead(thisAxis);
+	reading = map(reading, 0, 1023, 0, range);
+	int distance = reading - center;
+	if (abs(distance) < threshold) {
+		distance = 0;
+	}
+	return distance;
+}
+
+int switchstate = 0;
+void setup() {
+	pinMode(3, OUTPUT);
+	pinMode(4, OUTPUT);
+	pinMode(5, OUTPUT);
+	pinMode(2, INPUT);
+}
+void loop() {
+	switchstate = digitalRead(2);
+	if (switchstate == LOW) {
+		digitalWrite(3, HIGH);
+		digitalWrite(4, LOW);
+		digitalWrite(5, LOW);
+	}
+	else {
+		digitalWrite(3, LOW);
+		digitalWrite(4, LOW);
+		digitalWrite(5, HIGH);
+		delay(250);
+		digitalWrite(4, HIGH);
+		digitalWrite(5, LOW);
+		delay(250);
+	}
+}
+
+const int sensorPin = A0;
+const float baselineTemp = 20.0;
+void setup() {
+	Serial.begin(9600);
+	for (int pinNumber = 2; pinNumber < 5; pinNumber++) {
+		pinMode(pinNumber, OUTPUT);
+		digitalWrite(pinNumber, LOW);
+	}
+}
+void loop() {
+	int sensorVal = analogRead(sensorPin);
+	Serial.print("sensor Value: ");
+	Serial.print(sensorVal);
+	float voltage = (sensorVal / 1024.0) * 5.0;
+	Serial.print(", Volts: ");
+	Serial.print(voltage);
+	Serial.print(", degrees C: ");
+	float temperature = (voltage - .5) * 100;
+	Serial.println(temperature);
+	if (temperature < baselineTemp + 2) {
+		digitalWrite(2, LOW);
+		digitalWrite(3, LOW);
+		digitalWrite(4, LOW);
+	}
+	else if (temperature >= baselineTemp + 2 && temperature < baselineTemp + 4) {
+		digitalWrite(2, HIGH);
+		digitalWrite(3, LOW);
+		digitalWrite(4, LOW);
+	}
+	else if (temperature >= baselineTemp + 4 && temperature < baselineTemp + 6) {
+		digitalWrite(2, HIGH);
+		digitalWrite(3, HIGH);
+		digitalWrite(4, LOW);
+	}
+	else if (temperature >= baselineTemp + 6) {
+		digitalWrite(2, HIGH);
+		digitalWrite(3, HIGH);
+		digitalWrite(4, HIGH);
+	}
+	delay(1);
+}
+
+const int greenLEDPin = 9;
+const int redLEDPin = 10;
+const int blueLEDPin = 11;
+const int redSensorPin = A0;
+const int greenSensorPin = A1;
+const int blueSensorPin = A2;
+int redValue = 0;
+int greenValue = 0;
+int blueValue = 0;
+int redSensorValue = 0;
+int greenSensorValue = 0;
+int blueSensorValue = 0;
+void setup() {
+	Serial.begin(9600);
+	pinMode(greenLEDPin, OUTPUT);
+	pinMode(redLEDPin, OUTPUT);
+	pinMode(blueLEDPin, OUTPUT);
+}
+void loop() {
+	redSensorValue = analogRead(redSensorPin);
+	delay(5);
+	greenSensorValue = analogRead(greenSensorPin);
+	delay(5);
+	blueSensorValue = analogRead(blueSensorPin);
+	Serial.print("raw sensor Values 	 red: ");
+	Serial.print(redSensorValue);
+	Serial.print("	 green: ");
+	Serial.print(greenSensorValue);
+	Serial.print("	 Blue: ");
+	Serial.println(blueSensorValue);
+	redValue = redSensorValue / 4;
+	greenValue = greenSensorValue / 4;
+	blueValue = blueSensorValue / 4;
+	Serial.print("Mapped sensor Values 	 red: ");
+	Serial.print(redValue);
+	Serial.print("	 green: ");
+	Serial.print(greenValue);
+	Serial.print("	 Blue: ");
+	Serial.println(blueValue);
+	analogWrite(redLEDPin, redValue);
+	analogWrite(greenLEDPin, greenValue);
+	analogWrite(blueLEDPin, blueValue);
+}
+
+#include <Servo.h>
+Servo myServo;
+int const potPin = A0;
+int potVal;
+int angle;
+void setup() {
+	myServo.attach(9);
+	Serial.begin(9600);
+}
+void loop() {
+	potVal = analogRead(potPin);
+	Serial.print("potVal: ");
+	Serial.print(potVal);
+	angle = map(potVal, 0, 1023, 0, 179);
+	Serial.print(", angle: ");
+	Serial.println(angle);
+	myServo.write(angle);
+	delay(15);
+}
+
+int sensorValue;
+int sensorLow = 1023;
+int sensorHigh = 0;
+const int ledPin = 13;
+void setup() {
+	pinMode(ledPin, OUTPUT);
+	digitalWrite(ledPin, HIGH);
+	while (millis() < 5000) {
+		sensorValue = analogRead(A0);
+		if (sensorValue > sensorHigh) {
+			sensorHigh = sensorValue;
+		}
+		if (sensorValue < sensorLow) {
+			sensorLow = sensorValue;
+		}
+	}
+	digitalWrite(ledPin, LOW);
+}
+void loop() {
+	sensorValue = analogRead(A0);
+	int pitch = map(sensorValue, sensorLow, sensorHigh, 50, 4000);
+	tone(8, pitch, 20);
+	delay(10);
+}
+
+int notes[] = {262, 294, 330, 349};
+void setup() {
+	Serial.begin(9600);
+}
+void loop() {
+	int keyVal = analogRead(A0);
+	Serial.println(keyVal);
+	if (keyVal == 1023) {
+		tone(8, notes[0]);
+	} else if (keyVal >= 990 && keyVal <= 1010) {
+		tone(8, notes[1]);
+	} else if (keyVal >= 505 && keyVal <= 515) {
+		tone(8, notes[2]);
+	} else if (keyVal >= 5 && keyVal <= 10) {
+		tone(8, notes[3]);
+	} else {
+		noTone(8);
+	}
+}
+
+const int switchPin = 8;
+unsigned long previousTime = 0;
+int switchState = 0;
+int prevSwitchState = 0;
+int led = 2;
+long interval = 600000;
+void setup() {
+	for (int x = 2; x < 8; x++) {
+		pinMode(x, OUTPUT);
+	}
+	pinMode(switchPin, INPUT);
+}
+void loop() {
+	unsigned long currentTime = millis();
+	if (currentTime - previousTime > interval) {
+		previousTime = currentTime;
+		digitalWrite(led, HIGH);
+		led++;
+		if (led == 7) {
+		}
+	}
+	switchState = digitalRead(switchPin);
+	if (switchState != prevSwitchState) {
+		for (int x = 2; x < 8; x++) {
+			digitalWrite(x, LOW);
+		}
+		led = 2;
+		previousTime = currentTime;
+	}
+	prevSwitchState = switchState;
+}
+
+const int switchPin = 2;
+const int motorPin = 9;
+int switchState = 0;
+void setup() {
+	pinMode(motorPin, OUTPUT);
+	pinMode(switchPin, INPUT);
+}
+void loop() {
+	switchState = digitalRead(switchPin);
+	if (switchState == HIGH) {
+		digitalWrite(motorPin, HIGH);
+	} else {
+		digitalWrite(motorPin, LOW);
+	}
+}
+
+const int controlPin1 = 2;
+const int controlPin2 = 3;
+const int enablePin = 9;
+const int directionSwitchPin = 4;
+const int onOffSwitchStateSwitchPin = 5;
+const int potPin = A0;
+int onOffSwitchState = 0;
+int previousOnOffSwitchState = 0;
+int directionSwitchState = 0;
+int previousDirectionSwitchState = 0;
+int motorEnabled = 0;
+int motorSpeed = 0;
+int motorDirection = 1;
+void setup() {
+	pinMode(directionSwitchPin, INPUT);
+	pinMode(onOffSwitchStateSwitchPin, INPUT);
+	pinMode(controlPin1, OUTPUT);
+	pinMode(controlPin2, OUTPUT);
+	pinMode(enablePin, OUTPUT);
+	digitalWrite(enablePin, LOW);
+}
+void loop() {
+	onOffSwitchState = digitalRead(onOffSwitchStateSwitchPin);
+	delay(1);
+	directionSwitchState = digitalRead(directionSwitchPin);
+	motorSpeed = analogRead(potPin) / 4;
+	if (onOffSwitchState != previousOnOffSwitchState) {
+		if (onOffSwitchState == HIGH) {
+			motorEnabled = !motorEnabled;
+		}
+	}
+	if (directionSwitchState != previousDirectionSwitchState) {
+		if (directionSwitchState == HIGH) {
+			motorDirection = !motorDirection;
+		}
+	}
+	if (motorDirection == 1) {
+		digitalWrite(controlPin1, HIGH);
+		digitalWrite(controlPin2, LOW);
+	} else {
+		digitalWrite(controlPin1, LOW);
+		digitalWrite(controlPin2, HIGH);
+	}
+	if (motorEnabled == 1) {
+		analogWrite(enablePin, motorSpeed);
+	} else {
+		analogWrite(enablePin, 0);
+	}
+	previousDirectionSwitchState = directionSwitchState;
+	previousOnOffSwitchState = onOffSwitchState;
+}
+
+#include <LiquidCrystal.h>
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+const int switchPin = 6;
+int switchState = 0;
+int prevSwitchState = 0;
+int reply;
+void setup() {
+	lcd.begin(16, 2);
+	pinMode(switchPin, INPUT);
+	lcd.print("Ask the");
+	lcd.setCursor(0, 1);
+	lcd.print("Crystal Ball!");
+}
+void loop() {
+	switchState = digitalRead(switchPin);
+	if (switchState != prevSwitchState) {
+		if (switchState == LOW) {
+			reply = random(8);
+			lcd.clear();
+			lcd.setCursor(0, 0);
+			lcd.print("the ball says:");
+			lcd.setCursor(0, 1);
+			switch (reply) {
+				case 0:
+					lcd.print("Yes");
+					break;
+				case 1:
+					lcd.print("Most likely");
+					break;
+				case 2:
+					lcd.print("Certainly");
+					break;
+				case 3:
+					lcd.print("Outlook good");
+					break;
+				case 4:
+					lcd.print("Unsure");
+					break;
+				case 5:
+					lcd.print("Ask again");
+					break;
+				case 6:
+					lcd.print("Doubtful");
+					break;
+				case 7:
+					lcd.print("No");
+					break;
+			}
+		}
+	}
+	prevSwitchState = switchState;
+}
+
+#include <Servo.h>
+Servo myServo;
+const int piezo = A0;
+const int switchPin = 2;
+const int yellowLed = 3;
+const int greenLed = 4;
+const int redLed = 5;
+int knockVal;
+int switchVal;
+const int quietKnock = 10;
+const int loudKnock = 100;
+bool locked = false;
+int numberOfKnocks = 0;
+void setup() {
+	myServo.attach(9);
+	pinMode(yellowLed, OUTPUT);
+	pinMode(redLed, OUTPUT);
+	pinMode(greenLed, OUTPUT);
+	pinMode(switchPin, INPUT);
+	Serial.begin(9600);
+	digitalWrite(greenLed, HIGH);
+	myServo.write(0);
+	Serial.println("the box is unlocked!");
+}
+void loop() {
+	if (locked == false) {
+		switchVal = digitalRead(switchPin);
+		if (switchVal == HIGH) {
+			locked = true;
+			digitalWrite(greenLed, LOW);
+			digitalWrite(redLed, HIGH);
+			myServo.write(90);
+			Serial.println("the box is locked!");
+			delay(1000);
+		}
+	}
+	if (locked == true) {
+		knockVal = analogRead(piezo);
+		if (numberOfKnocks < 3 && knockVal > 0) {
+			if (checkForKnock(knockVal) == true) {
+				numberOfKnocks++;
+			}
+			Serial.print(3 - numberOfKnocks);
+			Serial.println(" more knocks to go");
+		}
+		if (numberOfKnocks >= 3) {
+			locked = false;
+			myServo.write(0);
+			delay(20);
+			digitalWrite(greenLed, HIGH);
+			digitalWrite(redLed, LOW);
+			Serial.println("the box is unlocked!");
+			numberOfKnocks = 0;
+		}
+	}
+}
+bool checkForKnock(int value) {
+	if (value > quietKnock && value < loudKnock) {
+		digitalWrite(yellowLed, HIGH);
+		delay(50);
+		digitalWrite(yellowLed, LOW);
+		Serial.print("Valid knock of value ");
+		Serial.println(value);
+		return true;
+	}
+	else {
+		Serial.print("Bad knock value ");
+		Serial.println(value);
+		return false;
+	}
+}
+
+#include <CapacitiveSensor.h>
+CapacitiveSensor capSensor = CapacitiveSensor(4, 2);
+int threshold = 1000;
+const int ledPin = 12;
+void setup() {
+	Serial.begin(9600);
+	pinMode(ledPin, OUTPUT);
+}
+void loop() {
+	long sensorValue = capSensor.capacitiveSensor(30);
+	Serial.println(sensorValue);
+	if (sensorValue > threshold) {
+		digitalWrite(ledPin, HIGH);
+	}
+	else {
+		digitalWrite(ledPin, LOW);
+	}
+	delay(10);
+}
+
+void setup() {
+	Serial.begin(9600);
+}
+void loop() {
+	Serial.write(analogRead(A0) / 4);
+	delay(1);
+}
+
+const int optoPin = 2;
+void setup() {
+	pinMode(optoPin, OUTPUT);
+}
+void loop() {
+	digitalWrite(optoPin, HIGH);
+	delay(15);
+	digitalWrite(optoPin, LOW);
+	delay(21000);
+}
+
+#include "Arduino.h"
+#undef SERIAL
+#define PROG_FLICKER true
+#define SPI_CLOCK (1000000/6)
+#if defined(ARDUINO_ARCH_AVR)
+	#if SPI_CLOCK > (F_CPU / 128)
+		#define USE_HARDWARE_SPI
+	#endif
+#endif
+#ifndef ARDUINO_HOODLOADER2
+	#define RESET 10
+	#define LED_HB 9
+	#define LED_ERR 8
+	#define LED_PMODE 7
+	#ifdef USE_OLD_STYLE_WIRING
+		#define PIN_MOSI 11
+		#define PIN_MISO 12
+		#define PIN_SCK 13
+	#endif
+#else
+	#define RESET 4
+	#define LED_HB 7
+	#define LED_ERR 6
+	#define LED_PMODE 5
+#endif
+#ifndef PIN_MOSI
+	#define PIN_MOSI MOSI
+#endif
+#ifndef PIN_MISO
+	#define PIN_MISO MISO
+#endif
+#ifndef PIN_SCK
+	#define PIN_SCK SCK
+#endif
+#if (PIN_MISO != MISO) || (PIN_MOSI != MOSI) || (PIN_SCK != SCK)
+	#undef USE_HARDWARE_SPI
+#endif
+#ifdef SERIAL_PORT_USBVIRTUAL
+	#define SERIAL SERIAL_PORT_USBVIRTUAL
+#else
+	#define SERIAL Serial
+#endif
+#define BAUDRATE 19200
+#define HWVER 2
+#define SWMAJ 1
+#define SWMIN 18
+#define STK_OK 0x10
+#define STK_FAILED 0x11
+#define STK_UNKNOWN 0x12
+#define STK_INSYNC 0x14
+#define STK_NOSYNC 0x15
+#define CRC_EOP 0x20
+void pulse(int pin, int times);
+#ifdef USE_HARDWARE_SPI
+#include "SPI.h"
+#else
+#define SPI_MODE0 0x00
+#if !defined(ARDUINO_API_VERSION) || ARDUINO_API_VERSION != 10001
+class SPISettings {
+	public:
+		SPISettings(uint32_t clock, uint8_t bitOrder, uint8_t dataMode) : clockFreq(clock) {
+			(void) bitOrder;
+			(void) dataMode;
+		};
+		uint32_t getClockFreq() const {
+			return clockFreq;
+		}
+	private:
+		uint32_t clockFreq;
+};
+#endif
+class BitBangedSPI {
+	public:
+		void begin() {
+			digitalWrite(PIN_SCK, LOW);
+			digitalWrite(PIN_MOSI, LOW);
+			pinMode(PIN_SCK, OUTPUT);
+			pinMode(PIN_MOSI, OUTPUT);
+			pinMode(PIN_MISO, INPUT);
+		}
+		void beginTransaction(SPISettings settings) {
+			pulseWidth = (500000 + settings.getClockFreq() - 1) / settings.getClockFreq();
+			if (pulseWidth == 0) {
+				pulseWidth = 1;
+			}
+		}
+		void end() {}
+		uint8_t transfer(uint8_t b) {
+			for (unsigned int i = 0; i < 8; ++i) {
+				digitalWrite(PIN_MOSI, (b & 0x80) ? HIGH : LOW);
+				digitalWrite(PIN_SCK, HIGH);
+				delayMicroseconds(pulseWidth);
+				b = (b << 1) | digitalRead(PIN_MISO);
+				digitalWrite(PIN_SCK, LOW);
+				delayMicroseconds(pulseWidth);
+			}
+			return b;
+		}
+	private:
+		unsigned long pulseWidth;
+};
+static BitBangedSPI SPI;
+#endif
+void setup() {
+	SERIAL.begin(BAUDRATE);
+	pinMode(LED_PMODE, OUTPUT);
+	pulse(LED_PMODE, 2);
+	pinMode(LED_ERR, OUTPUT);
+	pulse(LED_ERR, 2);
+	pinMode(LED_HB, OUTPUT);
+	pulse(LED_HB, 2);
+}
+int ISPError = 0;
+int pmode = 0;
+unsigned int here;
+uint8_t buff[256];
+#define beget16(addr) (*addr * 256 + *(addr+1) )
+typedef struct param {
+	uint8_t devicecode;
+	uint8_t revision;
+	uint8_t progtype;
+	uint8_t parmode;
+	uint8_t polling;
+	uint8_t selftimed;
+	uint8_t lockbytes;
+	uint8_t fusebytes;
+	uint8_t flashpoll;
+	uint16_t eeprompoll;
+	uint16_t pagesize;
+	uint16_t eepromsize;
+	uint32_t flashsize;
+}
+parameter;
+parameter param;
+uint8_t hbval = 128;
+int8_t hbdelta = 8;
+void heartbeat() {
+	static unsigned long last_time = 0;
+	unsigned long now = millis();
+	if ((now - last_time) < 40) {
+		return;
+	}
+	last_time = now;
+	if (hbval > 192) {
+		hbdelta = -hbdelta;
+	}
+	if (hbval < 32) {
+		hbdelta = -hbdelta;
+	}
+	hbval += hbdelta;
+	analogWrite(LED_HB, hbval);
+}
+static bool rst_active_high;
+void reset_target(bool reset) {
+	digitalWrite(RESET, ((reset && rst_active_high) || (!reset && !rst_active_high)) ? HIGH : LOW);
+}
+void loop(void) {
+	if (pmode) {
+		digitalWrite(LED_PMODE, HIGH);
+	} else {
+		digitalWrite(LED_PMODE, LOW);
+	}
+	if (ISPError) {
+		digitalWrite(LED_ERR, HIGH);
+	} else {
+		digitalWrite(LED_ERR, LOW);
+	}
+	heartbeat();
+	if (SERIAL.available()) {
+		avrisp();
+	}
+}
+uint8_t getch() {
+	while (!SERIAL.available());
+	return SERIAL.read();
+}
+void fill(int n) {
+	for (int x = 0; x < n; x++) {
+		buff[x] = getch();
+	}
+}
+#define PTIME 30
+void pulse(int pin, int times) {
+	do {
+		digitalWrite(pin, HIGH);
+		delay(PTIME);
+		digitalWrite(pin, LOW);
+		delay(PTIME);
+	} while (times--);
+}
+void prog_lamp(int state) {
+	if (PROG_FLICKER) {
+		digitalWrite(LED_PMODE, state);
+	}
+}
+uint8_t spi_transaction(uint8_t a, uint8_t b, uint8_t c, uint8_t d) {
+	SPI.transfer(a);
+	SPI.transfer(b);
+	SPI.transfer(c);
+	return SPI.transfer(d);
+}
+void empty_reply() {
+	if (CRC_EOP == getch()) {
+		SERIAL.print((char)STK_INSYNC);
+		SERIAL.print((char)STK_OK);
+	} else {
+		ISPError++;
+		SERIAL.print((char)STK_NOSYNC);
+	}
+}
+void breply(uint8_t b) {
+	if (CRC_EOP == getch()) {
+		SERIAL.print((char)STK_INSYNC);
+		SERIAL.print((char)b);
+		SERIAL.print((char)STK_OK);
+	} else {
+		ISPError++;
+		SERIAL.print((char)STK_NOSYNC);
+	}
+}
+void get_version(uint8_t c) {
+	switch (c) {
+		case 0x80:
+			breply(HWVER);
+			break;
+		case 0x81:
+			breply(SWMAJ);
+			break;
+		case 0x82:
+			breply(SWMIN);
+			break;
+		case 0x93:
+			breply('S');
+			break;
+		default:
+			breply(0);
+	}
+}
+void set_parameters() {
+	param.devicecode = buff[0];
+	param.revision = buff[1];
+	param.progtype = buff[2];
+	param.parmode = buff[3];
+	param.polling = buff[4];
+	param.selftimed = buff[5];
+	param.lockbytes = buff[6];
+	param.fusebytes = buff[7];
+	param.flashpoll = buff[8];
+	param.eeprompoll = beget16(&buff[10]);
+	param.pagesize = beget16(&buff[12]);
+	param.eepromsize = beget16(&buff[14]);
+	param.flashsize = buff[16] * 0x01000000 + buff[17] * 0x00010000 + buff[18] * 0x00000100 + buff[19];
+	rst_active_high = (param.devicecode >= 0xe0);
+}
+void start_pmode() {
+	reset_target(true);
+	pinMode(RESET, OUTPUT);
+	SPI.begin();
+	SPI.beginTransaction(SPISettings(SPI_CLOCK, MSBFIRST, SPI_MODE0));
+	digitalWrite(PIN_SCK, LOW);
+	delay(20);
+	reset_target(false);
+	delayMicroseconds(100);
+	reset_target(true);
+	delay(50);
+	spi_transaction(0xAC, 0x53, 0x00, 0x00);
+	pmode = 1;
+}
+void end_pmode() {
+	SPI.end();
+	pinMode(PIN_MOSI, INPUT);
+	pinMode(PIN_SCK, INPUT);
+	reset_target(false);
+	pinMode(RESET, INPUT);
+	pmode = 0;
+}
+void universal() {
+	uint8_t ch;
+	fill(4);
+	ch = spi_transaction(buff[0], buff[1], buff[2], buff[3]);
+	breply(ch);
+}
+void flash(uint8_t hilo, unsigned int addr, uint8_t data) {
+	spi_transaction(0x40 + 8 * hilo, addr >> 8 & 0xFF, addr & 0xFF, data);
+}
+void commit(unsigned int addr) {
+	if (PROG_FLICKER) {
+		prog_lamp(LOW);
+	}
+	spi_transaction(0x4C, (addr >> 8) & 0xFF, addr & 0xFF, 0);
+	if (PROG_FLICKER) {
+		delay(PTIME);
+		prog_lamp(HIGH);
+	}
+}
+unsigned int current_page() {
+	if (param.pagesize == 32) {
+		return here & 0xFFFFFFF0;
+	}
+	if (param.pagesize == 64) {
+		return here & 0xFFFFFFE0;
+	}
+	if (param.pagesize == 128) {
+		return here & 0xFFFFFFC0;
+	}
+	if (param.pagesize == 256) {
+		return here & 0xFFFFFF80;
+	}
+	return here;
+}
+void write_flash(int length) {
+	fill(length);
+	if (CRC_EOP == getch()) {
+		SERIAL.print((char) STK_INSYNC);
+		SERIAL.print((char) write_flash_pages(length));
+	} else {
+		ISPError++;
+		SERIAL.print((char) STK_NOSYNC);
+	}
+}
+uint8_t write_flash_pages(int length) {
+	int x = 0;
+	unsigned int page = current_page();
+	while (x < length) {
+		if (page != current_page()) {
+			commit(page);
+			page = current_page();
+		}
+		flash(LOW, here, buff[x++]);
+		flash(HIGH, here, buff[x++]);
+		here++;
+	}
+	commit(page);
+	return STK_OK;
+}
+#define EECHUNK (32)
+uint8_t write_eeprom(unsigned int length) {
+	unsigned int start = here * 2;
+	unsigned int remaining = length;
+	if (length > param.eepromsize) {
+		ISPError++;
+		return STK_FAILED;
+	}
+	while (remaining > EECHUNK) {
+		write_eeprom_chunk(start, EECHUNK);
+		start += EECHUNK;
+		remaining -= EECHUNK;
+	}
+	write_eeprom_chunk(start, remaining);
+	return STK_OK;
+}
+uint8_t write_eeprom_chunk(unsigned int start, unsigned int length) {
+	fill(length);
+	prog_lamp(LOW);
+	for (unsigned int x = 0; x < length; x++) {
+		unsigned int addr = start + x;
+		spi_transaction(0xC0, (addr >> 8) & 0xFF, addr & 0xFF, buff[x]);
+		delay(45);
+	}
+	prog_lamp(HIGH);
+	return STK_OK;
+}
+void program_page() {
+	char result = (char) STK_FAILED;
+	unsigned int length = 256 * getch();
+	length += getch();
+	char memtype = getch();
+	if (memtype == 'F') {
+		write_flash(length);
+		return;
+	}
+	if (memtype == 'E') {
+		result = (char)write_eeprom(length);
+		if (CRC_EOP == getch()) {
+			SERIAL.print((char) STK_INSYNC);
+			SERIAL.print(result);
+		} else {
+			ISPError++;
+			SERIAL.print((char) STK_NOSYNC);
+		}
+		return;
+	}
+	SERIAL.print((char)STK_FAILED);
+	return;
+}
+uint8_t flash_read(uint8_t hilo, unsigned int addr) {
+	return spi_transaction(0x20 + hilo * 8, (addr >> 8) & 0xFF, addr & 0xFF, 0);
+}
+char flash_read_page(int length) {
+	for (int x = 0; x < length; x += 2) {
+		uint8_t low = flash_read(LOW, here);
+		SERIAL.print((char) low);
+		uint8_t high = flash_read(HIGH, here);
+		SERIAL.print((char) high);
+		here++;
+	}
+	return STK_OK;
+}
+char eeprom_read_page(int length) {
+	int start = here * 2;
+	for (int x = 0; x < length; x++) {
+		int addr = start + x;
+		uint8_t ee = spi_transaction(0xA0, (addr >> 8) & 0xFF, addr & 0xFF, 0xFF);
+		SERIAL.print((char) ee);
+	}
+	return STK_OK;
+}
+void read_page() {
+	char result = (char)STK_FAILED;
+	int length = 256 * getch();
+	length += getch();
+	char memtype = getch();
+	if (CRC_EOP != getch()) {
+		ISPError++;
+		SERIAL.print((char) STK_NOSYNC);
+		return;
+	}
+	SERIAL.print((char) STK_INSYNC);
+	if (memtype == 'F') {
+		result = flash_read_page(length);
+	}
+	if (memtype == 'E') {
+		result = eeprom_read_page(length);
+	}
+	SERIAL.print(result);
+}
+void read_signature() {
+	if (CRC_EOP != getch()) {
+		ISPError++;
+		SERIAL.print((char) STK_NOSYNC);
+		return;
+	}
+	SERIAL.print((char) STK_INSYNC);
+	uint8_t high = spi_transaction(0x30, 0x00, 0x00, 0x00);
+	SERIAL.print((char) high);
+	uint8_t middle = spi_transaction(0x30, 0x00, 0x01, 0x00);
+	SERIAL.print((char) middle);
+	uint8_t low = spi_transaction(0x30, 0x00, 0x02, 0x00);
+	SERIAL.print((char) low);
+	SERIAL.print((char) STK_OK);
+}
+void avrisp() {
+	uint8_t ch = getch();
+	switch (ch) {
+		case '0':
+			ISPError = 0;
+			empty_reply();
+			break;
+		case '1':
+			if (getch() == CRC_EOP) {
+				SERIAL.print((char) STK_INSYNC);
+				SERIAL.print("AVR ISP");
+				SERIAL.print((char) STK_OK);
+			} else {
+				ISPError++;
+				SERIAL.print((char) STK_NOSYNC);
+			}
+			break;
+		case 'A':
+			get_version(getch());
+			break;
+		case 'B':
+			fill(20);
+			set_parameters();
+			empty_reply();
+			break;
+		case 'E':
+			fill(5);
+			empty_reply();
+			break;
+		case 'P':
+			if (!pmode) {
+				start_pmode();
+			}
+			empty_reply();
+			break;
+		case 'U':
+			here = getch();
+			here += 256 * getch();
+			empty_reply();
+			break;
+		case 0x60:
+			getch();
+			getch();
+			empty_reply();
+			break;
+		case 0x61:
+			getch();
+			empty_reply();
+			break;
+		case 0x64:
+			program_page();
+			break;
+		case 0x74:
+			read_page();
+			break;
+		case 'V':
+			universal();
+			break;
+		case 'Q':
+			ISPError = 0;
+			end_pmode();
+			empty_reply();
+			break;
+		case 0x75:
+			read_signature();
+			break;
+		case CRC_EOP:
+			ISPError++;
+			SERIAL.print((char) STK_NOSYNC);
+			break;
+		default:
+			ISPError++;
+			if (CRC_EOP == getch()) {
+				SERIAL.print((char)STK_UNKNOWN);
+			} else {
+				SERIAL.print((char)STK_NOSYNC);
+			}
+	}
+}
+
+const int groundpin = 18;
+const int powerpin = 19;
+const int xpin = A3;
+const int ypin = A2;
+const int zpin = A1;
+void setup() {
+	Serial.begin(9600);
+	pinMode(groundpin, OUTPUT);
+	pinMode(powerpin, OUTPUT);
+	digitalWrite(groundpin, LOW);
+	digitalWrite(powerpin, HIGH);
+}
+void loop() {
+	Serial.print(analogRead(xpin));
+	Serial.print("	");
+	Serial.print(analogRead(ypin));
+	Serial.print("	");
+	Serial.print(analogRead(zpin));
+	Serial.println();
+	delay(100);
+}

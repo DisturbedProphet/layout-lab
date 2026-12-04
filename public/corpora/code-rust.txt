@@ -1,0 +1,1202 @@
+println!("Hello World");
+
+for _ in 0..10 { println!("Hello"); }
+
+print!("{}", "Hello
+".repeat(10));
+
+fn finish(name : &str) {
+	println!("My job here is done. Goodbye {}", name);
+}
+
+fn function(x : u32) -> u32 { x * x }
+
+struct Point { x: f64, y: f64, }
+
+struct Point(f64, f64);
+
+for x in items {
+	do_something(x);
+}
+
+for (i, x) in items.iter().enumerate() {
+	println!("Item {} = {}", i, x);
+}
+
+use std::collections::BTreeMap;
+let mut x = BTreeMap::new();
+x.insert("one", 1);
+x.insert("two", 2);
+
+use std::collections::HashMap;
+let x: HashMap<&str, i32> = [
+	("one", 1),
+	("two", 2),
+].iter().cloned().collect();
+
+struct BinTree<T> {
+	value: T,
+	left: Option<Box<BinTree<T>>>,
+	right: Option<Box<BinTree<T>>>,
+}
+
+extern crate rand;
+use rand::{Rng, StdRng};
+let mut rng = StdRng::new().unwrap();
+rng.shuffle(&mut x);
+
+use rand::seq::SliceRandom;
+use rand::thread_rng;
+let mut rng = thread_rng();
+x.shuffle(&mut rng);
+
+use rand::{self, Rng};
+x[rand::thread_rng().gen_range(0, x.len())]
+
+use rand::seq::SliceRandom;
+let mut rng = rand::thread_rng();
+let choice = x.choose(&mut rng).unwrap();
+
+list.contains(&x);
+
+list.iter().any(|v| v == &x)
+
+(&list).into_iter().any(|v| v == &x)
+
+use std::collections::BTreeMap;
+for (key, val) in &mymap {
+	println!("Key={key}, Value={val}", key=key, val=val);
+}
+
+extern crate rand;
+use rand::{Rng, thread_rng};
+thread_rng().gen_range(a, b);
+
+extern crate rand;
+use rand::distributions::{IndependentSample, Range};
+fn pick(a: i32, b: i32) -> i32 {
+	let between = Range::new(a, b);
+	let mut rng = rand::thread_rng();
+	between.ind_sample(&mut rng)
+}
+
+use rand::distributions::Uniform;
+Uniform::new_inclusive(a, b).sample(&mut rand::thread_rng())
+
+struct Node<T> {
+	value: T,
+	children: Vec<Node<T>>,
+}
+
+pub struct Tree<V> {
+	children: Vec<Tree<V>>,
+	value: V
+}
+impl<V> Tree<V> {
+	pub fn dfs<F: Fn(&V)>(&self, f: F) {
+		self.dfs_helper(&f);
+	}
+	fn dfs_helper<F: Fn(&V)>(&self, f: &F) {
+		(f)(&self.value);
+		for child in &self.children {
+			child.dfs_helper(f)
+		}
+	}
+	// ...
+}
+
+let y: Vec<_> = x.into_iter().rev().collect();
+
+x.reverse();
+
+fn search<T: Eq>(m: &Vec<Vec<T>>, x: &T) -> Option<(usize, usize)> {
+	for (i, row) in m.iter().enumerate() {
+		for (j, column) in row.iter().enumerate() {
+			if *column == *x {
+				return Some((i, j));
+			}
+		}
+	}
+	None
+}
+
+std::mem::swap(&mut a, &mut b);
+
+let (a, b) = (b, a);
+
+let i = s.parse::<i32>().unwrap();
+
+let i: i32 = s.parse().unwrap_or(0);
+
+let i = match s.parse::<i32>() {
+	Ok(i) => i,
+	Err(_e) => -1,
+};
+
+let s = format!("{:.2}", x);
+
+use std::thread;
+use std::sync::mpsc::channel;
+let (send, recv) = channel();
+thread::spawn(move || {
+	loop {
+		let msg = recv.recv().unwrap();
+		println!("Hello, {:?}", msg);
+	}
+});
+send.send("Alan").unwrap();
+
+let mut x = vec![vec![0.0f64; N]; M];
+
+let mut x = [[0.0; N] ; M];
+
+let x = vec![vec![vec![0.0f64; P]; N]; M];
+
+items.sort_by(|a,b|a.p.cmp(&b.p));
+
+items.sort_by_key(|item| item.p);
+
+items.remove(i)
+
+use std::thread;
+let threads: Vec<_> = (0..1000).map(|i| {
+	thread::spawn(move || f(i))
+}).collect();
+for thread in threads {
+	thread.join();
+}
+
+extern crate rayon;
+use rayon::prelude::*;
+(0..1000).into_par_iter().for_each(f);
+
+fn f(n: u32) -> u32 {
+	if n < 2 {
+		1
+	} else {
+		n * f(n - 1)
+	}
+}
+
+fn factorial(num: u64) -> u64 {
+	match num {
+		0 | 1 => 1,
+		_ => factorial(num - 1) * num,
+	}
+}
+
+fn exp(x: u64, n: u64) -> u64 {
+	match n {
+		0 => 1,
+		1 => x,
+		i if i % 2 == 0 => exp(x * x, n / 2),
+		_ => x * exp(x * x, (n - 1) / 2),
+	}
+}
+
+let mut x = x.lock().unwrap();
+*x = f(x);
+
+use std::collections::HashSet;
+let x: HashSet<T> = HashSet::new();
+
+fn compose<'a, A, B, C, G, F>(f: F, g: G) -> Box<dyn Fn(A) -> C + 'a>
+	where F: 'a + Fn(A) -> B, G: 'a + Fn(B) -> C
+{
+	Box::new(move |x| g(f(x)))
+}
+
+fn compose<A, B, C>(f: impl Fn(A) -> B, g: impl Fn(B) -> C) -> impl Fn(A) -> C {
+	move |x| g(f(x))
+}
+
+fn compose<'a, A, B, C, G, F>(f: F, g: G) -> Box<dyn Fn(A) -> C + 'a>
+	where F: 'a + Fn(A) -> B, G: 'a + Fn(B) -> C
+{
+	Box::new(move |x| g(f(x)))
+}
+
+fn compose<A, B, C>(f: impl Fn(A) -> B, g: impl Fn(B) -> C) -> impl Fn(A) -> C {
+	move |x| g(f(x))
+}
+
+fn add(a: u32, b: u32) -> u32 {
+	a + b
+}
+let add5 = move |x| add(5, x);
+
+extern crate unicode_segmentation;
+use unicode_segmentation::UnicodeSegmentation;
+let t = s.graphemes(true).skip(i).take(j - i).collect::<String>();
+
+use substring::Substring;
+let t = s.substring(i, j);
+
+let ok = s.contains(word);
+
+let t = s.chars().rev().collect::<String>();
+
+let t: String = s.chars().rev().collect();
+
+'outer: for va in &a {
+	for vb in &b {
+		if va == vb {
+			continue 'outer;
+		}
+	}
+	println!("{}", va);
+}
+
+'outer: for v in m {
+	'inner: for i in v {
+		if i < 0 {
+			println!("Found {}", i);
+			break 'outer;
+		}
+	}
+}
+
+s.insert(i, x);
+
+use std::{thread, time};
+thread::sleep(time::Duration::from_secs(5));
+
+let t = s.char_indices().nth(5).map_or(s, |(i, _)| &s[..i]);
+
+let last5ch = s.chars().count() - 5;
+let t: String = s.chars().skip(last5ch).collect();
+
+let s = "line 1
+line 2
+line 3";
+
+let s = r#"Huey
+Dewey
+Louie"#;
+
+let chunks:Vec<_> = s.split_whitespace().collect();
+
+loop {
+		// Do something
+}
+
+use std::collections::HashMap;
+m.contains_key(&k)
+
+use std::collections::BTreeMap;
+let does_contain = m.values().any(|&val| *val == v);
+
+let y = x.join(", ");
+
+x.iter().sum()
+
+let s = x.iter().sum::<i32>();
+
+let s = i.to_string();
+
+let s = format!("{}",i);
+
+use std::thread;
+let threads: Vec<_> = (0..1000).map(|i| thread::spawn(move || f(i))).collect();
+for t in threads {
+	t.join();
+}
+
+let y: Vec<_> = x.iter().filter(p).collect();
+
+use std::io::prelude::*;
+use std::fs::File;
+let mut file = File::open(f)?;
+let mut lines = String::new();
+file.read_to_string(&mut lines)?;
+
+use std::fs;
+let lines = fs::read_to_string(f).expect("Can't read file.");
+
+eprintln!("{} is negative", x);
+
+use std::env;
+let first_arg = env::args().skip(1).next();
+let fallback = "".to_owned();
+let x = first_arg.unwrap_or(fallback);
+
+extern crate time;
+let d = time::now();
+
+use std::time::SystemTime;
+let d = SystemTime::now();
+
+let i = x.find(y).unwrap();
+
+let x2 = x.replace(&y, &z);
+
+extern crate num;
+use num::bigint::ToBigInt;
+let a = 3.to_bigint().unwrap();
+let x = num::pow(a, 247);
+
+let s = format!("{:.1}%", 100.0 * x);
+
+extern crate num;
+let z = num::pow(x, n);
+
+extern crate num;
+use num::bigint::BigInt;
+use num::bigint::ToBigInt;
+use num::traits::One;
+fn binom(n: u64, k: u64) -> BigInt {
+	let mut res = BigInt::one();
+	for i in 0..k {
+		res = (res * (n - i).to_bigint().unwrap()) /
+				(i + 1).to_bigint().unwrap();
+	}
+	res
+}
+
+let mut x = vec![false; n];
+
+use rand::{Rng, SeedableRng, rngs::StdRng};
+let s = 32;
+let mut rng = StdRng::seed_from_u64(s);
+
+use rand::{Rng, SeedableRng, rngs::StdRng};
+use std::time::SystemTime;
+let d = SystemTime::now()
+	.duration_since(SystemTime::UNIX_EPOCH)
+	.expect("Duration since UNIX_EPOCH failed");
+let mut rng = StdRng::seed_from_u64(d.as_secs());
+
+use std::env;
+println!("{}", env::args().skip(1).collect::<Vec<_>>().join(" "));
+
+use itertools::Itertools;
+println!("{}", std::env::args().skip(1).format(" "));
+
+extern crate num;
+use num::Integer;
+use num::bigint::BigInt;
+let x = a.gcd(&b);
+
+extern crate num;
+use num::Integer;
+use num::bigint::BigInt;
+let x = a.lcm(&b);
+
+let s = format!("{:b}", x);
+
+extern crate num;
+use num::Complex;
+let mut x = Complex::new(-2, 3);
+x *= Complex::i();
+
+loop {
+	doStuff();
+	if !c { break; }
+}
+
+let y = x as f32;
+
+let y = x as i32;
+
+let y = x.round() as i64;
+
+let c = s.matches(t).count();
+
+extern crate regex;
+use regex::Regex;
+let r = Regex::new(r"htt+p").unwrap();
+
+let c = i.count_ones();
+
+fn adding_will_overflow(x: usize, y: usize) -> bool {
+	x.checked_add(y).is_none()
+}
+
+fn multiply_will_overflow(x: i64, y: i64) -> bool {
+	x.checked_mul(y).is_none()
+}
+
+std::process::exit(0);
+
+let buf: Vec<u8> = Vec::with_capacity(1000000);
+
+enum CustomError { InvalidAnswer }
+fn do_stuff(x: i32) -> Result<i32, CustomError> {
+	if x != 42 {
+		Err(CustomError::InvalidAnswer)
+	} else {
+		Ok(x)
+	}
+}
+
+struct Foo {
+	x: usize
+}
+impl Foo {
+	pub fn new(x: usize) -> Self {
+		Foo { x }
+	}
+	pub fn x<'a>(&'a self) -> &'a usize {
+		&self.x
+	}
+	pub fn bar(&mut self) {
+		self.x += 1;
+	}
+}
+
+#[macro_use] extern crate serde_derive;
+extern crate serde_json;
+use std::fs::File;
+let x = ::serde_json::from_reader(File::open("data.json")?)?;
+
+extern crate serde_json;
+#[macro_use] extern crate serde_derive;
+use std::fs::File;
+::serde_json::to_writer(&File::create("data.json")?, &x)?
+
+fn control(f: impl Fn()) {
+	f();
+}
+
+#![feature(core_intrinsics)]
+fn type_of<T>(_: &T) -> &'static str {
+	std::intrinsics::type_name::<T>()
+}
+println!("{}", type_of(&x));
+
+use std::fs;
+let x = fs::metadata(path)?.len();
+
+let x = path.metadata()?.len();
+
+let b = s.starts_with(prefix);
+
+let b = s.ends_with(suffix);
+
+extern crate chrono;
+use chrono::prelude::*;
+let d = NaiveDateTime::from_timestamp(ts, 0);
+
+extern crate chrono;
+use chrono::prelude::*;
+Utc::today().format("%Y-%m-%d")
+
+fn main()
+{
+	let c = |a: &u32,b: &u32|a.cmp(b);
+	let mut v = vec![1,7,5,2,3];
+	v.sort_by(c);
+	println!("{:#?}",v);
+}
+
+items.sort_by(c);
+
+extern crate reqwest;
+use reqwest::Client;
+let client = Client::new();
+let s = client.get(u).send().and_then(|res| res.text())?;
+
+[dependencies]
+ureq = "1.0"
+let s = ureq::get(u).call().into_string()?;
+
+extern crate reqwest;
+use reqwest::Client;
+use std::fs::File;
+let client = Client::new();
+match client.get(&u).send() {
+	Ok(res) => {
+		let file = File::create("result.txt")?;
+		::std::io::copy(res, file)?;
+	},
+	Err(e) => eprintln!("failed to send request: {}", e),
+};
+
+fn get_exec_name() -> Option<String> {
+	std::env::current_exe()
+		.ok()
+		.and_then(|pb| pb.file_name().map(|s| s.to_os_string()))
+		.and_then(|s| s.into_string().ok())
+}
+fn main() -> () {
+	let s = get_exec_name().unwrap();
+	println!("{}", s);
+}
+
+let s = std::env::current_exe()
+	.expect("Can't get the exec path")
+	.file_name()
+	.expect("Can't get the exec name")
+	.to_string_lossy()
+	.into_owned();
+
+use std::env;
+let dir = env::current_dir().unwrap();
+
+let dir = std::env::current_exe()?
+	.canonicalize()
+	.expect("the current exe should exist")
+	.parent()
+	.expect("the current exe should be a file")
+	.to_string_lossy()
+	.to_owned();
+
+let n = ::std::mem::size_of::<T>();
+
+let blank = s.trim().is_empty();
+
+use std::process::Command;
+let output = Command::new("x")
+	.args(&["a", "b"])
+	.spawn()
+	.expect("failed to execute process");
+
+for (k, x) in mymap {
+	println!("({}, {})", k, x);
+}
+
+use itertools::Itertools;
+for (k, x) in mymap.iter().sorted_by_key(|x| x.1) {
+	println!("[{},{}]", k, x);
+}
+
+let mut items: Vec<_> = mymap.iter().collect();
+items.sort_by_key(|item| item.1);
+for (k, x) in items {
+	println!("[{},{}]", k, x);
+}
+
+let b = x == y;
+
+extern crate chrono;
+use chrono::prelude::*;
+let b = d1 < d2;
+
+s2 = s1.replace(w, "");
+
+let s2 = str::replace(s1, w, "");
+
+let n = x.len();
+
+use std::collections::HashSet;
+let y: HashSet<_> = x.into_iter().collect();
+
+x.sort();
+x.dedup();
+
+use itertools::Itertools;
+let dedup: Vec<_> = x.iter().unique().collect();
+
+fn get_input() -> String {
+	let mut buffer = String::new();
+	std::io::stdin().read_line(&mut buffer).expect("Failed");
+	buffer
+}
+let n = get_input().trim().parse::<i64>().unwrap();
+
+use std::io;
+let mut input = String::new();
+io::stdin().read_line(&mut input).unwrap();
+let n: i32 = input.trim().parse().unwrap();
+
+use std::io::BufRead;
+let n: i32 = std::io::stdin()
+	.lock()
+	.lines()
+	.next()
+	.expect("stdin should be available")
+	.expect("couldn't read from stdin")
+	.trim()
+	.parse()
+	.expect("input was not an integer");
+
+use std::net::UdpSocket;
+let mut b = [0 as u8; 1024];
+let sock = UdpSocket::bind(("localhost", p)).unwrap();
+sock.recv_from(&mut b).unwrap();
+
+enum Suit {
+	Spades, Hearts, Diamonds, Clubs
+}
+
+assert!(isConsistent);
+
+a.binary_search(&x).unwrap_or(-1);
+
+use std::time::{Duration, Instant};
+let start = Instant::now();
+foo();
+let duration = start.elapsed();
+println!("{}", duration);
+
+fn foo() -> (String, bool) {
+	(String::from("bar"), true)
+}
+
+fn main() {
+	include!("foobody.txt");
+}
+
+use std::collections::VecDeque;
+struct Tree<V> {
+	children: Vec<Tree<V>>,
+	value: V
+}
+impl<V> Tree<V> {
+	fn bfs(&self, f: impl Fn(&V)) {
+		let mut q = VecDeque::new();
+		q.push_back(self);
+		while let Some(t) = q.pop_front() {
+			(f)(&t.value);
+			for child in &t.children {
+				q.push_back(child);
+			}
+		}
+	}
+}
+
+use std::rc::{Rc, Weak};
+use std::cell::RefCell;
+struct Vertex<V> {
+	value: V,
+	neighbours: Vec<Weak<RefCell<Vertex<V>>>>,
+}
+// ...
+fn bft(start: Rc<RefCell<Vertex<V>>>, f: impl Fn(&V)) {
+	let mut q = vec![start];
+	let mut i = 0;
+	while i < q.len() {
+		let v = Rc::clone(&q[i]);
+		i += 1;
+		(f)(&v.borrow().value);
+		for n in &v.borrow().neighbours {
+			let n = n.upgrade().expect("Invalid neighbour");
+			if q.iter().all(|v| v.as_ptr() != n.as_ptr()) {
+				q.push(n);
+			}
+		}
+	}
+}
+
+use std::rc::{Rc, Weak};
+use std::cell::RefCell;
+struct Vertex<V> {
+	value: V,
+	neighbours: Vec<Weak<RefCell<Vertex<V>>>>,
+}
+// ...
+fn dft_helper(start: Rc<RefCell<Vertex<V>>>, f: &impl Fn(&V), s: &mut Vec<*const Vertex<V>>) {
+	s.push(start.as_ptr());
+	(f)(&start.borrow().value);
+	for n in &start.borrow().neighbours {
+		let n = n.upgrade().expect("Invalid neighbor");
+		if s.iter().all(|&p| p != n.as_ptr()) {
+			Self::dft_helper(n, f, s);
+		}
+	}
+}
+
+if c1 { f1() } else if c2 { f2() } else if c3 { f3() }
+
+match true {
+	_ if c1 => f1(),
+	_ if c2 => f2(),
+	_ if c3 => f3(),
+	_ => (),
+}
+
+use std::time::Instant;
+let start = Instant::now();
+f();
+let duration = start.elapsed();
+
+extern crate regex;
+use regex::Regex;
+let mut re = String::with_capacity(4 + word.len());
+re += "(?i)";
+re += word;
+let re = Regex::new(&re).unwrap();
+ok = re.is_match(&s);
+
+extern crate regex;
+use regex::RegexBuilder;
+let re =
+	RegexBuilder::new(word)
+	.case_insensitive(true)
+	.build().unwrap();
+ok = re.is_match(s);
+
+let ok = s.to_ascii_lowercase().contains(&word.to_ascii_lowercase());
+
+let items = vec![a, b, c];
+
+if let Some(i) = items.first(&x) {
+	items.remove(i);
+}
+
+items = items.into_iter().filter(|&item| item != x).collect();
+
+let chars_are_numeric: Vec<bool> = s.chars()
+	.map(|c|c.is_numeric())
+	.collect();
+let b = !chars_are_numeric.contains(&false);
+
+let b = s.chars().all(char::is_numeric);
+
+use tempdir::TempDir;
+use std::fs::File;
+let temp_dir = TempDir::new("prefix")?;
+let temp_file = File::open(temp_dir.path().join("file_name"))?;
+
+extern crate tempdir;
+use tempdir::TempDir;
+let tmp = TempDir::new("prefix")?;
+
+use std::collections::HashMap;
+m.remove(&k);
+
+for i in item1.iter().chain(item2.iter()) {
+	print!("{} ", i);
+}
+
+let s = format!("{:X}", x);
+
+extern crate itertools;
+for pair in izip!(item1, item2) {
+	println!("{:?}", pair);
+}
+
+let _b = std::path::Path::new(_fp).exists();
+
+eprintln!("[{}] {}", humantime::format_rfc3339_seconds(std::time::SystemTime::now()), msg);
+
+let f = s.parse::<f32>().unwrap();
+
+let f: f32 = s.parse().unwrap();
+
+let t = s.replace(|c: char| !c.is_ascii(), "");
+
+let t = s.chars().filter(|c| c.is_ascii()).collect::<String>();
+
+use std::io::stdin();
+let in = stdin();
+let lock = in.lock();
+let nums = lock.lines()
+	.map(|line| isize::from_str_radix(line.trim(), 10);
+
+if p.ends_with('/') { p.pop(); }
+
+let p = if ::std::path::is_separator(p.chars().last().unwrap()) {
+	&p[0..p.len()-1]
+} else {
+	p
+};
+
+let p = p.strip_suffix(std::path::is_separator);
+
+let s = c.to_string();
+
+let t = format!("{}{}", s, i);
+
+use std::fs;
+fs::remove_file(filepath);
+
+let s = format!("{:03}", i);
+
+const PLANET: &str = "Earth";
+
+use rand::prelude::*;
+let mut rng = &mut rand::thread_rng();
+let y = x.choose_multiple(&mut rng, k).cloned().collect::<Vec<_>>();
+
+struct Trie {
+	val: String,
+	nodes: Vec<Trie>
+}
+
+match std::mem::size_of::<&char>() {
+	4 => f32(),
+	8 => f64(),
+	_ => {}
+}
+
+let elements = elements.into_iter().map(|x| c * x).collect::<Vec<_>>();
+
+if let Some(arg) = ::std::env::args().nth(1) {
+	if &arg == "f" {
+		fox();
+	} else if &arg == "b" {
+		bat();
+	} else {
+		eprintln!("invalid argument: {}", arg);
+	}
+} else {
+	eprintln!("missing argument");
+}
+
+if let Some(arg) = ::std::env::args().nth(1) {
+	match arg.as_str() {
+		"f" => fox(),
+		"b" => box(),
+		_ => eprintln!("invalid argument: {}", arg),
+	};
+} else {
+	eprintln!("missing argument");
+}
+
+for pair in list.chunks(2) {
+	println!("({}, {})", pair[0], pair[1]);
+}
+
+use webbrowser;
+webbrowser::open(s).expect("failed to open URL");
+
+let x = items[items.len()-1];
+
+let x = items.last().unwrap();
+
+let ab = [a, b].concat();
+
+let t = s.trim_start_matches(p);
+
+let t = if s.starts_with(p) { &s[p.len()..] } else { s };
+
+let t = s.strip_prefix(p).unwrap_or_else(|| s);
+
+let t = s.trim_end_matches(w);
+
+let t = s.strip_suffix(w).unwrap_or(s);
+
+let n = s.chars().count();
+
+let n = mymap.len();
+
+s.push(x)
+
+use std::collections::HashMap;
+m.insert(k, v);
+
+use separator::Separatable;
+println!("{}", 1000.separated_string());
+
+use reqwest;
+let client = reqwest::blocking::Client::new();
+let resp = client.post("http://httpbin.org/post")
+	.body("this is the body")
+	.send()?;
+
+use hex::ToHex;
+let mut s = String::with_capacity(2 * a.len());
+a.write_hex(&mut s).expect("Failed to write");
+
+use core::fmt::Write;
+let mut s = String::with_capacity(2 * n);
+for byte in a {
+	write!(s, "{:02X}", byte)?;
+}
+
+use hex::FromHex;
+let a: Vec<u8> = Vec::from_hex(s).expect("Invalid Hex String");
+
+struct Rect {
+	x1: i32,
+	x2: i32,
+	y1: i32,
+	y2: i32,
+}
+impl Rect {
+	fn contains(&self, x: i32, y: i32) -> bool {
+		return self.x1 < x && x < self.x2 && self.y1 < y && y < self.y2;
+	}
+}
+
+struct Rectangle {
+	x1: f64,
+	y1: f64,
+	x2: f64,
+	y2: f64,
+}
+impl Rectangle {
+	pub fn center(&self) -> (f64, f64) {
+			((self.x1 + self.x2) / 2.0, (self.y1 + self.y2) / 2.0)
+	}
+}
+
+use std::fs;
+let x = fs::read_dir(d).unwrap();
+
+let x = std::fs::read_dir(d)?.collect::<Result<Vec<_>, _>>()?;
+
+fn main() {
+	let x = "fn main() {
+	let x = ";
+	let y = "print!(\"{}{:?};
+	let y = {:?};
+	{}\", x, x, y, y)
+}
+";
+	print!("{}{:?};
+	let y = {:?};
+	{}", x, x, y, y)
+}
+
+fn main(){print!("{},{0:?})}}","fn main(){print!(\"{},{0:?})}}\"")}
+
+let t = chrono::Utc::now().date().succ().to_string();
+
+use std::time::Duration;
+use std::thread::sleep;
+sleep(Duration::new(30, 0));
+f(42);
+
+use std::process::exit;
+fn main() {
+	exit(0);
+}
+
+let y = x.iter()
+	.filter(P)
+	.map(T)
+	.collect::<Vec<_>>();
+
+extern "C" {
+	/// # Safety
+	///
+	/// 'a' must point to an array of at least size 10
+	fn foo(a: *mut libc::c_double, n: libc::c_int);
+}
+let mut a = [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0];
+let n = 10;
+unsafe {
+	foo(a.as_mut_ptr(), n);
+}
+
+if a.iter().any(|&elem| elem > x) {
+	f()
+}
+
+use rust_decimal::Decimal;
+use std::str::FromStr;
+let a = Decimal::from_str("1234567890.123456789012345").unwrap();
+
+fn foo(el: &mut i32) {
+	*el = 42;
+}
+a.iter_mut().take(m).step_by(2).for_each(foo);
+
+use std::io::prelude::*;
+use std::io::BufReader;
+let lines = BufReader::new(File::open(path)?)
+	.lines()
+	.collect::<Vec<_>>();
+
+use std::process;
+process::exit(x);
+
+fn hypot(x:f64, y:f64)-> f64 {
+	let num = x.powi(2) + y.powi(2);
+	num.powf(0.5)
+}
+
+let s = data.iter().map(|x| x.powi(2)).sum::<f32>();
+
+use std::env;
+let foo;
+match env::var("FOO") {
+	Ok(val) => foo = val,
+	Err(_e) => foo = "none".to_string(),
+}
+
+let foo = env::var("FOO").unwrap_or("none".to_string());
+
+use std::env;
+let foo = match env::var("FOO") {
+	Ok(val) => val,
+	Err(_e) => "none".to_string(),
+};
+
+match str_ {
+	"foo" => foo(),
+	"bar" => bar(),
+	"baz" => baz(),
+	"barfl" => barfl(),
+	_ => {}
+}
+
+let a = vec![0; n];
+
+for i in range 0..a.len() {
+	a[i] = e*(a[i] + b[i] + c[i] + d[i].cos())
+}
+
+struct T {
+	s: String,
+	n: Vec<usize>,
+}
+fn main() {
+	let v = T {
+	s: "Hello, world!".into(),
+	n: vec![1,4,9,16,25]
+	};
+}
+
+use std::fs;
+fs::create_dir(path)?;
+
+use std::path::Path;
+let b: bool = Path::new(path).is_dir();
+
+use itertools::Itertools;
+for x in strings
+	.iter()
+	.combinations(2)
+	.filter(|x| x[0].to_lowercase() == x[1].to_lowercase())
+{
+	println!("{:?} == {:?}", x[0], x[1])
+}
+
+use std::iter;
+s += &iter::repeat(c).take(m).collect::<String>();
+
+use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
+if let Some(columns_short) = m.checked_sub(s.width()) {
+	let padding_width = c
+		.width()
+		.filter(|n| *n > 0)
+		.expect("padding character should be visible");
+	// Saturate the columns_short
+	let padding_needed = columns_short + padding_width - 1 / padding_width;
+	let mut t = String::with_capacity(s.len() + padding_needed);
+	t.extend((0..padding_needed).map(|_| c));
+	t.push_str(&s);
+	s = t;
+}
+
+use std::iter;
+let s2 = iter::repeat(c).take((m + 1) / 2).collect::<String>()
+	+ &s
+	+ &iter::repeat(c).take(m / 2).collect::<String>();
+
+use zip::write::FileOptions;
+let path = std::path::Path::new(_name);
+let file = std::fs::File::create(&path).unwrap();
+let mut zip = zip::ZipWriter::new(file); zip.start_file("readme.txt", FileOptions::default())?;
+zip.write_all(b"Hello, World!
+")?;
+zip.finish()?;
+
+use zip::write::FileOptions;
+fn zip(_name: &str, _list: Vec<&str>) -> zip::result::ZipResult<()>
+{
+	let path = std::path::Path::new(_name);
+	let file = std::fs::File::create(&path).unwrap();
+	let mut zip = zip::ZipWriter::new(file);
+	for i in _list.iter() {
+		zip.start_file(i as &str, FileOptions::default())?;
+	}
+	zip.finish()?;
+	Ok(())
+}
+
+use std::collections::HashSet;
+let unique_a = a.iter().collect::<HashSet<_>>();
+let unique_b = b.iter().collect::<HashSet<_>>();
+let c = unique_a.intersection(&unique_b).collect::<Vec<_>>();
+
+use std::collections::HashSet;
+let set_a: HashSet<_> = a.into_iter().collect();
+let set_b: HashSet<_> = b.into_iter().collect();
+let c = set_a.intersection(&set_b);
+
+use regex::Regex;
+let re = Regex::new(r"\s+").unwrap();
+let t = re.replace_all(s, " ");
+
+let t = (2.5, "hello", -1);
+
+let t: String = s.chars().filter(|c| c.is_digit(10)).collect();
+
+let opt_i = items.iter().position(|y| *y == x);
+let i = match opt_i {
+	Some(index) => index as i32,
+	None => -1
+};
+
+let i = items.iter().position(|y| *y == x).map_or(-1, |n| n as i32);
+
+let mut found = false;
+for item in items {
+	if item == &"baz" {
+		println!("found it");
+		found = true;
+		break;
+	}
+}
+if !found {
+	println!("never found it");
+}
+
+if let None = items.iter().find(|&&item| item == "rockstar programmer") {
+	println!("NotFound");
+};
+
+items
+	.iter()
+	.find(|&&item| item == "rockstar programmer")
+	.or_else(|| {
+		println!("NotFound");
+		Some(&"rockstar programmer")
+	});
+
+use std::collections::VecDeque;
+items.push_front(x);
+
+fn f(x: Option<T>) {
+	match x {
+		Some(x) => println!("Present {}", x),
+		None => println!("Not present"),
+	}
+}
+
+items.pop();
+
+let y = x.clone();
+
+use std::fs;
+fs::copy(src, dst).unwrap();
+
+let b = std::str::from_utf8(&bytes).is_ok();
+
+let b64txt = base64::encode(d);
+
+let bytes = base64::decode(d).unwrap();
+
+let c = a ^ b;
+
+let c: Vec<_> = a.iter().zip(b).map(|(x, y)| x ^ y).collect();
+
+use regex::Regex;
+let re = Regex::new(r"\b\d\d\d\b").expect("failed to compile regex");
+let x = re.find(s).map(|x| x.as_str()).unwrap_or("");
+
+let mut tmp: Vec<_> = a.iter().zip(b).collect();
+tmp.as_mut_slice().sort_by_key(|&(x, _y)| x);
+let (aa, bb): (Vec<i32>, Vec<i32>) = tmp.into_iter().unzip();
+
+::std::thread::yield_now();
+busywork();
+
+use std::collections::HashSet;
+for item in &x {
+	f(item);
+}
+
+println!("{:?}", a)
+
+println!("{:?}", m);
+
+println!("{:?}", x);
+
+let (a, b, c) = (42, "hello", 5.0);
+
+x = if condition() { "a" } else { "b" };

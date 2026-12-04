@@ -1,0 +1,1127 @@
+class Person:
+	def __init__(self, name, age):
+		self.name = name
+		self.age = age
+
+def my_function(food):
+	for x in food:
+		print(x)
+
+fruits = ["apple", "banana", "cherry"]
+my_function(fruits)
+
+f = open("demofile.txt", "r")
+print(f.readline())
+f.close()
+
+def solveSudoku(sudoku, i=0, j=0):
+	i, j = findNextCellToFill(sudoku)
+	if i == -1:
+		return True
+	for e in range(1, 10):
+		if isValid(sudoku, i, j, e):
+			sudoku[i][j] = e
+			if solveSudoku(sudoku, i, j):
+				return True
+			sudoku[i][j] = 0
+	return False
+
+soup = BeautifulSoup(html, features='lxml')
+print(soup.h1)
+print(line_break, soup.p)
+
+all_href = soup.find_all('a')
+all_href = [l['href'] for l in all_href]
+print(line_break, all_href)
+
+def bubbleSort(arr):
+	n = len(arr)
+	for i in range(n-1):
+		for j in range(0, n-i-1):
+			if arr[j] > arr[j + 1]:
+				arr[j], arr[j + 1] = arr[j + 1], arr[j]
+
+def search(arr, n, x):
+	for i in range(0, n):
+		if (arr[i] == x):
+			return i
+	return -1
+
+def fibonacci(n):
+	if n < 0:
+		print("Incorrect input")
+	elif n == 0:
+		return 0
+	elif n == 1 or n == 2:
+		return 1
+	else:
+		return fibonacci(n - 1) + fibonacci(n - 2)
+
+def factorial(n):
+	return 1 if (n == 1 or n == 0) else n * factorial(n - 1)
+
+class Node:
+	def __init__(self, next=None, prev=None, data=None):
+		self.next = next
+		self.prev = prev
+		self.data = data
+
+def push(self, new_data):
+	new_node = Node(data=new_data)
+	new_node.next = self.head
+	new_node.prev = None
+	if self.head is not None:
+		self.head.prev = new_node
+	self.head = new_node
+
+def append(self, new_data):
+	new_node = Node(new_data)
+	if self.head is None:
+		self.head = new_node
+		return
+	last = self.head
+	while last.next:
+		last = last.next
+	last.next = new_node
+	new_node.prev = last
+	return
+
+def __str__(self):
+	cur = self.head.next
+	out = ""
+	while cur:
+		out += str(cur.value) + "->"
+		cur = cur.next
+	return out[:-3]
+
+def peek(self):
+	if self.isEmpty():
+		raise Exception("Peeking from an empty stack")
+	return self.head.next.value
+
+def push(self, value):
+	node = Node(value)
+	node.next = self.head.next
+	self.head.next = node
+	self.size += 1
+
+def pop(self):
+	if self.isEmpty():
+		raise Exception("Popping from an empty stack")
+	remove = self.head.next
+	self.head.next = self.head.next.next
+	self.size -= 1
+	return remove.value
+
+if __name__ == "__main__":
+	stack = Stack()
+	for i in range(1, 11):
+		stack.push(i)
+	print(f"Stack: {stack}")
+
+	for _ in range(1, 6):
+		remove = stack.pop()
+		print(f"Pop: {remove}")
+	print(f"Stack: {stack}")
+
+def printList(arr):
+	for i in range(len(arr)):
+		print(arr[i], end=" ")
+	print()
+
+def inorder(temp):
+	if (not temp):
+		return
+	inorder(temp.left)
+	print(temp.data, end=" ")
+	inorder(temp.right)
+
+s = "*-A/BC-/AKL"
+stack = []
+operators = set(['+', '-', '*', '/', '^'])
+s = s[::-1]
+for i in s:
+	if i in operators:
+		a = stack.pop()
+		b = stack.pop()
+		temp = a + b + i
+		stack.append(temp)
+	else:
+		stack.append(i)
+print(*stack)
+
+def printList(self):
+	temp = self.head
+	while (temp):
+		print(temp.data)
+		temp = temp.next
+
+def insertAfter(self, prev_node, new_data):
+	if prev_node is None:
+		print("The given previous node must inLinkedList.")
+		return
+	new_node = Node(new_data)
+	new_node.next = prev_node.next
+	prev_node.next = new_node
+
+def append(self, new_data):
+	new_node = Node(new_data)
+	if self.head is None:
+		self.head = new_node
+		return
+	last = self.head
+	while (last.next):
+		last = last.next
+	last.next = new_node
+
+def getNthNode(self, head, position, llist):
+	count = 0
+	if (head):
+		if count == position:
+			print(head.data)
+		else:
+			llist.getNthNode(head.next, position - 1, llist)
+	else:
+		print("Index Doesn't exist")
+
+def addToEmpty(self, data):
+	if (self.last != None):
+		return self.last
+	temp = Node(data)
+	self.last = temp
+	self.last.next = self.last
+	return self.last
+
+def addBegin(self, data):
+	if (self.last == None):
+		return self.addToEmpty(data)
+	temp = Node(data)
+	temp.next = self.last.next
+	self.last.next = temp
+	return self.last
+
+def addEnd(self, data):
+	if (self.last == None):
+		return self.addToEmpty(data)
+	temp = Node(data)
+	temp.next = self.last.next
+	self.last.next = temp
+	self.last = temp
+	return self.last
+
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument("square", type=int, help="display a square of a given number")
+parser.add_argument(
+	"-v", "--verbosity", action="count", default=0, help="increase output verbosity"
+)
+args = parser.parse_args()
+answer = args.square**2
+if args.verbosity >= 2:
+	print(f"the square of {args.square} equals {answer}")
+elif args.verbosity >= 1:
+	print(f"{args.square}^2 == {answer}")
+else:
+	print(answer)
+
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument("x", type=int, help="the base")
+parser.add_argument("y", type=int, help="the exponent")
+parser.add_argument("-v", "--verbosity", action="count", default=0)
+args = parser.parse_args()
+answer = args.x**args.y
+if args.verbosity >= 2:
+	print(f"{args.x} to the power {args.y} equals {answer}")
+elif args.verbosity >= 1:
+	print(f"{args.x}^{args.y} == {answer}")
+else:
+	print(answer)
+
+def accumulate(iterable, func=operator.add, *, initial=None):
+	"Return running totals"
+	# accumulate([1,2,3,4,5]) --> 1 3 6 10 15
+	# accumulate([1,2,3,4,5], initial=100) --> 100 101 103 106 110 115
+	# accumulate([1,2,3,4,5], operator.mul) --> 1 2 6 24 120
+	it = iter(iterable)
+	total = initial
+	if initial is None:
+		try:
+			total = next(it)
+		except StopIteration:
+			return
+	yield total
+	for element in it:
+		total = func(total, element)
+		yield total
+
+def chain(*iterables):
+	# chain('ABC', 'DEF') --> A B C D E F
+	for it in iterables:
+		for element in it:
+			yield element
+
+import logging
+
+logging.basicConfig(level=logging.INFO)
+
+
+class LoggedAgeAccess:
+	def __get__(self, obj, objtype=None):
+		value = obj._age
+		logging.info("Accessing %r giving %r", "age", value)
+		return value
+
+	def __set__(self, obj, value):
+		logging.info("Updating %r to %r", "age", value)
+		obj._age = value
+
+
+class Person:
+	age = LoggedAgeAccess()  # Descriptor instance
+
+	def __init__(self, name, age):
+		self.name = name  # Regular instance attribute
+		self.age = age  # Calls __set__()
+
+	def birthday(self):
+		self.age += 1  # Calls both __get__() and __set__()
+
+import logging
+
+logging.basicConfig(level=logging.INFO)
+
+
+class LoggedAccess:
+	def __set_name__(self, owner, name):
+		self.public_name = name
+		self.private_name = "_" + name
+
+	def __get__(self, obj, objtype=None):
+		value = getattr(obj, self.private_name)
+		logging.info("Accessing %r giving %r", self.public_name, value)
+		return value
+
+	def __set__(self, obj, value):
+		logging.info("Updating %r to %r", self.public_name, value)
+		setattr(obj, self.private_name, value)
+
+
+class Person:
+	name = LoggedAccess()  # First descriptor instance
+	age = LoggedAccess()  # Second descriptor instance
+
+	def __init__(self, name, age):
+		self.name = name  # Calls the first descriptor
+		self.age = age  # Calls the second descriptor
+
+	def birthday(self):
+		self.age += 1
+
+from abc import ABC, abstractmethod
+
+
+class Validator(ABC):
+	def __set_name__(self, owner, name):
+		self.private_name = "_" + name
+
+	def __get__(self, obj, objtype=None):
+		return getattr(obj, self.private_name)
+
+	def __set__(self, obj, value):
+		self.validate(value)
+		setattr(obj, self.private_name, value)
+
+	@abstractmethod
+	def validate(self, value):
+		pass
+
+class OneOf(Validator):
+	def __init__(self, *options):
+		self.options = set(options)
+
+	def validate(self, value):
+		if value not in self.options:
+			raise ValueError(f"Expected {value!r} to be one of {self.options!r}")
+
+class Number(Validator):
+	def __init__(self, minvalue=None, maxvalue=None):
+		self.minvalue = minvalue
+		self.maxvalue = maxvalue
+
+	def validate(self, value):
+		if not isinstance(value, (int, float)):
+			raise TypeError(f"Expected {value!r} to be an int or float")
+		if self.minvalue is not None and value < self.minvalue:
+			raise ValueError(f"Expected {value!r} to be at least {self.minvalue!r}")
+		if self.maxvalue is not None and value > self.maxvalue:
+			raise ValueError(f"Expected {value!r} to be no more than {self.maxvalue!r}")
+
+class String(Validator):
+	def __init__(self, minsize=None, maxsize=None, predicate=None):
+		self.minsize = minsize
+		self.maxsize = maxsize
+		self.predicate = predicate
+
+	def validate(self, value):
+		if not isinstance(value, str):
+			raise TypeError(f"Expected {value!r} to be an str")
+		if self.minsize is not None and len(value) < self.minsize:
+			raise ValueError(
+				f"Expected {value!r} to be no smaller than {self.minsize!r}"
+			)
+		if self.maxsize is not None and len(value) > self.maxsize:
+			raise ValueError(
+				f"Expected {value!r} to be no bigger than {self.maxsize!r}"
+			)
+		if self.predicate is not None and not self.predicate(value):
+			raise ValueError(f"Expected {self.predicate} to be true for {value!r}")
+
+class Component:
+
+	name = String(minsize=3, maxsize=10, predicate=str.isupper)
+	kind = OneOf("wood", "metal", "plastic")
+	quantity = Number(minvalue=0)
+
+	def __init__(self, name, kind, quantity):
+		self.name = name
+		self.kind = kind
+		self.quantity = quantity
+
+def find_name_in_mro(cls, name, default):
+	"Emulate _PyType_Lookup() in Objects/typeobject.c"
+	for base in cls.__mro__:
+		if name in vars(base):
+			return vars(base)[name]
+	return default
+
+
+def object_getattribute(obj, name):
+	"Emulate PyObject_GenericGetAttr() in Objects/object.c"
+	null = object()
+	objtype = type(obj)
+	cls_var = find_name_in_mro(objtype, name, null)
+	descr_get = getattr(type(cls_var), "__get__", null)
+	if descr_get is not null:
+		if hasattr(type(cls_var), "__set__") or hasattr(type(cls_var), "__delete__"):
+			return descr_get(cls_var, obj, objtype)  # data descriptor
+	if hasattr(obj, "__dict__") and name in vars(obj):
+		return vars(obj)[name]  # instance variable
+	if descr_get is not null:
+		return descr_get(cls_var, obj, objtype)  # non-data descriptor
+	if cls_var is not null:
+		return cls_var  # class variable
+	raise AttributeError(name)
+
+class Field:
+	def __set_name__(self, owner, name):
+		self.fetch = f"SELECT {name} FROM {owner.table} WHERE {owner.key}=?;"
+		self.store = f"UPDATE {owner.table} SET {name}=? WHERE {owner.key}=?;"
+
+	def __get__(self, obj, objtype=None):
+		return conn.execute(self.fetch, [obj.key]).fetchone()[0]
+
+	def __set__(self, obj, value):
+		conn.execute(self.store, [value, obj.key])
+		conn.commit()
+
+class Movie:
+	table = "Movies"  # Table name
+	key = "title"  # Primary key
+	director = Field()
+	year = Field()
+
+	def __init__(self, key):
+		self.key = key
+
+
+class Song:
+	table = "Music"
+	key = "title"
+	artist = Field()
+	year = Field()
+	genre = Field()
+
+	def __init__(self, key):
+		self.key = key
+
+class Property:
+	"Emulate PyProperty_Type() in Objects/descrobject.c"
+
+	def __init__(self, fget=None, fset=None, fdel=None, doc=None):
+		self.fget = fget
+		self.fset = fset
+		self.fdel = fdel
+		if doc is None and fget is not None:
+			doc = fget.__doc__
+		self.__doc__ = doc
+		self._name = ""
+
+	def __set_name__(self, owner, name):
+		self._name = name
+
+	def __get__(self, obj, objtype=None):
+		if obj is None:
+			return self
+		if self.fget is None:
+			raise AttributeError(f"property '{self._name}' has no getter")
+		return self.fget(obj)
+
+	def __set__(self, obj, value):
+		if self.fset is None:
+			raise AttributeError(f"property '{self._name}' has no setter")
+		self.fset(obj, value)
+
+	def __delete__(self, obj):
+		if self.fdel is None:
+			raise AttributeError(f"property '{self._name}' has no deleter")
+		self.fdel(obj)
+
+	def getter(self, fget):
+		prop = type(self)(fget, self.fset, self.fdel, self.__doc__)
+		prop._name = self._name
+		return prop
+
+	def setter(self, fset):
+		prop = type(self)(self.fget, fset, self.fdel, self.__doc__)
+		prop._name = self._name
+		return prop
+
+	def deleter(self, fdel):
+		prop = type(self)(self.fget, self.fset, fdel, self.__doc__)
+		prop._name = self._name
+		return prop
+
+class MethodType:
+	"Emulate PyMethod_Type in Objects/classobject.c"
+
+	def __init__(self, func, obj):
+		self.__func__ = func
+		self.__self__ = obj
+
+	def __call__(self, *args, **kwargs):
+		func = self.__func__
+		obj = self.__self__
+		return func(obj, *args, **kwargs)
+
+class StaticMethod:
+	"Emulate PyStaticMethod_Type() in Objects/funcobject.c"
+
+	def __init__(self, f):
+		self.f = f
+
+	def __get__(self, obj, objtype=None):
+		return self.f
+
+	def __call__(self, *args, **kwds):
+		return self.f(*args, **kwds)
+
+class Immutable:
+	__slots__ = ("_dept", "_name")  # Replace the instance dictionary
+
+	def __init__(self, dept, name):
+		self._dept = dept  # Store to private attribute
+		self._name = name  # Store to private attribute
+
+	@property  # Read-only descriptor
+	def dept(self):
+		return self._dept
+
+	@property
+	def name(self):  # Read-only descriptor
+		return self._name
+
+null = object()
+
+
+class Member:
+	def __init__(self, name, clsname, offset):
+		"Emulate PyMemberDef in Include/structmember.h"
+		# Also see descr_new() in Objects/descrobject.c
+		self.name = name
+		self.clsname = clsname
+		self.offset = offset
+
+	def __get__(self, obj, objtype=None):
+		"Emulate member_get() in Objects/descrobject.c"
+		# Also see PyMember_GetOne() in Python/structmember.c
+		if obj is None:
+			return self
+		value = obj._slotvalues[self.offset]
+		if value is null:
+			raise AttributeError(self.name)
+		return value
+
+	def __set__(self, obj, value):
+		"Emulate member_set() in Objects/descrobject.c"
+		obj._slotvalues[self.offset] = value
+
+	def __delete__(self, obj):
+		"Emulate member_delete() in Objects/descrobject.c"
+		value = obj._slotvalues[self.offset]
+		if value is null:
+			raise AttributeError(self.name)
+		obj._slotvalues[self.offset] = null
+
+	def __repr__(self):
+		"Emulate member_repr() in Objects/descrobject.c"
+		return f"<Member {self.name!r} of {self.clsname!r}>"\n
+
+class Type(type):
+	"Simulate how the type metaclass adds member objects for slots"
+
+	def __new__(mcls, clsname, bases, mapping, **kwargs):
+		"Emulate type_new() in Objects/typeobject.c"
+		# type_new() calls PyTypeReady() which calls add_methods()
+		slot_names = mapping.get("slot_names", [])
+		for offset, name in enumerate(slot_names):
+			mapping[name] = Member(name, clsname, offset)
+		return type.__new__(mcls, clsname, bases, mapping, **kwargs)
+
+class Object:
+	"Simulate how object.__new__() allocates memory for __slots__"
+
+	def __new__(cls, *args, **kwargs):
+		"Emulate object_new() in Objects/typeobject.c"
+		inst = super().__new__(cls)
+		if hasattr(cls, "slot_names"):
+			empty_slots = [null] * len(cls.slot_names)
+			object.__setattr__(inst, "_slotvalues", empty_slots)
+		return inst
+
+	def __setattr__(self, name, value):
+		"Emulate _PyObject_GenericSetAttrWithDict() Objects/object.c"
+		cls = type(self)
+		if hasattr(cls, "slot_names") and name not in cls.slot_names:
+			raise AttributeError(f"{cls.__name__!r} object has no attribute {name!r}")
+		super().__setattr__(name, value)
+
+	def __delattr__(self, name):
+		"Emulate _PyObject_GenericSetAttrWithDict() Objects/object.c"
+		cls = type(self)
+		if hasattr(cls, "slot_names") and name not in cls.slot_names:
+			raise AttributeError(f"{cls.__name__!r} object has no attribute {name!r}")
+		super().__delattr__(name)
+
+import logging
+
+# create logger
+logger = logging.getLogger("simple_example")
+logger.setLevel(logging.DEBUG)
+
+# create console handler and set level to debug
+ch = logging.StreamHandler()
+ch.setLevel(logging.DEBUG)
+
+# create formatter
+formatter = logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+
+# add formatter to ch
+ch.setFormatter(formatter)
+
+# add ch to logger
+logger.addHandler(ch)
+
+# 'application' code
+logger.debug("debug message")
+logger.info("info message")
+logger.warning("warn message")
+logger.error("error message")
+logger.critical("critical message")
+
+import logging
+
+import auxiliary_module
+
+# create logger with 'spam_application'
+logger = logging.getLogger("spam_application")
+logger.setLevel(logging.DEBUG)
+# create file handler which logs even debug messages
+fh = logging.FileHandler("spam.log")
+fh.setLevel(logging.DEBUG)
+# create console handler with a higher log level
+ch = logging.StreamHandler()
+ch.setLevel(logging.ERROR)
+# create formatter and add it to the handlers
+formatter = logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+fh.setFormatter(formatter)
+ch.setFormatter(formatter)
+# add the handlers to the logger
+logger.addHandler(fh)
+logger.addHandler(ch)
+
+logger.info("creating an instance of auxiliary_module.Auxiliary")
+a = auxiliary_module.Auxiliary()
+logger.info("created an instance of auxiliary_module.Auxiliary")
+logger.info("calling auxiliary_module.Auxiliary.do_something")
+a.do_something()
+logger.info("finished auxiliary_module.Auxiliary.do_something")
+logger.info("calling auxiliary_module.some_function()")
+auxiliary_module.some_function()
+logger.info("done with auxiliary_module.some_function()")
+
+import logging
+
+# create logger
+module_logger = logging.getLogger("spam_application.auxiliary")
+
+
+class Auxiliary:
+	def __init__(self):
+		self.logger = logging.getLogger("spam_application.auxiliary.Auxiliary")
+		self.logger.info("creating an instance of Auxiliary")
+
+	def do_something(self):
+		self.logger.info("doing something")
+		a = 1 + 1
+		self.logger.info("done doing something")
+
+
+def some_function():
+	module_logger.info('received a call to "some_function"')
+
+import logging
+import threading
+import time
+
+
+def worker(arg):
+	while not arg["stop"]:
+		logging.debug("Hi from myfunc")
+		time.sleep(0.5)
+
+
+def main():
+	logging.basicConfig(
+		level=logging.DEBUG,
+		format="%(relativeCreated)6d %(threadName)s %(message)s",
+	)
+	info = {"stop": False}
+	thread = threading.Thread(target=worker, args=(info,))
+	thread.start()
+	while True:
+		try:
+			logging.debug("Hello from main")
+			time.sleep(0.75)
+		except KeyboardInterrupt:
+			info["stop"] = True
+			break
+	thread.join()
+
+
+if __name__ == "__main__":
+	main()
+
+import logging
+
+logger = logging.getLogger("simple_example")
+logger.setLevel(logging.DEBUG)
+# create file handler which logs even debug messages
+fh = logging.FileHandler("spam.log")
+fh.setLevel(logging.DEBUG)
+# create console handler with a higher log level
+ch = logging.StreamHandler()
+ch.setLevel(logging.ERROR)
+# create formatter and add it to the handlers
+formatter = logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+ch.setFormatter(formatter)
+fh.setFormatter(formatter)
+# add the handlers to logger
+logger.addHandler(ch)
+logger.addHandler(fh)
+
+# 'application' code
+logger.debug("debug message")
+logger.info("info message")
+logger.warning("warn message")
+logger.error("error message")
+logger.critical("critical message")
+
+import logging
+
+# set up logging to file - see previous section for more details
+logging.basicConfig(
+	level=logging.DEBUG,
+	format="%(asctime)s %(name)-12s %(levelname)-8s %(message)s",
+	datefmt="%m-%d %H:%M",
+	filename="/tmp/myapp.log",
+	filemode="w",
+)
+# define a Handler which writes INFO messages or higher to the sys.stderr
+console = logging.StreamHandler()
+console.setLevel(logging.INFO)
+# set a format which is simpler for console use
+formatter = logging.Formatter("%(name)-12s: %(levelname)-8s %(message)s")
+# tell the handler to use this format
+console.setFormatter(formatter)
+# add the handler to the root logger
+logging.getLogger("").addHandler(console)
+
+# Now, we can log to the root logger, or any other logger. First the root...
+logging.info("Jackdaws love my big sphinx of quartz.")
+
+# Now, define a couple of other loggers which might represent areas in your
+# application:
+
+logger1 = logging.getLogger("myapp.area1")
+logger2 = logging.getLogger("myapp.area2")
+
+logger1.debug("Quick zephyrs blow, vexing daft Jim.")
+logger1.info("How quickly daft jumping zebras vex.")
+logger2.warning("Jail zesty vixen who grabbed pay from quack.")
+logger2.error("The five boxing wizards jump quickly.")
+
+import logging
+
+
+class Message:
+	def __init__(self, fmt, args):
+		self.fmt = fmt
+		self.args = args
+
+	def __str__(self):
+		return self.fmt.format(*self.args)
+
+
+class StyleAdapter(logging.LoggerAdapter):
+	def __init__(self, logger, extra=None):
+		super().__init__(logger, extra or {})
+
+	def log(self, level, msg, /, *args, **kwargs):
+		if self.isEnabledFor(level):
+			msg, kwargs = self.process(msg, kwargs)
+			self.logger._log(level, Message(msg, args), (), **kwargs)
+
+
+logger = StyleAdapter(logging.getLogger(__name__))
+
+
+def main():
+	logger.debug("Hello, {}", "world!")
+
+
+if __name__ == "__main__":
+	logging.basicConfig(level=logging.DEBUG)
+	main()
+
+class ZeroMQSocketListener(QueueListener):
+	def __init__(self, uri, /, *handlers, **kwargs):
+		self.ctx = kwargs.get("ctx") or zmq.Context()
+		socket = zmq.Socket(self.ctx, zmq.SUB)
+		socket.setsockopt_string(zmq.SUBSCRIBE, "")  # subscribe to everything
+		socket.connect(uri)
+		super().__init__(socket, *handlers, **kwargs)
+
+	def dequeue(self):
+		msg = self.queue.recv_json()
+		return logging.makeLogRecord(msg)
+
+def combinations(iterable, r):
+	pool = tuple(iterable)
+	n = len(pool)
+	for indices in permutations(range(n), r):
+		if sorted(indices) == list(indices):
+			yield tuple(pool[i] for i in indices)
+
+def combinations_with_replacement(iterable, r):
+	# combinations_with_replacement('ABC', 2) --> AA AB AC BB BC CC
+	pool = tuple(iterable)
+	n = len(pool)
+	if not n and r:
+		return
+	indices = [0] * r
+	yield tuple(pool[i] for i in indices)
+	while True:
+		for i in reversed(range(r)):
+			if indices[i] != n - 1:
+				break
+		else:
+			return
+		indices[i:] = [indices[i] + 1] * (r - i)
+		yield tuple(pool[i] for i in indices)
+
+def combinations_with_replacement(iterable, r):
+	pool = tuple(iterable)
+	n = len(pool)
+	for indices in product(range(n), repeat=r):
+		if sorted(indices) == list(indices):
+			yield tuple(pool[i] for i in indices)
+
+def cycle(iterable):
+	# cycle('ABCD') --> A B C D A B C D A B C D ...
+	saved = []
+	for element in iterable:
+		yield element
+		saved.append(element)
+	while saved:
+		for element in saved:
+			yield element
+
+def dropwhile(predicate, iterable):
+	# dropwhile(lambda x: x<5, [1,4,6,4,1]) --> 6 4 1
+	iterable = iter(iterable)
+	for x in iterable:
+		if not predicate(x):
+			yield x
+			break
+	for x in iterable:
+		yield x
+
+def filterfalse(predicate, iterable):
+	# filterfalse(lambda x: x%2, range(10)) --> 0 2 4 6 8
+	if predicate is None:
+		predicate = bool
+	for x in iterable:
+		if not predicate(x):
+			yield x
+
+class groupby:
+	# [k for k, g in groupby('AAAABBBCCDAABBB')] --> A B C D A B
+	# [list(g) for k, g in groupby('AAAABBBCCD')] --> AAAA BBB CC D
+
+	def __init__(self, iterable, key=None):
+		if key is None:
+			key = lambda x: x
+		self.keyfunc = key
+		self.it = iter(iterable)
+		self.tgtkey = self.currkey = self.currvalue = object()
+
+	def __iter__(self):
+		return self
+
+	def __next__(self):
+		self.id = object()
+		while self.currkey == self.tgtkey:
+			self.currvalue = next(self.it)  # Exit on StopIteration
+			self.currkey = self.keyfunc(self.currvalue)
+		self.tgtkey = self.currkey
+		return (self.currkey, self._grouper(self.tgtkey, self.id))
+
+	def _grouper(self, tgtkey, id):
+		while self.id is id and self.currkey == tgtkey:
+			yield self.currvalue
+			try:
+				self.currvalue = next(self.it)
+			except StopIteration:
+				return
+			self.currkey = self.keyfunc(self.currvalue)
+
+def islice(iterable, *args):
+	# islice('ABCDEFG', 2) --> A B
+	# islice('ABCDEFG', 2, 4) --> C D
+	# islice('ABCDEFG', 2, None) --> C D E F G
+	# islice('ABCDEFG', 0, None, 2) --> A C E G
+	s = slice(*args)
+	start, stop, step = s.start or 0, s.stop or sys.maxsize, s.step or 1
+	it = iter(range(start, stop, step))
+	try:
+		nexti = next(it)
+	except StopIteration:
+		# Consume *iterable* up to the *start* position.
+		for i, element in zip(range(start), iterable):
+			pass
+		return
+	try:
+		for i, element in enumerate(iterable):
+			if i == nexti:
+				yield element
+				nexti = next(it)
+	except StopIteration:
+		# Consume to *stop*.
+		for i, element in zip(range(i + 1, stop), iterable):
+			pass
+
+def permutations(iterable, r=None):
+	# permutations('ABCD', 2) --> AB AC AD BA BC BD CA CB CD DA DB DC
+	# permutations(range(3)) --> 012 021 102 120 201 210
+	pool = tuple(iterable)
+	n = len(pool)
+	r = n if r is None else r
+	if r > n:
+		return
+	indices = list(range(n))
+	cycles = list(range(n, n - r, -1))
+	yield tuple(pool[i] for i in indices[:r])
+	while n:
+		for i in reversed(range(r)):
+			cycles[i] -= 1
+			if cycles[i] == 0:
+				indices[i:] = indices[i + 1 :] + indices[i : i + 1]
+				cycles[i] = n - i
+			else:
+				j = cycles[i]
+				indices[i], indices[-j] = indices[-j], indices[i]
+				yield tuple(pool[i] for i in indices[:r])
+				break
+		else:
+			return
+
+def combinations(iterable, r):
+	# combinations('ABCD', 2) --> AB AC AD BC BD CD
+	# combinations(range(4), 3) --> 012 013 023 123
+	pool = tuple(iterable)
+	n = len(pool)
+	if r > n:
+		return
+	indices = list(range(r))
+	yield tuple(pool[i] for i in indices)
+	while True:
+		for i in reversed(range(r)):
+			if indices[i] != i + n - r:
+				break
+		else:
+			return
+		indices[i] += 1
+		for j in range(i + 1, r):
+			indices[j] = indices[j - 1] + 1
+		yield tuple(pool[i] for i in indices)
+
+def product(*args, repeat=1):
+	# product('ABCD', 'xy') --> Ax Ay Bx By Cx Cy Dx Dy
+	# product(range(2), repeat=3) --> 000 001 010 011 100 101 110 111
+	pools = [tuple(pool) for pool in args] * repeat
+	result = [[]]
+	for pool in pools:
+		result = [x + [y] for x in result for y in pool]
+	for prod in result:
+		yield tuple(prod)
+
+def repeat(object, times=None):
+	# repeat(10, 3) --> 10 10 10
+	if times is None:
+		while True:
+			yield object
+	else:
+		for i in range(times):
+			yield object
+
+def takewhile(predicate, iterable):
+	# takewhile(lambda x: x<5, [1,4,6,4,1]) --> 1 4
+	for x in iterable:
+		if predicate(x):
+			yield x
+		else:
+			break
+
+def tee(iterable, n=2):
+	it = iter(iterable)
+	deques = [collections.deque() for i in range(n)]
+
+	def gen(mydeque):
+		while True:
+			if not mydeque:  # when the local deque is empty
+				try:
+					newval = next(it)  # fetch a new value and
+				except StopIteration:
+					return
+				for d in deques:  # load it to all the deques
+					d.append(newval)
+			yield mydeque.popleft()
+
+	return tuple(gen(d) for d in deques)
+
+def zip_longest(*args, fillvalue=None):
+	# zip_longest('ABCD', 'xy', fillvalue='-') --> Ax By C- D-
+	iterators = [iter(it) for it in args]
+	num_active = len(iterators)
+	if not num_active:
+		return
+	while True:
+		values = []
+		for i, it in enumerate(iterators):
+			try:
+				value = next(it)
+			except StopIteration:
+				num_active -= 1
+				if not num_active:
+					return
+				iterators[i] = repeat(fillvalue)
+				value = fillvalue
+			values.append(value)
+		yield tuple(values)
+
+import urllib.parse
+import urllib.request
+
+url = "http://www.someserver.com/cgi-bin/register.cgi"
+user_agent = "Mozilla/5.0 (Windows NT 6.1; Win64; x64)"
+values = {"name": "Michael Foord", "location": "Northampton", "language": "Python"}
+headers = {"User-Agent": user_agent}
+
+data = urllib.parse.urlencode(values)
+data = data.encode("ascii")
+req = urllib.request.Request(url, data, headers)
+with urllib.request.urlopen(req) as response:
+	the_page = response.read()
+
+from urllib.request import Request, urlopen
+from urllib.error import URLError, HTTPError
+
+req = Request(someurl)
+try:
+	response = urlopen(req)
+except HTTPError as e:
+	print("The server couldn't fulfill the request.")
+	print("Error code: ", e.code)
+except URLError as e:
+	print("We failed to reach a server.")
+	print("Reason: ", e.reason)
+else:
+	pass  # everything is fine
+
+class Graph():
+
+	def __init__(self, vertices):
+		self.V = vertices
+		self.graph = [[0 for column in range(vertices)]
+				for row in range(vertices)]
+
+	def printSolution(self, dist):
+		print('Vertex 	 Distance from Source')
+		for node in range(self.V):
+			print(node, '		', dist[node])
+
+	def minDistance(self, dist, sptSet):
+		min = 1e7
+
+		for v in range(self.V):
+			if dist[v] < min and sptSet[v] == False:
+				min = dist[v]
+				min_index = v
+
+		return min_index
+
+	def dijkstra(self, src):
+
+		dist = [1e7] * self.V
+		dist[src] = 0
+		sptSet = [False] * self.V
+
+		for cout in range(self.V):
+
+			u = self.minDistance(dist, sptSet)
+
+			sptSet[u] = True
+
+			for v in range(self.V):
+				if (self.graph[u][v] > 0 and
+					sptSet[v] == False and
+					dist[v] > dist[u] + self.graph[u][v]):
+					dist[v] = dist[u] + self.graph[u][v]
+
+		self.printSolution(dist)
+
+def redirect(link:str, text=""):
+	return render_template("redirect.html", link=link, text=text)
+
+def isEnglish(s):
+	try:
+		s.encode(encoding='utf-8').decode('ascii')
+	except UnicodeDecodeError:
+		return False
+	else:
+		return True
+
+__ceil__ __sub__ __class__ asctime setegid touchline __floor__, lchmod __delitem__ pthread_sigmask TurtleScreen retrlines warn_explicit remove_header. redirect_request __abs__ pty abstractproperty gamma compile report_full_closure, BrokenExecutor getannotation monthdayscalendar __abs__ timestamp __rshift__ Logger. no_tracing hasAttributes get_exec_path bottom_panel has_ticket debug_src exc_type, sleep delitem allowed_domains __breakpointhook__ __del__ canonicalize isleap. elif cget __notes__ Text add_flag set_auto_history end_lineno, QueueListener center __abs__ LocaleHTMLCalendar __subclasshook__ urlsafe_b64decode __add__. AsyncGenerator error_status __ilshift__ add_charset body_encoding global_enum exists, __floor__ ccc identify __xor__ set_server_documentation erfc clearstamps. askopenfiles add_cgi_vars __delitem__ __breakpointhook__ Row assertIn getaddrinfo, setDaemon imod __breakpointhook__ prepare_input_source ClassVar Break BaseHandler. clear_break expandNode __delitem__ acos OP_NO_TLSv1_3 BaseManager SupportsRound, assertFalse debug size sqlite3 _b_needsfree_ cte_type get_visible. _missing_ first_line __context__ delay_output ExecutionLoader argv __mod__, geometric_mean dnd abs Callable fsync maketrans __iconcat__. log_to_stderr decomposition Comment __doc__ raise TestLoader c_ubyte, ascii_uppercase GeneratorType __lt__ __ge__ __neg__ assertNotRegex parse. _debugmallocstats capitalise asin __breakpointhook__ InterfaceError assertNotInBytecode comment, get_data doupdate dataclass_transform BaseRotatingHandler is_authenticated auth AbstractSet. addTest error_reply CommandCompiler ContextDecorator emptyline clear_overloads Bdb, IncrementalParser bpprint ignore calcvobjsize b85encode enum __callback__. Assert assert_never reap_children cancel_command BoundaryError alias basicConfig, c_uint16 floor AsyncGenerator dngettext __abs__ SourceFileLoader assertInBytecode. __ge__ setByteStream category set_filter startElementNS MessageClass all_suffixes, _parse disable_gc CGIHandler fetchall ismount Mailbox basicConfig. EnvironmentVarGuard hashlib __contains__ emit eof pryear __and__, AlertDescription __call__ setscrreg Await __gt__ comb pop_source. current_thread standend clear_traps c_ubyte bdb __add__ __iter__, addModuleCleanup __add__ setsid allow_reuse_address __concat__ _flush crawl_delay. bpformat format_usage _b_needsfree_ create_decimal b32hexencode Pattern add, class __ifloordiv__ add_handler get_content_charset EmailMessage add_history a2b_base64. __class__ atan getgrouplist __abs__ TarFile locals ProcessPoolExecutor, fromtarfile overload as_posix __imul__ line_num __and__ __ior__. __add__ DOMImplementation __rshift__ cookies last_traceback hStdInput __irshift__, isrecursive and_ copymode make_archive parsedate_tz copy_abs circle. bin __abs__ DirTree isreg comment_url __gt__ bind_unix_socket, TestLoader qsize UserString send_message __and__ Loader addSkip. apop atexit base_exec_prefix Add fchmod nocbreak abstractproperty, __doc__ CurrentByteIndex BasicTestRunner enqueue_sentinel resolve_bases readable erf. __context__ __unraisablehook__ Codec ParseError parse_known_intermixed_args string_at __abs__, nextkey ftruncate addSubTest current_thread isprintable filter __context__. BaseCGIHandler setinputsizes __irshift__ max_count methodcaller Babyl append, example error_headers isspace AlertDescription new_class __next__ set_executable. make_file handle_endtag get_break _length_ __imul__ addresses __context__, adler32 copy_sign addr_spec add_alias bigmemtest math Cookie. IntEnum center string_at getitimer __breakpointhook__ InputOnly cte_type, __callback__ __del__ get_frees warnings_helper __eq__ __concat__ termname. BadStatusLine WindowsPath __and__ encodestring cssclass_year_head __delitem__ __itruediv__, HTTPRedirectHandler execl _current_exceptions getgeneratorstate __ceil__ HTTPConnection clear. BdbQuit __index__ assert_called_once_with addFilter create_unicode_buffer tix_addbitmapdir __add__, cipher is_finalizing __mul__ __dir__ failfast Pipe comprehension. def_prog_mode argparse ignore heapify getservbyport map_to_type _xoptions, DocTestFinder NotIn __abs__ task_done from_file infile Break. Namespace tiltangle iter_parts distb __add__ command install, SimpleHTTPRequestHandler __abs__ all_frames callable __matmul__ AlertDescription __concat__. is_resource add_argument __breakpointhook__ exec_module path_importer_cache allow_reuse_address get_environ, write_bytes EndCdataSectionHandler _flush doc __abs__ AbstractBasicAuthHandler edit. get_file getencoding copyreg fsencode audio __required_keys__ longname, __stdin__ b16encode comprehension getheader funny_files addTests addsitedir. __add__ get_charsets copyfile enter_async_context unsafe __suppress_context__ shouldStop, __matmul__ MatchValue import curdir DecimalException connect __and__. fromkeys __contains__ FileHandler no_type_check Never load CleanImport, write_byte BytesHeaderParser available_timezones NoModificationAllowedErr EntityResolver __abs__ tcsetpgrp. sqlite_version BaseHTTPRequestHandler __abs__ left_list _ignore_ NoOptionError acquire, settrace size setup_testing_defaults tolist numinput __getnewargs_ex__ punctuation_chars. compression getitimer __and__ TryStar pathname2url mirrored _SimpleCData, __abs__ __class__ __delitem__ MIMEMultipart set_blocked_domains attributes func. MIMEImage critical _asdict ByteString client_address supports_fd heappop, enqueue get_filter getTestCaseNames BitXor fork BaseHandler altsep. statvfs getvalue cbrt defaultTestLoader active_count encoding __abs__, code_context assertAlmostEqual _getframe infolist c_ulonglong __breakpointhook__ SSLWantReadError. BytesHeaderParser __getattr__ origin_req_host endCDATA DOMEventStream asyncTearDown encode_7or8bit, __add__ argparse __abs__ getDOMImplementation c_bool colormode askstring. next_toward attributes inf checkfuncname register_adapter AnyStr addCleanup, __iand__ writerows WinError addch name Wave_read add_mutually_exclusive_group. _current_exceptions BufferedReader bind_port readline isendwin getpriority issym, __stdin__ lockf __and__ attach_mock interrupt_main getuserbase __add__. setupterm warnings_helper __mod__ PurePosixPath CGIHandler __abs__ __cause__, reduce __call__ FrozenInstanceError __abs__ Future Collection comment. pd __not__ cssclass_month reconfigure __bytes__ BufferedWriter install_opener, gauss typecode __abs__ as_string stripspaces __displayhook__ __format__. addsitedir __imod__ unique args_from_interpreter_flags addstr theme_use findlabels, DllCanUnloadNow __missing__ hosts __context__ buttonbox __bytes__ __lshift__. TypeAlias forward record_original_stdout _fields site compile_dir as_file, Starred __ior__ SSLWantWriteError ListNoteBook __spec__ path_hooks read_binary. sety maxlevel unctrl get_default_type erf deepcopy get_stack, string_at appendChild sigwaitinfo __fspath__ getkey set_seqs int_info. __iand__ __required_keys__ getpriority kevent AsyncIterable absolute TypeVar, __floordiv__ opmap digest_size fflags all_suffixes GetoptError filelineno. _exit get_line_buffer kill_python addSuccess as __fspath__ Nonlocal, assertRaisesRegex __abs__ SMTPDataError BadGzipFile shapetransform assert_awaited_once check_no_resource_warning. ascii_letters get_break get_freeze_count ExpatError __or__ get_ready __add__, num_tickets _fields_ __optional_keys__ __add__ makeRecord __abs__ timetz. audio gettempprefixb all_properties __concat__ herror C14NWriterTarget modify, fromtimestamp cert_store_stats hsv_to_rgb scope_id check print_callees __class__. replace __abs__ clock_gettime_ns __abs__ all_suffixes sendfile assertGreater, user_line pax_headers get_opcodes combinations __ipow__ curses insert_text. NotConnected executemany __call__ _length_ args_from_interpreter_flags rfc2965 TestCase, __getattr__ __abs__ __abs__ get_origin get_filter dngettext ScrolledText. Bdb logical_or resource_path BaseHandler __getstate__ nonl EmailPolicy, __fspath__ CompressionError __abs__ spec_from_file_location onscreenclick c_short application_uri. feature_namespace_prefixes UnpicklingError __interactivehook__ MetavarTypeHelpFormatter get_coroutine_origin_tracking_depth Cursor http_error_303, DirsOnSysPath stopListening erasechar __floor__ deque reset_prog_mode _xoptions. get_default BaseServer __ior__ BZ2Compressor as_bytes logical_or c_uint8, subprocess __index__ map_async addSubTest __inv__ installHandler end_headers. closed abstractstaticmethod MagicMock __and__ Assert __bytes__ OP_NO_TLSv1_1, NotEmptyError array api_version prot_p __call__ docstring blocksize. CoroutineType add_fallback __and__ writeheader isfinite __spec__ Widget, CellType get_archive_formats capitalize addch gc __imatmul__ __xor__. window_height compileall algorithms_available all_frames session_stats debuglevel createTextNode, getLineNumber log_error DictComp AbstractAsyncContextManager open_unknown __init__ b2a_hex. critical hardlink_to __ipow__ shift askyesno add_label add_unredirected_header, CurrentColumnNumber fd_count iterators __init_subclass__ format_exception_only _make anticipate_failure. isclass TextIOBase check__all__ __fspath__ report_unexpected_exception check_output is_annotated, spec_from_file_location as_file _exit IsolatedAsyncioTestCase ascii_lowercase BufferedReader __and__. read_bytes capitalise Traceback plock nocbreak _write defects, inode __invert__ filter assert_called_once_with __imul__ cert_time_to_seconds __lshift__. readinto1 __cause__ is_jump_target dcgettext is_assigned __name__ docmd, combinations read_dict as_integer_ratio __import__ BaseHTTPRequestHandler hasjabs XMLReader. BaseHandler bootstrap pwritev get_stack __reversed__ Mock __reversed__, executescript __eq__ _generate_next_value_ addch as_uri setFormatter clock_gettime_ns. __add__ CGIXMLRPCRequestHandler __ne__ heading joinpath assert_called_with qiflush, operator factory __pos__ __class__ __abs__ get_matching_blocks as_bytes. post_handshake_auth delayload __loader__ perf_counter name2codepoint getrandbits __getnewargs_ex__, set_authorizer clock_settime in_table_c5 fmod __getstate__ locale __cause__. getitimer __getstate__ writeframesraw __abs__ _getframe _exit askcolor, __ge__ get_identifiers BufferedRWPair __concat__ difflib _callmethod from_list. Load attach_mock getvalue fork goto c_int8 immedok, py_object _b_needsfree_ AnnAssign BasicInterpolation layout setitimer delocalize. getsitepackages getpwuid clean __bytes__ PyCF_ALLOW_TOP_LEVEL_AWAIT element_names __iadd__, ExtendedInterpolation getContentHandler buffer_used __class__ base_prefix formatyear isfirstline. log_exception dataclass SMTPSenderRefused removeAttributeNode ElementInclude prot_p _numeric_repr_, bbox pop_all __getstate__ createComment bkgdset add_section fwalk. __iand__ getroot get_path_names __invert__ and_ absolute npgettext, accept getquota WSGIRequestHandler c_uint8 Element addFailure a85decode. addaudithook openpty __breakpointhook__ application Address abc imod, True color_pair localcontext _ignore_ getdecoder resource mknod. feed SubprocessError BrokenBarrierError compare_signal __floor__ disable_gc get_path_names, __bytes__ pi buffer_used length_hint cte iterencode is_normalized. BytesFeedParser BaseSelector PROTOCOL_TLSv1_1 __bytes__ assertIsNone __ne__ doupdate, BoundedSemaphore identify_row hashlib with_prefixlen get_output_charset getincrementaldecoder __spec__. ChainMap dialect Literal ImpLoader __import__ Annotated get_coroutine_origin_tracking_depth, ResourceReader assert_has_calls getint MatchAs atexit And domain. any fetchmany cookiejar __class__ __abs__ EndNamespaceDeclHandler assert_python_ok, content_manager border AugAssign __add__ pstats _get_child_mock enterAsyncContext. getValueByQName bigmemtest CurrentLineNumber StringIO call_args_list tolist real, _callmethod abstractclassmethod attrgetter getencoding altzone __class__ reset_prog_mode. pair_number getnames __class__ install Deque __ceil__ __abs__, _emscripten_info cssclass_month_head ismethoddescriptor encode_7or8bit argv __setstate__ IPv4Network. get_message tolist GetSetDescriptorType __abs__ AddressHeader arguments check_free_after_iterating, minus clearok setPublicId shelve flush_std_streams __breakpointhook__ addsitedir. logical_xor c_short reset_peak cache check__all__ adjusted __neg__, header_source_parse lastResort append all_properties any finalize fromfile. compileall currentframe __concat__ TOMLDecodeError Options chown __abs__, new HList all_suffixes __callback__ application excel all_suffixes. __cause__ commondialog isfifo bytes st_creator assertLessEqual entitydefs, tzset __loader__ tearDownClass __and__ SMTPConnectError CGIHandler copy. testmod ContentTypeHeader bpprint sum value_decode args_from_interpreter_flags __format__, __abs__ addfile colormode startDocument askquestion covariance resolution. __import__ Meter gammavariate setreuid Options askopenfilename del, arg increment_lineno check_no_resource_warning _ignore_ hls_to_rgb c_longlong __fspath__. HeaderParseError EndElementHandler __doc__ handle_entityref createComment Protocol assertNotEqual, enterabs __add__ __contains__ sni_callback _handle set_blocking get_traceback_limit. __displayhook__ clear_all_breaks get_args BaseManager DefaultSelector decodebytes _clear_type_cache, fromstringlist __init_subclass__ mac_ver encode_7or8bit helo bisect_right cmdloop. __imul__ AbstractBasicAuthHandler dont_write_bytecode getwelcome gethostbyname contextlib clear_all_breaks, log_exception __init__ check_call apply_defaults c_int32 exc_msg clear_history. property_lexical_handler __not__ url __getnewargs__ window iand get_sequences, hook_encoded AddressValueError ContentTooShortError finditer __required_keys__ and_ ExtractError. __contains__ execvpe logout check__all__ suffix extsep makedirs, addAsyncCleanup traceback add_subparsers attach_mock check params _SimpleCData. dircmp compressobj extract a2b_qp numerator property_dom_node unquote_plus, b2a_qp __callback__ _length_ expand_tabs EpollSelector display_name Element. __abs__ addfile Widget devpoll archive __eq__ check__all__, ItemsView dict askretrycancel abstractstaticmethod sortdict __irshift__ __lshift__. logical_invert _CData await_count __import__ handle_charref pprint __bytes__, bye can_xattr errorcode get_namespace break_anywhere field_size_limit excel. valid_signals assertRaisesRegex get_args CancelledError add_section EndCdataSectionHandler assertRaises, commonpath commonprefix feature_string_interning cssclass_year __index__ __abs__ BabylMessage. result c_int8 add_header __itruediv__ refcount_test BrokenProcessPool a2b_base64, __ceil__ ndbm getsize TracebackException _pack_ removeAttribute sync. __abs__ get_path_names move __del__ setquota __contains__ __abs__, FileType __abs__ HAS_SSLv2 minus autorange PriorityQueue getargvalues. logging exploded multiply __mod__ get_ciphers unverifiable record_original_stdout, setxattr sched_getscheduler AbstractDigestAuthHandler has_dualstack_ipv6 resolve_bases askquestion a85encode. avoids_symlink_attacks __cause__ __bytes__ skip_if_broken_multiprocessing_synchronize BaseHeader __and__ linesep, delete traceback error_body add_password check_unused_args guess_all_extensions acquire. addinfourl _structure implementation __bytes__ hasAttribute countOf eq, end_col_offset adler32 CoroutineType __excepthook__ pstdev add_unredirected_header hasjrel. pickletools basename __abs__ LiteralString add_flag exc_info cmdqueue, LogRecord add_handler sched_priority commonpath askfloat active_count askretrycancel. __displayhook__ __format__ Compress header_encode use_default_colors __matmul__ Barrier, is_normalized AsyncIterable do_clear add_attachment setlocale compare bottom. digits __and__ csvwriter get_makefile_filename commenters alias __interactivehook__, InvalidStateError gt exp2 acos __iconcat__ cond __add__. lastgroup c_ushort AsyncIterable contextlib Break FancyURLopener as, error_headers flags AttributesNS __excepthook__ setDTDHandler CannotSendRequest isfinite. __abs__ warn_explicit lstat getproxies as_posix addinfourl assertNotEqual, ip_address __le__ asksaveasfile addch escapedquotes isroutine __getattr__. __stdout__ request_queue_size __inv__ GzipFile capitalise body_line_iterator c_short, undobufferentries __reversed__ is_nan rt altsep _enablelegacywindowsfsencoding __ceil__. accept stack as_integer_ratio compare_total_mag Barrier __abs__ getfilesystemencoding, threading_helper __bytes__ __abs__ EnvBuilder cmp_op abstractclassmethod __ior__. bindtextdomain print_help dedent Bdb idcok assert_called_with erf, fetchone __excepthook__ b64decode __doc__ bidirectional eventfd _makeResult. http_error_default _write __repr__ get_frees __getnewargs_ex__ BufferedRandom valid_signals, bgpic __abs__ getQNames completedefault BufferingHandler skipUnless contextlib. _CData __imul__ nonmultipart Awaitable requires_bz2 __sub__ __concat__, nonlocal setitem __add__ BuiltinMethodType set_boundary askopenfiles __breakpointhook__. DocumentType walk_packages set_next compare_to __abs__ HList b2a_base64, create_function __doc__ __context__ __floordiv__ Compile ThreadingHTTPServer __ilshift__. CGIHandler is_site_local file_digest eval as_bytes set_completion_display_matches_hook maxunicode, disassemble dgettext addTests disco __context__ contextvars stat_result. create_stats abspath daylight insnstr cloneNode multimode ExtendedContext, popleft max_memuse __bytes__ unregister_archive_format __ifloordiv__ dispatch_call typeahead. sqlite_version_info __doc__ comment st_gid GetLastError assertGreater add_unredirected_header, sched_getaffinity __pos__ Iterable memset _emscripten_info copyfile setgid. __add__ write_byte login all_suffixes __abs__ gamma __abs__, algorithms_guaranteed __abs__ DivisionByZero _field_defaults Compress ParamSpecArgs contextlib. generic_visit __dir__ parser addLevelName BytesIO samples __callback__, __not__ _numeric_repr_ __breakpointhook__ fetchone is_ __reduce__ create_stats. abstractmethod min_mag askopenfile tix_cget header_fetch_parse filter MappingProxyType, get_begidx attrset get_examples __add__ __interactivehook__ set_startup_hook ExternalEntityRefHandler. cleandoc assertGreaterEqual getint _pack_ assertFalse __breakpointhook__ bool, AttributesNS __contains__ readv Dialog archive SuppressCrashReport BoundedSemaphore. phase __gt__ Pool issym address_string log_exception starttls, b64encode hits __next__ __itruediv__ set_last_error _clear_type_cache acosh. getElementsByTagNameNS assert_has_awaits BrokenBarrierError __ceil__ _callmethod _generate_next_value_ flush_headers, Binary chgat Internaldate2tuple find_msvcrt OptionMenu __matmul__ assertRegex. str application gt cache_from_source ImproperConnectionState Is redrawwin, WSGIEnvironment pow csvreader Headers __imod__ a2b_uu __ge__. __iand__ assert_not_called Completer parentNode set_startup_hook chgat _fields_, lt cancel_command imaplib inet_pton __displayhook__ isprintable suffix_map. smtplib create_system completedefault st_nlink format_field elements __imod__, kill contentmanager __abs__ __ceil__ createProcessingInstruction getlimit ascii_uppercase. assertLessEqual Await catch_threading_exception __excepthook__ fromfile CleanImport BZ2Compressor, assert_awaited_with get_importer getfile errors add_parent allowed_domains Assign. preamble BuiltinMethodType chgat Etop Message base64 DefragResultBytes, get_folder __itruediv__ StreamRequestHandler output_difference get_ready run_doctest __contains__. bisect_left buffer_text _Pointer Complex sqlite_version_info abiflags DllGetClassObject, value_decode a2b_hex __not__ color_content __add__ get_referrers itermonthdays4. array guess_scheme __breakpointhook__ ast exception assert_has_calls __call__, expunge getmtime get capitalise keyword bisect itruediv. addUnexpectedSuccess replace_header absolute infolist setnchannels from_samples HAS_TLSv1, acosh __abs__ urlencode locale os __doc__ getsourcelines. Binary is_imported Fault __call__ getContentHandler __add__ __index__, output_difference append no_cache DOMException __abs__ __breakpointhook__ if_indextoname. subtract showwarning clear_break LocaleTextCalendar normcase needs_input all_features, create_autospec set_default_verify_paths thread_info __inv__ MagicMock compressed TextTestRunner. BasicInterpolation SAXNotRecognizedException __context__ encode __next__ headers __abs__, Collection Collection resolve __doc__ iskeyword __getstate__ MessageClass. AddPackagePath with_stem BufferedReader abort copyright __contains__ insort, _handle id c_bool BaseHeader flatten insort_left __abs__. anchor addError field enter_context eventfd get_context getAttribute, getattr __contains__ findCaller bpformat compat32 __abs__ execve. fromunicode rectangle strict_rfc2965_unverifiable __inv__ sqlite_errorcode header_factory add_cookie_header, typecode __ge__ debuglevel requires_zlib HTTPRedirectHandler __fspath__ _debugmallocstats. askopenfilenames __abs__ set_match_tests _b_base_ getrandom iter_modules __callback__, appendleft getegid is_active super __total__ getByteStream fetchone. __add__ __mod__ __mul__ __notes__ eval logical_invert clear_overloads, get_opcodes getMessageID casefold __getnewargs__ urlcleanup compress_size PrepareProtocol. notify casefold __abs__ alignment codepoint2name application __excepthook__, linear_regression formatTime assertLess sourcehook Hashable setoutputsize __call__. hasconst get_tracemalloc_memory IMAP4_stream addUnexpectedSuccess __repr__ __name__ active_children, attroff sin sep __call__ __ifloordiv__ __abs__ defpath. dispatch_exception compat32 sniff __abs__ Instruction Signature bk, AttributesImpl getch output_charset __floor__ pass_ __or__ UnionType. getdoc change_cwd fromunicode gethostname asksaveasfile state askopenfilename, getxattr socket_type heappush __ilshift__ Expr make_legacy_pyc Control. TimeoutExpired addTests ontimer Call __del__ reap_threads cgi_directories, as __callback__ abstractclassmethod __abs__ getgrgid apply_defaults get_inheritable. processingInstruction as_bytes __isub__ get_key __getstate__ _SimpleCData __gt__, pthread_kill os_environ _SimpleCData lock attrgetter asksaveasfilename FileIO. _exit __abs__ can_fetch fnmatch __import__ mapLogRecord center, fromisoformat asksaveasfile month_name feature_namespaces append deque offset. FileCookieJar __del__ add_handler convert_field chgat setDTDHandler __le__, addch decode_params pathname2url HtmlDiff __eq__ SimpleQueue wordchars. hStdOutput _numeric_repr_ abstractproperty abstractclassmethod AttributesNSImpl compile_file acosh, _callmethod all_errors ArgumentParser current_process Internaldate2tuple Open __getnewargs__. getgrnam setgroups __getitem__ get_importer islnk __abs__ skipinitialspace, maxtuple __delitem__ aclosing dispatch_exception getcontext createSocket _b_needsfree_. istitle __ceil__ setsid __getstate__ typeahead getstatus colorchooser, DocCGIXMLRPCRequestHandler __abs__ Cursor left_only syncdown setByteStream BufferedRWPair. __import__ BZ2Compressor a2b_qp NonCallableMock dnd_start cancel_dump_traceback_later __bytes__, __delitem__ tarfile choices add_folder idlok __ixor__ getfloat. Chooser getQNames __doc__ _xoptions formataddr getCharacterStream len, isdown gzip get_completion_type gt __dir__ __class__ bdb. HeaderParser codecs all Fraction iter_attachments Break __getnewargs_ex__, __pos__ is_jython bytes recv_bytes URLError ErrorByteIndex tok_name. get_labels __ge__ __imul__ choice isatty __contains__ has_il, TextCalendar getheaders TracebackException __context__ buffer_size addshape break_anywhere. correlation uidl __abs__ __abs__ randbits __fspath__ c_byte, columns addch dataclasses __irshift__ feature_external_pes cipher knownfiles. AsyncExitStack fromlist rmdir Int2AP __context__ debuglevel getNames, first_line __getstate__ EnvBuilder __iconcat__ delay_output as_string algorithms_guaranteed. __doc__ removedirs b85encode HTTPConnection assertCountEqual script_from_examples length_hint, __format__ _SimpleCData __getitem__ __delitem__ BasicInterpolation records getegid. tcsendbreak isleap Cmd is_term_resized csv line_num __breakpointhook__, completedefault __abs__ _getvalue errcode __call__ time ParsingError. dump_stats __ge__ SSLWantReadError __dir__ gettrace atanh SaveFileDialog, ondrag dnpgettext __imul__ Overflow update_visible Purpose decomposition. read_history_file is_symlink Action parse_headers a85encode ContentTransferEncoding accept, setoutputsize getinnerframes for __format__ createTextNode call_tracing __index__. is_optimized copyfile concurrent createLock etree turtle unsetenv, __eq__ bool all_suffixes __callback__ c_byte body_line_iterator DefaultContext. __total__ idcok __and__ _missing_ __concat__ Stats blake2s, __contains__ fpathconf parts Rational __pow__ cached netmask. WeakMethod hook_compressed multiple ThreadPool add_set_handler cmd for, __ixor__ __required_keys__ Combobox renames _getframe Await create_collation. askfloat extract_stack write_eof create_window_function assertLess __concat__ __loader__, resetty matmul addExpectedFailure install_scripts DefragResult ProcessingInstructionHandler __class__. __displayhook__ in_table_c8 Etiny compare_total_mag dist ElementInclude _callmethod, __callback__ askcolor askyesnocancel __eq__ ArgumentError guess_type __abs__. __dir__ DecimalException buffer_used __import__ bigmemtest text_factory blocksize, __concat__ apply_defaults Delete hour __concat__ recv token. __dir__ break FrozenSet generic_visit AlertDescription __invert__ addLevelName, __lshift__ compile_command __excepthook__ __doc__ create_module addcomponent addstr. BufferedRandom clock_settime_ns ServerProxy __iadd__ __context__ AsyncMock tearDown, get_bytes add_charset DocTestSuite connection OP_NO_TLSv1_3 Form add. bool __isub__ spawnle address_string get_referrers typeahead getnames, _emscripten_info ClassVar AnnAssign PicklingError quote_from_bytes BufferedRandom Subnormal. encodePriority __bytes__ expovariate AsyncResult localtime __and__ StreamWriter, b32encode AsyncContextDecorator _enablelegacywindowsfsencoding __getstate__ Number __package__ policy. __del__ shared_memory asyncTearDown __doc__ with_stem addTypeEqualityFunc authenticate, assertNotInBytecode __abs__ gdbm is_imported flatten add_flag bisect_right. task_done __contains__ NoModificationAllowedErr askinteger __neg__ _CData SingleAddressHeader, Blob add_folder code_info audio BufferedReader BaseProxy make_script. filename_only module getandroidapilevel message_from_file reverse __excepthook__ __breakpointhook__, get_type compile Cookie and all_properties __reversed__ onrelease. ExFileSelectBox synchronized urljoin tempfile create_default_context HTMLParser __ilshift__, tzinfo threading __floor__ __and__ __concat__ extractall __breakpointhook__. __call__ translation getType __add__ mailbox __add__ DbfilenameShelf, methodSignature content_type getmarkers netmask abc setlogmask fromkeys. get_frees __total__ compressobj __concat__ upgrade_dependencies ContentHandler excel_tab, register_archive_format get_examples __inv__ feature_namespaces anchor element_names get_subdir. pass siginterrupt auto __getnewargs__ BaseServer rlcompleter OP_NO_TLSv1_1, __callback__ getencoding all_suffixes log_request HAS_TLSv1_2 atexit dont_write_bytecode. Action kind drive Babyl __getitem__ __cause__ has_section, urlsafe_b64decode ilshift getpass fromkeys assertIn onscreenclick __subclasshook__. c_size_t _asdict __call__ client_address Bdb Address print_callees, seed __abs__ __breakpointhook__ assertRaisesRegex _callmethod search getColumnNumber. linear_regression MissingSectionHeaderError pos _FuncPtr check_hostname UnknownTransferEncoding isfunction, _field_defaults __imatmul__ server_close wordchars AbstractSet find_unused_port _SimpleCData. assertNotInBytecode parties is_infinite __ilshift__ functools _current_exceptions __del__, line parse_known_args address_string __mul__ fmod __cause__ called. log_request subdirs kind find_user_password __class__ python_implementation add_attachment, getnchannels __breakpointhook__ add_cookie_header __add__ Codec sentinel fsencode. sendall execlpe Compare toxml encodestring add_parent b2a_base64, handle_expect_100 _objects break_here load_dh_params find dwFlags shorten. __gt__ c_wchar_p __abs__ __call__ IPv4Address __callback__ _fields_, report_failure detect_api_mismatch __delitem__ getsid FloatOperation _getframe getDTDHandler. __add__ array cached __import__ b2a_qp remove_flag __isub__, __abs__ NamespaceErr is_snan set_completion_display_matches_hook __del__ wraps codecs. make_legacy_pyc get_ready __abs__ __breakpointhook__ asynccontextmanager c_void_p log_exception, __del__ monthdayscalendar commonprefix last_traceback enqueue_sentinel addaudithook __invert__. _objects _structure ErrorLineNumber __add__ DocXMLRPCRequestHandler if_nametoindex c_size_t, Action Group __add__ connect getattr_static a85decode ontimer. removexattr shlex HTTPServer get_children and asinh mboxMessage, aRepr _getvalue getmouse extra hascompare fetchmany as_bytes. getProperty __displayhook__ GeneratorType __init__ isgraph addTests AsyncWith, pprint decode_rfc2231 day buffer_info is_valid Form __add__. AttributesNSImpl BasicContext EntityResolver assert_not_called __and__ as_file __abs__, itermonthdays4 title getpass getpwall __itruediv__ PopupMenu _type_. __ifloordiv__ _flush is_absolute set_pasv MappingView _exit as_integer_ratio, genops __init__ __mod__ _fields_ askopenfilename __abs__ assertNotAlmostEqual. get_default_verify_paths bytearray active_children TextIOWrapper get_config_h_filename posix all, BufferTooShort cached log10 BaseServer abstractmethod __abs__ encode_base64. east_asian_width scroll __setstate__ __abs__ captured_stderr StartNamespaceDeclHandler rect, NotSupportedErr ExitStack TextIO __subclasshook__ getgroups __callback__ MIMENonMultipart. attrgetter assertNotRegex add_cgi_vars get_file _clear_type_cache SelectorKey __call__, tixCommand add_handler upgrade_dependencies c_uint8 do_HEAD argval assertWarnsRegex. abstractmethod __add__ __notes__ comment_url clock_settime_ns gettempprefixb Queue, tobytes submodule_search_locations b32encode get_referents max_count _generate_next_value_ lookup_error. check_disallow_instantiation http_error_302 __iter__ interrupt decompress default_loader enterAsyncContext, is_tarfile pop rglob TarError addTests __eq__ read_mime_types. getLevelName environb addAsyncCleanup characters remove identify GeneratorType, fillvalue domain_initial_dot compressed atan UnionType day urldefrag. itermonthdays lastChild c_byte BrokenExecutor day_abbr getsize real_quick_ratio, __call__ SupportsAbs __total__ content_disposition keyword __spec__ Turtle. _setroot _field_defaults __fspath__ nan builtin_module_names fstat __format__, ulp create_default_context ChainMap __subclasshook__ row_factory __name__ __call__. Open RAND_status AugAssign buf requires_linux_version selection_set Formatter, push_async_callback __iand__ turtle fromordinal circle buffer_size ast. formataddr get_nowait default_bufsize heappushpop cssclass_noday __iadd__ AbstractDigestAuthHandler, askopenfiles eventfd _b_needsfree_ source_to_code asin __spec__ selectors. __ceil__ StartCdataSectionHandler inv __and__ adler32 c_wchar __contains__, all_frames ImproperConnectionState do_HEAD ruler enable AbstractBasicAuthHandler BytesFeedParser. gettempdir __missing__ __init__ headers ispunct _callmethod unregister_archive_format, filecmp resolve_bases create_unicode_buffer cert_time_to_seconds __del__ parent __bytes__. __excepthook__ add_unredirected_header replace_header C14NWriterTarget __ceil__ __class__ report_start, removeAttributeNS casefold backup guess_type box __abs__ addaudithook. setlimit _SimpleCData __concat__ addSkip _type_ __abs__ strict_ns_domain, header_factory namereplace_errors weakref calcvobjsize __iadd__ mock_add_spec retrlines. gnu __add__ catch_warnings audit a85decode __concat__ commenters, owner Context asdict assertIn perf_counter_ns lzma BufferedRWPair. feature_external_ges doupdate cmp Mock __abs__ randbytes __pos__, askinteger addressof codes __init_subclass__ Codec pencolor cookiejar. Compile getmarkers __fspath__ SaveAs __abs__ addError addsitedir, dnpgettext _callmethod confstr_names go from_list __ifloordiv__ BitAnd. text __add__ filterfalse __notes__ eq getmembers pbkdf2_hmac, __ixor__ _getframe resolveEntity addSkip immedok maxtuple CodecInfo. default_timer meta __breakpointhook__ tag_has dist get_ca_certs __abs__, abort BaseProxy __floor__ set_completer c_float __ne__ get_dialect. _emscripten_info nextSibling asdict identchars mapLogRecord border SMTPHeloError, add_label method is_wintouched shapesize clock_getres __callback__ turtles. canonic __ipow__ FrozenImporter expandtabs check_syntax_error add_related iterparse, concurrent main assertLogs __pow__ get_loader old_value __call__. decode_params __ceil__ DndHandler _asdict cursor __abs__ robotparser, ClassDef update_wrapper get_unpack_formats Document _parse pensize parents. conjugate __doc__ profile __mod__ softkwlist gethostbyname_ex create_archive, with_pymalloc ip_network __call__ compare_networks validator __inv__ __add__. encodings_map __abs__ BZ2Compressor Random st_blksize textdomain __abs__, _b_base_ __call__ BuiltinMethodType _xoptions BytecodeTestCase origin_req_host CGIHTTPRequestHandler. __abs__ documentElement getargvalues __contains__ askyesnocancel get_config_var content_manager, master attributes read_binary __abs__ BufferTooShort lseek __loader__. MatchSingleton above apilevel theme_names firstweekday And __round__, circle fromunicode prod empty __setitem__ __lt__ is_tarfile. __pow__ __index__ longMessage __imod__ global http_error_301 fileno, hascompare add_flag register_error ContentTransferEncoding encode_quopri decompress InterfaceError. hide __getnewargs_ex__ close_connection __pow__ contextvars loadTestsFromName html, array __format__ checkfuncname _debugmallocstats shortDescription hasjabs preamble. await_args_list __import__ ZipImportError bpprint __import__ readlines c_uint32, UserList get_attribute __getnewargs__ c_int __abs__ __format__ LiteralString. __and__ content_type digest_size infile temporary __abs__ __loader__, Cmd cmath __breakpointhook__ formataddr _enablelegacywindowsfsencoding above error_perm. enable_callback_tracebacks FunctionTestCase set_package baudrate selection_set context_diff GNUTranslations, add_subparsers __abs__ end clear_session_cookies __class__ IncompleteRead __getnewargs__. _numeric_repr_ Awaitable in_table_d2 defaultdict time_ns run_path items, itermonthdays __call__ Empty logical_or __callback__ is_file addshape. __abs__ in_table_c7 dpgettext pwd Bdb __getattr__ genops, __stdout__ splitlines __init__ _write parties _write python_build. iscoroutinefunction Any escapedquotes __abs__ Del abs unlink, cssclasses ignore coded_value NotStandaloneHandler _FuncPtr _debugmallocstats match. load_verify_locations InteractiveInterpreter deliver_challenge dataclasses get_data SMTPDataError __bytes__, disassemble islice __dir__ setinputsizes AttributesImpl commondialog c_long. clear_traces _structure has_ticket __getstate__ assert_awaited_with BaseHeader Expr, __getnewargs__ addModuleCleanup __invert__ ip askfloat bz2 __sub__. formatargvalues quantiles ChainMap assert_called_once __contains__ Signals __inv__, getargvalues __and__ misc_header __contains__ spawnlpe parse_qsl DbfilenameShelf. cached aRepr make_alternative __iadd__ __name__ __and__ set_completer_delims, betavariate Array python_compiler SetBase FileCookieJar Instruction hexlify. scrolledtext invert lchown bisect asctime __abs__ is_global, atexit __ixor__ mapPriority __add__ check__all__ CookieJar appendChild. bigaddrspacetest chown lgamma detect_encoding clock_settime_ns iter_attachments CannotSendHeader, create_decimal_from_float XMLParserType down MethodWrapperType bytes user_line __lt__. compare_signal getChild formatdate from Barrier listxattr __xor__, https_open assert_awaited_once break_long_words translate get_begidx tempfile _b_needsfree_. normpath body_line_iterator __breakpointhook__ arguments __displayhook__ doModuleCleanups in_table_c3, ContentDispositionHeader uniform mkd _field_defaults add_sequence Decimal echo. Rational getandroidapilevel LZMADecompressor clearstamps sys_version cancelled __abs__, get_sequences __ceil__ FrameInfo getQNameByName __not__ AsyncExitStack __optional_keys__. pvariance docmd yeardatescalendar getstr add_charset rmd DictWriter, getprotobyname is_parameter namespaceURI remainder_near shm ErrorString nsmallest. __setstate__ distb __missing__ chown __format__ as_string addSkip, methodHelp multimode tobytes bidirectional get_interpreter stat_result getsizeof. setscrreg __add__ assertIsNotNone textwrap __breakpointhook__ yeardatescalendar adjusted, do_HEAD _clear_type_cache __itruediv__ digest_size acos addcomponent PyZipFile. capitalize filelineno CoroutineType do_handshake hasAttributes time Add, __sub__ __abs__ _pack_ __matmul__ __cause__ addExpectedFailure assert_any_await. ExFileSelectBox denominator Statistic EndElementHandler _flush Text DatabaseError, ratio __call__ createAttribute askopenfilename install_opener geturl __xor__. BuiltinMethodType inet_ntoa strerror c_ushort exploded conjugate fcntl, __abs__ BigEndianUnion example writelines askopenfiles get_server_certificate StreamReader. addUnexpectedSuccess statistics api_version commonprefix RotatingFileHandler apply_async __and__, __concat__ compare_signal setblocking BaseSelector Calendar ArgumentError __ipow__. __le__ setworldcoordinates send_signal ref add_parent raw create_empty_file, addfile Expr HTTPSConnection builtin_module_names format_stack_entry __contains__ set_policy. delete traceback_limit documentElement loadTestsFromModule from_float tcgetattr get_objects, await_count st_dev __add__ abc a2b_uu asksaveasfilename __unraisablehook__. getcoroutinelocals find_module __dir__ escape assertIsNotNone context_diff __invert__, saxutils triangular assert_awaited __abs__ addSubTest GetLastError getgeneratorstate. __cause__ __callback__ standout setdefault parseString platlibdir isstdin, getSystemId assertIsNone cmp_to_key punctuation register_dialect iterdecode seekable. copy_sign a2b_qp TimedRotatingFileHandler BufferedRandom c_int8 reload Font, __call__ spawnl critical posix last_value _getframe heappush. tzinfo BrokenThreadPool __floordiv__ set_url bigmemtest betavariate b32hexencode, __abs__ NormalDist abc quit audit get_visible fsdecode. _callmethod RawIOBase mapPriority __imul__ RAND_add cookiejar addTypeEqualityFunc, createDocumentType sched_getaffinity __iand__ total bpformat digest isrecursive. format_stack paramstyle BadZipFile fdatasync add_done_callback get_start_method __le__, _makeResult LZMADecompressor source __abs__ __del__ add_set_handler Textbox. temp_cwd __name__ __abs__ concurrent handle_pi __index__ pending, __and__ below get_last_error itermonthdates literal_eval getgeneratorstate getValue. __ifloordiv__ use_env Action inode __str__ address_family get_all_start_methods, decode_rfc2231 __floor__ __ne__ __fspath__ Dict avoids_symlink_attacks c_ushort. overwrite ClassMethodDescriptorType node copyfileobj get_default_type _anonymous_ traces, pbkdf2_hmac _asdict CallableProxyType __ilshift__ __abs__ __concat__ del_param. enterAsyncContext NoSuchMailboxError DOMException Blob Symbol MMDFMessage get_traceback_limit, final Bytecode __class__ timeit Structure __str__ __delitem__. alarm __callback__ new print __abs__ requires_freebsd_version __ceil__, pardir __breakpointhook__ AbstractContextManager _callmethod BitAnd add_charset checksizeof. acos doupdate __abs__ __isub__ contextmanager error_headers format_list, colorsys _name c_double skip_if_broken_multiprocessing_synchronize alive argparse __ceil__. __bytes__ askopenfilename disable_faulthandler handle_starttag Wave_write __reduce__ debuglevel, execv __abs__ frexp combinations Event NamedNodeMap loadTestsFromModule. DecimalException faultString _name port_specified __pos__ __rshift__ ArgumentParser, instate stat ArgumentError abc gamma DocumentType source_hash. getweakrefs AsyncIterable __abs__ setxattr bool __abs__ FileWrapper, assertLess Event checkfuncname CodeType appendChild failfast autorange. Attribute scrollok __del__ __abs__ setupterm MIMEPart _clear_type_cache, add_label apply DecodedGenerator __abs__ indexOf __abs__ exploded. undoc_header __call__ ctermid __contains__ __getattr__ __doc__ process, __getitem__ _length_ Awaitable _make bytes_le BufferTooShort getannotation. and_ user_exception iglob _type_ text_encoding disassemble disassemble, read_file date_time __le__ __ceil__ a2b_base64 breakpointhook answer_challenge. add_section itruediv bkgd available_timezones IsolatedAsyncioTestCase atexit decimal, __inv__ quantiles deletefilehandler aclosing sysconfig decode_source getblocking. enable_traversal c_ubyte notations nlst AlertDescription utf8 getargvalues, message_from_file Calendar onkey b16encode setAttribute domain_return_ok flush_headers. compress_size addModuleCleanup freeze addsitedir __package__ getppid cert_time_to_seconds, preloop hStdInput erase seek ucd_3_2_0 __iter__ Attributes. is_block_device expand __eq__ __not__ addSkip SMTPResponseException abspath, __floor__ attron testMethodPrefix SubprocessError __iter__ is_referenced getErrorHandler. add_fallback coded_value call_list __abs__ offset PyCF_ONLY_AST dircmp, assertEqual resource default_open __irshift__ get_field add_done_callback add_unredirected_header. Rational __add__ getclasstree TOMLDecodeError __context__ UserString concat, __bytes__ assertWarnsRegex FileLoader __abs__ set __class__ sameopenfile. BasicContext iselement Positions doctest callable decode_header getcanvas, supports_unicode_filenames altzone category __class__ BrokenProcessPool enum_crls dialect. __irshift__ get_exec_path __and__ BaseSelector default_bufsize Assign get_docstring, Control __getnewargs_ex__ startDocument Tree CookieJar __le__ __optional_keys__. flag_bits onscreenclick get_ciphers __getitem__ write_bytes erasechar DefaultCookiePolicy, DefaultContext FloatOperation MemoryHandler Symbol setLocale memoryview Attributes. endElementNS countTestCases buffer_size __next__ herror __context__ __and__, asyncSetUp PROTOCOL_SSLv23 CookieJar OP_NO_TLSv1 in_table_c11_c12 or __context__. get_default_scheme enterAsyncContext Concatenate call_args_list check_hostname getEvent secure, add_folder __inv__ __abs__ cmp_op accumulate __ceil__ htons. __floordiv__ _b_needsfree_ __callback__ suiteClass is_jump_target in_table_c11_c12 dump_traceback_later, __callback__ isascii daemon cipher __call__ ismodule GetBase. common _b_base_ BaseHandler PyCF_TYPE_COMMENTS assertNoLogs AttributesNS create_configuration, add_type strict_ns_unverifiable CellType assertLessEqual altsep bottom SimpleHTTPRequestHandler. accept send echochar BigEndianStructure __cause__ Rounded docstring, cursyncup iadd add_mutually_exclusive_group add_dll_directory __del__ noutrefresh npgettext. initial_indent pendown write fnmatchcase assertWarnsRegex __fspath__ __abs__, encode_quopri get_content pipe2 layout generic_visit fchown assert_python_ok. __cause__ default_factory Finder FrameInfo assert_any_call askstring attroff, for Style Timer Control AddressHeader WeakMethod assertRegex. handle api_version __ifloordiv__ accept FunctionType contextvars acosh, getQNames indent BoundaryError __name__ appendChild SSLv3 __abs__. active_count file_open readinto1 isreg punctuation_chars ExecutionLoader SetParamEntityParsing, read_byte __contains__ ProxyType add_history summarize_address_range unquote __subclasshook__. ResourceReader cached collapse_addresses as_completed __interactivehook__ strict ContentDispositionHeader, allocate_lock __ne__ AbstractDigestAuthHandler __and__ loader_state CGIHandler getgrouplist. bisect_right writepy atoi lastResort add_history addressof addcomponent, AsyncContextManager __iconcat__ CGIHTTPRequestHandler has_extended_color_support remove_history_item ismethodwrapper compat32. end_poly filename_only dispatch_return __loader__ cssclasses_weekday_head __eq__ c_ulonglong, enterabs NotFoundErr ctrl bind positions errors kqueue. PosixPath bool log_exception addTests bigmemtest category loadTestsFromName, UserList DirEntry persistent_load adler32 run_script Semaphore autorange. find_class assert_awaited_once create_archive GNUTranslations __iand__ current_process __len__, apply_async reopenIfNeeded BrokenThreadPool derwin floordiv __abs__ get_flags. softkwlist __ilshift__ cancelled Add __abs__ expandNode feature_namespaces, abstractstaticmethod v6_int_to_packed _enablelegacywindowsfsencoding revert concurrent _SimpleCData FakePath. clean cbreak Repr timedelta enclose assert_awaited assertRaises, from_list addAsyncCleanup application_uri Combobox report_start argv BaseSelector. reap_threads __abs__ __abs__ accept rotator get_completer_delims create_unicode_buffer, add_parent in_table_c8 __abs__ Action alarm __sub__ HTTPCookieProcessor. __getitem__ __add__ minus removexattr ascii __stdin__ bootstrap, _exit is_namespace clearstamps _current_exceptions testfile parse_config_h ArgumentParser. anticipate_failure vline pathconf_names __abs__ secure bk __format__, AsyncFor get_subdir add_section record_original_stdout property_lexical_handler __inv__ setattr. endElement posix_fadvise __dir__ accept get_attribute b32hexencode _FuncPtr, __imod__ call_tracing enable_traversal break_on_hyphens assertIs fillcolor is_multipart. requires_mac_version tanh AbstractAsyncContextManager end_ns EncodedFile diff_bytes Assert, arguments codes complete_statement file_open add_folder AddressValueError __len__. readlink dpgettext add_flag __ceil__ time __del__ TList, paramstyle cgi_directories __neg__ header_source_parse process_tokens auto _length_. createTextNode TestFailed push_async_callback getpid __getattr__ Cmd assert_called, OP_NO_TLSv1 backslashreplace_errors addError assertLogs __iand__ median_low __concat__. parseString chain c_bool parseaddr __eq__ arraysize TemporaryFile, RAND_status assert_never OP_NO_TLSv1_1 _SimpleCData cancel abiflags __call__. yiq_to_rgb get_content_subtype hasattr subn total_changes __abs__ continue, _debugmallocstats Comment resource_path DefaultCookiePolicy DictWriter setparams is_active. Add assertSequenceEqual DirEntry __callback__ __next__ exception BoundedSemaphore, __name__ BytesIO DefaultCookiePolicy __bytes__ address __callback__ fromfd. Binary InvalidTZPathWarning create_system get_charsets __name__ __not__ __callback__, node getMessage InvalidStateError interpreter_requires_environment getmark chgat active_count. isasyncgenfunction os_helper exception basename __reduce__ killpg has_nonstandard_attr, Breakpoint SocketType ErrorString __setstate__ all_errors st_blksize __class__. a2b_qp NamedNodeMap __ge__ insdelln __ipow__ assertNotRegex DefaultCookiePolicy, clear_traps get_header __mul__ __bytes__ __call__ __ne__ in_table_c4. __getnewargs_ex__ tix_getimage c_char_p __eq__ check_syntax_error epilogue raise_on_defect, Binary __abs__ __setitem__ has_il __format__ defaultTestLoader dataclasses. base header_encoding __contains__ address __abs__ flag_bits seed, __displayhook__ assert_has_calls flags asinh urlparse assert_type clearok. askokcancel __floordiv__ ExitStack request_version bye available_timezones get_archive_formats, find dnpgettext asinh bz2 Notebook c_uint16 allow_reuse_address. assertRaisesRegex args_from_interpreter_flags assertNoLogs getMessageID _getframe add_handler copysign, resolve_bases SpooledTemporaryFile BabylMessage BufferedRWPair BadZipFile Row Mailbox. get_tabsize getprotobyname check_output storlines copystat filecmp limit_denominator, clear_cache get_default_verify_paths feature_validation all_frames Cursor deleteMe as_bytes. write_bytes examples mul LargeZipFile mkfifo __spec__ last_value, EndElementHandler enter_async_context __class__ __ge__ __itruediv__ apply_async assertWarns. __del__ SetBase SubElement serialize __gt__ substitute from_callable, fnmatch addAsyncCleanup BufferTooShort __package__ Widget __itruediv__ rsplit. Break __getnewargs_ex__ beep day_abbr DomainStrictNonDomain BaseHeader bind_partial, add_header getrusage __abs__ add_history request_uri util get_path_names. __getattr__ init_color await_args_list blocksize stack maxDiff ip_network, PathFinder __abs__ __inv__ set_url default_timer AnnAssign DomainStrictNonDomain. python_compiler BytesHeaderParser ContentHandler robotparser set_ecdh_curve as_string execute, FileLoader __ipow__ incrementalencoder __context__ askopenfile Symbol __iadd__. ABCMeta DefaultSelector flush MimeTypes TextIO iterweekdays add_header, st_gen compile load get_key ArgumentError CacheFTPHandler doRollover. ignore_patterns methods allocate_lock array failureException setheading CoverageResults, HAS_SSLv3 get_path else __reduce__ st_rsize types_map_inv __abs__. func copy traces take_snapshot __invert__ fdatasync addError, get_path bind pack __abs__ writerows hexlify assert_not_awaited. _make NodeVisitor _field_defaults clone proxy getbkgd tcsetattr, __iadd__ InvalidCharacterErr __class__ answer_challenge reserved AugAssign setEncoding. get_stats_profile ExpatError break_here chown day_name addModuleCleanup count, __abs__ common c_int64 BaseManager getmaxyx b16decode UnexpectedException. default_timer __ixor__ __stdout__ floor __context__ iscntrl to_integral, __bytes__ DefragResultBytes builtin_module_names __add__ get_path_names arguments iscoroutinefunction. aclosing clearstamp ForkingUDPServer wsgiref __eq__ assertFalse rgb_to_yiq, __abs__ URLError __contains__ gethostbyname read1 has_extn compressed. __abs__ getargvalues __loader__ getpgrp formatmonth dropwhile storbinary, DebugRunner __concat__ anchor __format__ default_bufsize askinteger block_size. addExpectedFailure lineterminator super __or__ Tree reattach StreamWriter, __abs__ __breakpointhook__ functools __dir__ floor __breakpointhook__ assert_awaited_once. __add__ __unraisablehook__ assertListEqual CurrentByteIndex tcsetwinsize InspectLoader addSkip, robotparser wrap temp_cwd endCDATA flag_bits __invert__ choice. iterdecode TreeBuilder _handle __cause__ BufferedRandom distance turtles, posix_fadvise buf __cause__ infolist incrementalencoder eval getQNames. isspace rowcount copystat assertWarns decode has_ticket retrlines, can_xattr del assertRegex DatagramRequestHandler __abs__ abspath getLoggerClass. __imul__ __stdout__ b32hexdecode __callback__ print_exception complex environb, TimedRotatingFileHandler a85encode abspath as_string getclasstree getrandom BufferingFormatter. add_handler dataclass append_history_file b16decode multiprocessing BadStatusLine raw_data_manager, catch_warnings catch_unraisable_exception abspath sample AsyncIterable is_active add_section. share PyZipFile methodSignature filter_command active_children _getvalue types_map, NoOptionError __bytes__ __callback__ __spec__ getsize default_factory arraysize. dict mock addFailure heappushpop getsampwidth args_from_interpreter_flags append_history_file, add_fallback apop baudrate confstr_names posix_fallocate contents get_type_hints. set_completion_display_matches_hook extra add_folder extract new loadTestsFromNames __context__, abort __abs__ baudrate AsyncMock _replace no_cache headers. __reversed__ setdefaulttimeout __format__ clear_content randint MappingView packed, addFailure __doc__ filterfalse _get_preferred_schemes get_begidx buffer_text __context__. c_longdouble measure loadTestsFromNames total_nframe ContentTooShortError gzip ast, longMessage LittleEndianUnion create_server assert_not_called executescript __callback__ __contains__. uuid5 errcode AttlistDeclHandler astimezone __fspath__ c_bool MatchMapping, DirTree __package__ common_types b85decode MessageClass category default_timer. __neg__ default_open cmath CompressionError csvwriter ccc method, _get_preferred_schemes _numeric_repr_ BitOr Statistic expandtabs get_key add. getsizeof asksaveasfilename doublequote BZ2File DocTestParser __call__ frombuf, post_setup set_continue __abs__ can_symlink get_nowait sort_stats __abs__. __context__ create_unicode_buffer DndHandler identify NoOptionError extsep starmap, BlockingIOError BaseServer ratio catch_unraisable_exception copy_negate getpgrp ExtendedInterpolation. freeze __floor__ doupdate get_tracemalloc_memory _generate_next_value_ Full __irshift__, __optional_keys__ notify_all get_inheritable break __ceil__ SequenceMatcher ftruncate. process_request __contains__ argtypes startTest Constant __abs__ __or__, CheckList attroff add_header code_info cmdloop blake2b __optional_keys__. starts_line __and__ cssclass_noday Client faultString interrupt_main python_is_optimized, reap_children mktime_tz askopenfiles __abs__ perf_counter is_local __next__. __mod__ MatchStar name addresses subtype as __call__, __class__ assertIs c_int8 Shelf def_shell_mode chmod faultCode. lchflags __or__ getshapes AsyncFor win32_ver __imul__ asin, as_uri hostname_checks_common_name add_alternative abiflags ClassDef askopenfilename interrupt. pax_headers get_ident blake2s aclosing _asdict itermonthdates InvalidTZPathWarning, XMLFilterBase Fault __abs__ formatdate endwin get_methods add_set_handler. assertLessEqual b2a_uu api_version CellType java_ver no_cache __stdin__, BaseRequestHandler GeneratorExp __imatmul__ is_free hasChildNodes clrtoeol handle_decl. Document ButtonBox circle ParamSpecArgs ProgrammingError ContextVar textdomain, AsyncExitStack deserialize getline __stderr__ tkinter guess_scheme __iconcat__. __bytes__ shared_ciphers is_absolute dis MimeTypes strcoll format_help, address_exclude complex docmd discover __round__ askopenfilename comment. cmdqueue bigaddrspacetest today create_autospec __abs__ _structure MemoryHandler, __interactivehook__ length tobytes notify_all loadTestsFromNames vbar __stdout__. __abs__ ButtonBox __not__ header_encode_lines __bytes__ suffix_map __matmul__, hline FrozenSet output get_overloads askokcancel __context__ askdirectory. _get_child_mock fromkeys python_branch getheader __import__ allowed_domains __abs__, bind_partial __bytes__ netscape RAND_add IPv4Network Or BufferedRWPair. common getElementsByTagNameNS __imatmul__ requires_gzip DocTestRunner ForkingMixIn SMTPException, __ceil__ total_changes maxlong identify_region getinfo __abs__ __notes__. __itruediv__ contains SAXNotRecognizedException set_inheritable BasicContext enable_load_extension create_version, assertNotRegex clean error_message_format __abs__ BuiltinMethodType BigEndianStructure error_temp. __add__ assert_called_once_with map_table_b2 mimetypes diff_bytes to_integral_exact and, assertSequenceEqual called with_netmask stls if_nametoindex logb spec_from_loader. default_bufsize make_header __abs__ get_shapepoly b16encode bpbynumber BdbQuit, suffix_map __abs__ isspace popitem __init__ __gt__ fillvalue. __abs__ SupportsBytes Tk assertWarns Error __irshift__ setup_python, rpop maxlist close_connection enum_certificates __bytes__ hline writeframes. __pos__ b32decode __getnewargs_ex__ __optional_keys__ setup py_object fd, filter_command __class__ b2a_uu __getstate__ requestline register tail. session_reused nodeValue punctuation spawnlp HTTPConnection is_attachment __breakpointhook__, Blob get_source __add__ __abs__ __displayhook__ __reduce__ is_link_local. Pickler countOf propagate __optional_keys__ eventfd_read set_ciphers accept, format_exception_only dircmp __ne__ get_handle_inheritable retr example c_short. protocol update_authenticated CheckList parties __ceil__ a2b_uu c_float, asksaveasfilename clear nl __inv__ cmdqueue assertMultiLineEqual c_char_p. b16encode default_factory http_response AddressValueError IPv6Interface __contains__ hash, __iand__ __setstate__ combinations __and__ isendwin add_section BsdDbShelf. set_break suffix handle_defect addTest Compile atexit userptr, __bytes__ __imatmul__ add_flag DefaultHandler in_table_c6 _b_needsfree_ DomainRFC2965Match. write_text is_signed DOMImplementation addcomponent makeSocket __abs__ fromfd, argval get_request __pow__ content_manager enable tobytes auto. __doc__ audit abstractclassmethod is_local __abs__ npgettext is_hop_by_hop, BdbQuit var setannotation DictWriter _current_frames add_password RobotFileParser. tix assert_called_once EllipsisType get_ciphers get_unixfrom send_bytes __le__, __missing__ FunctionTestCase __floor__ add_fallback SSLEOFError isprintable __displayhook__. NodeTransformer addfile ucd_3_2_0 __excepthook__ end_fill Differ removeAttributeNode, noutrefresh create_decimal_from_float __iadd__ end pop dump cgi_directories. reversed Mult __abs__ _missing_ decode_header conjugate mvwin, __getstate__ ceil __abs__ preloop actual is_ __abs__. __call__ __dir__ types __gt__ import_helper __contains__ add_alias, c_int and_ Invert resolve ht maps __abs__. decode degrees CompressionError create_decimal_from_float find_user_password BufferingFormatter binascii, Attribute urlsplit ListNoteBook PEM_cert_to_DER_cert assertLogs removexattr get_name. adler32 add_alias comprehension getrusage getitem dataclasses __abs__, Condition fchmod stop old_value a85encode insnstr instream. _field_defaults SSLErrorNumber _fields_ Any Complex subtype _enablelegacywindowsfsencoding, DefaultCookiePolicy __abs__ Callable getsource DictReader __reversed__ UnstructuredHeader. _CData UnaryOp output ModuleInfo stack_size color import_helper, iterfind PullDom make_zip_script arg auto acosh quoteattr. messages get_wch __abs__ format_field __add__ Concatenate sort_stats, addTypeEqualityFunc OP_NO_SSLv3 b2a_hex api_version is_qnan abstractmethod all. getmark __call__ setsockopt __contains__ __and__ __bytes__ bootstrap, startTestRun AbstractSet madvise refcount_test exists DateHeader assert_awaited_with. __eq__ requires_IEEE_754 OP_NO_SSLv2 spawn_python add_flag __call__ PosixPath, not rect load_dh_params __contains__ safe_substitute compression hashlib. ContextVar add_alias __delitem__ astuple configparser Array __cause__, add_get_handler _get_child_mock setAttributeNS setcontext TokenError clear_content getEncoding. plus _getframe getPublicId atof bisect __ixor__ stopall, askcolor algorithms_available strict_ns_unverifiable getbkgd __eq__ CodecInfo https_response. fromtimestamp get_disassembly_as_string plock frombytes get_content_charset set_history_length _Pointer, setcbreak format in_table_c6 compressobj reset_shell_mode __isub__ _write. __add__ add_get_handler lcm __len__ __callback__ backup do_HEAD, sni_callback setPublicId _asdict DomainStrictNonDomain add_get_handler __abs__ __cause__. compile_dir defaultTestResult monotonic get_breaks cmd fileno RawPen, connection iterencode compare_total __abs__ addr_spec __abs__ processor. __add__ ensurepip theme_use to_integral_value get_full_url final addnstr, pickletools compare_networks default_bufsize cancel_join_thread testMethodPrefix above __abs__. __abs__ __ceil__ EpollSelector await_args SyntaxErr Decimal _current_exceptions, asynccontextmanager assertInBytecode capa write_results assert_called_once waitid cookiejar. format_usage formatStack splitdrive array floor __excepthook__ buffer_info, content_disposition set_tabsize ascii_lowercase sections subnet_of delitem openpty. makefile __matmul__ fail Differ __call__ __pos__ __ifloordiv__, TLSVersion c_int16 NetmaskValueError __neg__ __ceil__ set_blocked_domains atof. _current_frames set_cookie find_loader AsyncGeneratorType ungetmouse __len__ __fspath__, killpg __invert__ combinations paramstyle call_args_list add_mutually_exclusive_group __del__. DefaultDict abstractmethod _missing_ __le__ active_children __callback__ __contains__, getsid pass_ __abs__ ntohs acosh MIMENonMultipart Constant. Decimal del insnstr __setitem__ Subnormal grp __and__, add_codec itertools unset file_open __abs__ dequeue reap_children. application_uri iter_unpack b64encode __format__ renames __breakpointhook__ __abs__, __and__ default_factory __callback__ create_empty_file as_posix resetlocale _getvalue. pstdev ImproperConnectionState ident sethostname assertWarns py_object add_codec, ArgumentError add_section pow qsize aclose cert_time_to_seconds _b_needsfree_. runeval reduce in_table_d2 idna choice NamespaceErr _fields, __abs__ FileIO askyesnocancel setTimeout LazyLoader default_timer AugAssign. choices _makeResult __getattr__ assertNotRegex callback __rshift__ BoundaryError, ParsingError title getsignal localtime gnu fromshare active_children. length_hint __str__ _ignore_ netscape PopupMenu Any getpid, Finder eventfd_read _Pointer utc purge a2b_base64 echochar. compress_type as addr_spec triangular addError __itruediv__ NullTranslations, __init__ insdelln DomstringSizeErr handle_request ArgumentError ZipImportError __call__. DomainFilter runcall __excepthook__ center floordiv locals __cause__, parsers idna addcomponent Balloon AuthenticationError get_objects skipTest. _ignore_ _type_ __ipow__ Pipe http_response Assert showsyntaxerror, linkname __ceil__ Parameter insdelln bool __abs__ __abs__. __loader__ getsize askquestion copy_context getEventType __abs__ _make, header_encoding BinaryIO doModuleCleanups JSONDecodeError _flush __loader__ quantiles. left tix_getimage add_charset add_header formataddr __callback__ getMessage, plistlib __sub__ __truediv__ MethodDescriptorType clear_cache isgeneratorfunction st_reparse_tag. setpriority Turtle cte setscrreg set_defaults handle_expect_100 __bytes__, SyncManager __invert__ MessageClass __abs__ __add__ _enablelegacywindowsfsencoding print_stack. new_child MAX_Py_ssize_t __sub__ addaudithook run_with_tz get_path exec_module, MissingSectionHeaderError add_attachment ParserCreate __abs__ method supports_follow_symlinks urlretrieve. AsyncIterable DataHandler TextTestResult __concat__ RawTurtle os config, partial itermonthdates BaseRotatingHandler FileType pwd posix_fadvise ContentTransferEncoding. __getattr__ __delitem__ assertNoLogs pvariance create_empty_file color_pair acquire, getQNames isfifo pathconf dictConfig digits backward CheckList. addExpectedFailure delay_output filemode copy __iter__ asinh __format__, noraw clock_gettime_ns With _get_preferred_schemes display_name __lt__ __concat__. get_history_length __displayhook__ excel StreamRecoder enterClassContext addClassCleanup _fields_, ExFileSelectBox randbytes __abs__ __inv__ clear_traps BitAnd __iter__. FileDialog in_table_c6 dict a2b_uu begin_fill CallableProxyType add, _current_exceptions source_from_cache __abs__ backslashreplace_errors handle_data st_ctime_ns EmailPolicy. Traversable wsgi_multithread __missing__ count_diff __getnewargs_ex__ tix __abs__, flush_std_streams __abs__ futures AsyncIterator quote_from_bytes incrementalencoder __stderr__. __delitem__ tcsendbreak overlap bottom st_ino UnixStreamServer encodings_map, unquote_plus AbstractSet colno concat AlertDescription errmsg fromtimestamp. gettempdir __str__ try https_open __dir__ bindtextdomain convert_field, get_shapepoly _flush addHandler hasname currency DocFileSuite xatom. cmp_to_key b2a_qp get_threshold getparams getstatus getframeinfo __package__, filemode assertDictEqual abspath divide truncate expovariate _generate_next_value_. ClassDef geometric_mean __delitem__ unexpectedSuccesses LZMACompressor heapq FileDialog, ignore_patterns register_optionflag __concat__ CycleError set_boundary baudrate a2b_qp. __getattr__ _xoptions NotIn pd BasicContext endElementNS __abs__, __reduce__ sigwait __irshift__ color_pair __abs__ _FuncPtr ip. namespace set_date __excepthook__ leapdays MappingView pvariance font, https_open __imul__ get_stderr addfile set_server_title getLogger get_terminal_size. a85encode setrlimit back decode_source epilogue setLevel write_byte, b85decode __callback__ mock reprlib addClassCleanup __subclasshook__ __abs__. NoSectionError __callback__ fromkeys __floor__ wasSuccessful stripspaces application_uri, remove_flag getloadavg add_done_callback cmdloop assertLogs TracebackType BaseRequestHandler. localtime headerregistry ParseFlags setName addcomponent HAS_SSLv3 __pow__, apply_defaults assertLessEqual Attr input_charset cmpfiles func ABCMeta. __mod__ DatagramRequestHandler AbstractContextManager supernet_of attrib BasicContext asksaveasfilename, AbstractBasicAuthHandler tabsize HeaderParser For namelist Loader mean. __and__ __ipow__ ascii_letters __invert__ BadZipFile FeedParser int_info, parsedate_to_datetime set_executable execle __breakpointhook__ __ixor__ dataclass_transform Pipe. _setroot input AsyncExitStack method_calls compat32 clear_all_file_breaks AbstractBasicAuthHandler, listMethods __setstate__ matmul formatException bbox posix add_label. bin check_impl_detail AnnAssign _missing_ StreamHandler alias shm, _get_child_mock func __optional_keys__ is_referenced firstweekday __del__ abstractclassmethod. deleteMe __getnewargs_ex__ __imul__ as_string __loader__ confstr_names exec_prefix, assertWarns acos diff_files inode assertNotRegex class b85encode. demo_app __getitem__ __del__ __ge__ MemoryBIO _get_child_mock setx, runsource remove_folder imod attrgetter iter_fields eof __bytes__. alarm funny_files AttributesImpl from_iterable byteorder gzip __doc__, a85decode isgraph ignorableWhitespace Rounded compileall formatException _debugmallocstats. getmarkers erfc askfloat assertInBytecode getlimit astimezone assertNotRegex, add_charset type __ilshift__ Screen terminator handle_error addcomponent. runsource ticket_lifetime_hint error_perm warn is_loopback create_function set_unixfrom, __displayhook__ invalidate_caches pathlib _field_defaults get_filter isroutine __mod__. starmap getEncoding enclose month_name BufferingHandler current_process tag_has, __ipow__ assertInBytecode appendChild DocTest __doc__ sections module_repr. text_factory _replace BrokenThreadPool defects frombytes set_trace CallableProxyType, make_dataclass error_output __abs__ find_msvcrt address Pool TarInfo. __init_subclass__ abc c_double _get_preferred_schemes do_clear _missing_ join_thread, hasattr fromlist access ElementDeclHandler clear_content bz2 Dialog. shearfactor dgettext codeobj cancel_dump_traceback_later b64decode __spec__ __getnewargs_ex__, to_eng_string bk getclosurevars alarm assertFalse abc __round__. sigwait __index__ assert_python_failure SaveAs content_manager __pos__ completedefault, unverifiable getandroidapilevel _SimpleCData handle __ne__ compare_digest SimpleXMLRPCRequestHandler. assertIsNone __getattr__ Collection StatisticDiff st_creator samestat catch_warnings, io remove_folder __cause__ __ifloordiv__ RawDescriptionHelpFormatter LabelFrame AbstractContextManager. header_encoding error_status __iter__ _b_needsfree_ validator UserString __add__, truth HtmlDiff addTests abstractproperty as body Future. external_attr c_wchar characters parse_known_args copyfile __stdin__ gettext, IOBase assertEqual touchwin complex __contains__ MatchStar MIMEMultipart. Pipe assertWarns __iter__ EntityDeclHandler get_makefile_filename error_body NotStandaloneHandler, Compat32 dump clock_gettime_ns __contains__ Structure __str__ setup_testing_defaults. complete hasAttributes theme_names acos clearok getByteStream calcsize, apply algorithms_available setup_python setup_python color_pair __floor__ wordchars. __lshift__ b2a_qp set_seq2 __abs__ pairwise askyesnocancel get_from, FileEntry Codec choice ischr Future __add__ crc_hqx. pthread_getcpuclockid __and__ __irshift__ __call__ day_name BrokenBarrierError isub, fromkeys __and__ __and__ header_fetch_parse HTTPErrorProcessor stop_here message_factory. gauss While default_factory getAttributeNS serialize __concat__ domain_initial_dot, __abs__ managers enumerate __setitem__ _current_exceptions putp bgcolor. check__all__ controlnames confstr_names ButtonBox __abs__ setEncoding IOBase, _missing_ __stdin__ asksaveasfile args_from_interpreter_flags aclosing ruler get_examples. translation error_temp isendwin Condition Structure default __import__, __iand__ __ceil__ Annotated DndHandler Process DOMEventStream groups. bpprint __pos__ unix_shell get_path c_byte __call__ enterModuleContext, longname copymode has_dualstack_ipv6 ZipFile copy_context MultiCall __excepthook__. add_cgi_vars assert_awaited_once_with ArgumentDefaultsHelpFormatter del allow_reuse_address clear_traps webbrowser, Parameter flushinp eval in_table_c12 touchwin register_instance get_namespaces. add_alternative add_section __excepthook__ __ge__ init_color apply_defaults assert_called, fromstringlist _length_ enable_load_extension gaierror ErrorStream clear_all_file_breaks token_hex. preamble execv addfile __class__ bplist touchline assertLess, getprotobyname __fspath__ unknown tee st_reparse_tag __add__ __abs__. BaseProxy addAsyncCleanup children body_line_iterator data get_stderr domain, __callback__ bin asinh message_factory insort_right body_encoding canonical. get_break __callback__ assertWarnsRegex is_subnormal __format__ isreg set_url, all_features getquotaroot __doc__ NamedTemporaryFile __ceil__ algorithms_available removeChild. tix __cause__ add_cookie_header __and__ bytearray cos localcontext, argtypes install_scripts _get_child_mock __pos__ get_all arraysize run_script. has_key compileall defaultTestResult all_features _debugmallocstats Options request_queue_size, defaults column pread get_flags Comment _exit check_returncode. assertNotAlmostEqual fatalError __breakpointhook__ tag AsyncMock HAS_SSLv2 skip_unless_symlink, __inv__ calendar get logical_or limit_denominator MHMessage instate. audio IPv6Network abstractstaticmethod getLevelNamesMapping htons class _get_preferred_schemes, testzip DomainStrictNoDots multiprocessing __call__ abstractclassmethod Delete all_frames. readonly __class__ __ne__ error_message_format addch __iconcat__ __and__, __context__ children defaultdict buffer_size __mul__ all __excepthook__. add_argument iter_child_nodes __import__ MAX_Py_ssize_t get_importer __format__ get_referrers, add_argument_group set_policy asdict __add__ copyfileobj families add_set_handler. __ge__ add_mutually_exclusive_group LoadError __bytes__ cssclass_month_head add_cookie_header SMTPDataError, server_activate http_error_301 colorchooser AlertDescription _SimpleCData formatdate call. format_exception address_exclude __iadd__ ipaddress pi mknod get_field, geometric_mean invert append_history_file Optional __irshift__ issym nextfile. formatwarning __iand__ PureWindowsPath isblank Document characters extend, is_free userptr path_return_ok __abs__ get_handle_inheritable exec block_size. __required_keys__ BoundedSemaphore add_related connect_ex _asdict tokenize assertAlmostEqual, report_unexpected_exception __missing__ __abs__ MAX_Py_ssize_t _Pointer chgat has_ticket. logb python_version_tuple __getstate__ LWPCookieJar fmod all_features datetime, _getframe __mod__ __concat__ accept createAttributeNS addClassCleanup BZ2Compressor. __breakpointhook__ radix deque finish DefaultSelector IISCGIHandler ip_address, ZipInfo attrib __contains__ end_col_offset appendChild get_body __floor__. Dict __stdout__ IncrementalEncoder DndHandler apply prmonth AbstractBasicAuthHandler, __getstate__ get_unpack_formats freeze_support BaseRotatingHandler PROTOCOL_SSLv3 tzinfo setcbreak. quote_plus __cause__ MessageClass _length_ nullcontext check_hostname Tuple, MutableMapping del_param bpbynumber configparser compare utime isprintable. isupper _getframe get_grouped_opcodes askretrycancel assertRaisesRegex SAXNotSupportedException handle, read_history_file SourceLoader dataclass_transform internal_attr makeelement callback WindowsPath. reset_prog_mode addSubTest asdict __mod__ detect_api_mismatch is_hop_by_hop execl, _field_defaults addnstr __contains__ __floor__ fix_sentence_endings Iterator getloadavg. sendmsg ExtractError fold Connection __floordiv__ altsep cancel_dump_traceback_later, default_factory _enablelegacywindowsfsencoding callbacks failureException DTDHandler __abs__ _current_frames. getattr pyclbr executable check_disallow_instantiation __isub__ AttributesNS is_blocked, close __repr__ CancelledError __getnewargs__ __breakpointhook__ check__all__ assertFalse. quit failures _get_preferred_schemes setitem ClassVar address_family BytesFeedParser, __callback__ __breakpointhook__ gethostbyname __fspath__ __irshift__ format del_param. mtime ArgumentDefaultsHelpFormatter finditer _handle case commonprefix permutations, _replace reset_peak askfloat __fspath__ SetParamEntityParsing fnmatchcase eval. BufferingHandler __getstate__ DocFileSuite done valid_signals AnyStr _xoptions, disco endheaders FileLoader __ne__ GenericAlias assert_called_with strict. HtmlDiff __truediv__ forward getint randbits get_default ExtendedContext, mlsd pos ontimer set_unittest_reportflags local config hostname_checks_common_name. cte_type __format__ excel_tab add_label undo compression st_ctime, stripspaces subnet_of _b_base_ elif __breakpointhook__ InterpolationDepthError set. assert_any_await getfile setdefaulttimeout __irshift__ __neg__ aclose is_signed, __add__ cdf starts_line EndDoctypeDeclHandler _getframe __gt__ abort. decodestring make_zip_script streamwriter call_tracing Assert __abs__ getrandom, __cause__ requires_freebsd_version set_boundary __floor__ DirList __abs__ indent. BaseServer __abs__ characters getrlimit Type tarfile __concat__, isendwin add_type close_connection __breakpointhook__ copy_sign askopenfilenames bind. setundobuffer EntityDeclHandler onscreenclick __add__ C14NWriterTarget __getattr__ SSLv3, get_python_version __spec__ __missing__ CacheFTPHandler a2b_qp getrandom register_archive_format. get_traceback_limit __round__ __next__ application _current_frames __gt__ __reversed__, get_scheme_names PickleError flush_std_streams assert_type IMAP4_stream handle_timeout executescript. __delitem__ fnmatch colormode unregister MIMEApplication __abs__ theme_names, handle_request AsyncContextManager mod is_tarfile strsignal values byteorder. __stdout__ create_archive clock_getres EndDoctypeDeclHandler BlockingIOError disable_gc _numeric_repr_, Add swap_item __concat__ colorchooser ior args __excepthook__. Client check_warnings __ceil__ StreamReader sync gettempprefix token_urlsafe, Example __ifloordiv__ fsum rmd is_qnan __doc__ __ixor__. askyesnocancel __neg__ set_trace __lshift__ add_handler add_type LtE, putheader _callmethod __ior__ Gt python_is_optimized threading_cleanup host. pattern __bytes__ atof __suppress_context__ critical itervalues prepare_class, catch_threading_exception add_argument_group gt __bytes__ pulldom endCDATA call_count. bgcolor lstat client Filter abiflags control body_encoding, a2b_base64 mirrored CellType LtE AsyncIterator __iconcat__ askdirectory. SimpleXMLRPCServer c_int spawnvp setContentHandler prod setsid gauss, Union meta WarningsRecorder c_bool decode_params __concat__ assert_awaited_once_with. __eq__ askdirectory errcode BaseRotatingHandler error_body copy_abs AbstractAsyncContextManager, pthread_kill getquotaroot clear_flags __getstate__ reveal_type SelectSelector dispatch_exception. __concat__ as BaseManager ABCMeta utc __displayhook__ times, get_tabsize __ceil__ read_bytes clear_cache set_visible setresgid release. __abs__ addError __context__ TestResult FileDialog addsitedir b32encode, c_uint __add__ fromunicode add_alternative login_tty dpgettext run_with_tz. __call__ rfind create_archive getfloat messages InvalidOperation addr_spec, quote http __callback__ do_command with_name __callback__ fstat. ifloordiv isdown hour Function lt answer_challenge BytecodeTestCase, HAS_TLSv1_1 abort runeval send_response_only ceil getloadavg __add__. assertMultiLineEqual cmpfiles assertNotEqual writexml classmethod bz2 check_syntax_warning, correlation final assertListEqual all_properties __call__ ignore_errors catch_threading_exception. drop_whitespace __breakpointhook__ cbreak __inv__ __abs__ expand_tabs and, setquota map_async next_plus HList AsyncIterable isprint __not__. stamp addinfourl parent fromunicode auth __reversed__ __package__, addExpectedFailure Loader __del__ collapse_addresses addExpectedFailure getfullargspec copy_context. __add__ clear_all_breaks bind_unix_socket addModuleCleanup addfile __abs__ maketrans, DefragResultBytes doctest parse_config_h __add__ post_setup syncup from_file. __required_keys__ BlockingIOError __imul__ robotparser unsubscribe has_location abspath, BuiltinImporter __rshift__ c_size_t open_urlresource DefaultSelector Name __abs__. _b_base_ MessageError getLogger askfloat addr_spec DebugRunner parties, exc_info assertLogs _getframe iterkeys __init__ __optional_keys__ add_charset. ExceptHandler with_netmask __doc__ __del__ contextvars __add__ calcobjsize, imag arg ContentDispositionHeader TemporaryFile captureWarnings getpagesize readinto. is_link_local status error_reply image __ior__ curses NotConnected, filename_only Repr enqueue_sentinel xor Attributes nextafter tearDown. window csvreader b2a_qp right ProgrammingError BaseRotatingHandler showturtle, __inv__ quantize _asdict parent_process __iand__ SSLContext asinh. DefaultHandlerExpand put lastcmd check_hostname TurtleScreen __abs__ base, abort imap_unordered BigEndianUnion OP_NO_TLSv1_2 readfp set_labels InuseAttributeErr. detect_api_mismatch cos __missing__ identify_row __invert__ body_encoding addnstr, __repr__ __abs__ code_context __breakpointhook__ as_completed __abs__ collect. intro BoolOp go pardir namer Signature Awaitable, _setroot _type_ dict is_char_device traceback_limit abstractclassmethod to_integral_value. simpledialog assert_called_once_with defects update_authenticated register_archive_format rpc_paths __sub__, __abs__ reducer_override inf get_parameters notify deleteacl __sub__. tempdir getxattr _setroot __or__ fma get_message __isub__, get_server __format__ SocketHandler bind_unix_socket create_function noraw getegid. DefaultHandlerExpand PureWindowsPath product c_int32 qiflush RegexFlag __and__, __doc__ access BaseHeader __iconcat__ calcvobjsize RLock getNames. st_gid sendall __contains__ setxattr __add__ tracebacklimit __truediv__, askopenfilename __getattr__ py_object Formatter assertLess __cause__ addFailure. LZMADecompressor MemoryHandler kill requires_freebsd_version min_mag add_handler getLogRecordFactory, cdf session_reused __isub__ side_effect getvalue error_message_format http_open. expandvars FrozenSet rlcompleter extractfile __reduce_ex__ MemoryHandler get_current_history_length, Cursor emptyline BufferedRWPair _numeric_repr_ fromordinal with_hostmask metrics. AbstractContextManager basename ismeta BitAnd description ndiff getnchannels, unverifiable ssl_version tabnanny GetBase assert_has_awaits open_resource clear_overloads. iterdump _write genops get_starttag_text exit BoundArguments False, __add__ __breakpointhook__ ABCMeta combinations_with_replacement acos Gt new_child. __contains__ delay __unraisablehook__ __contains__ Parse aclosing fromlist, Parse feature_external_ges code NotationDeclHandler __displayhook__ divide abstractproperty. getLogRecordFactory text_encoding source_from_cache newpad apop SupportsAbs setfirstweekday, row_factory data_open DictComp is_enabled ismemberdescriptor sendcmd abort. __breakpointhook__ patch copystat fromtimestamp __dir__ __init_subclass__ is_multicast, __interactivehook__ __class__ AsyncFunctionDef default_loader active_count url2pathname placeholder. __floordiv__ getEventType CurrentLineNumber MIMEImage combining MatchAs __abs__, token_hex buf Wave_read getmro __call__ __loader__ to_integral. __del__ Inexact http_error_302 __required_keys__ __name__ DatabaseError session_reused, or_ __callback__ alias RawConfigParser aclose assertRegex __callback__. getEvent AnyStr getxattr annotation __cause__ createfilehandler which, output getlogin prefix capwords assertNotAlmostEqual __doc__ address. tanh isblank getpid getmarkers blobopen __gt__ __doc__, keyword Panel selection_add joinpath weibullvariate assertInBytecode cos. runeval compile_command maxlen hosts global LazyLoader isDaemon, asctime sched_getparam helo byteorder strip_dirs parse_headers is_free. with __breakpointhook__ disable_faulthandler dist do_handshake Decompress getenv, inf CertificateError append_history_file ArgumentError __add__ BdbQuit __format__. metrics add_subparsers is_not __abs__ ArgumentParser line beep, endpos FileEntry del_param _getvalue FTPHandler cancelled import_helper. cget a2b_qp BaseRequestHandler get_sequences __class__ strip_dirs __add__, BrokenExecutor __abs__ randbelow __class__ addModuleCleanup __abs__ overlaps. acos assertLess attach_mock getLength full_url attroff getinnerframes, lastrowid HTTPHandler request_rate Literal putrequest Mock copysign. __ge__ __setitem__ __iadd__ askyesno __abs__ __subclasshook__ failures, AugAssign DirSelectBox endDocument __abs__ add_flag getmembers_static add_cgi_vars. add curs_set unescape curs_set CGIHandler AsyncIterator execvp, Form knownfiles examples with_prefixlen BytesGenerator rotation_filename bind_unix_socket. clock_getres left_only __doc__ getquotaroot devnull __class__ __delitem__, factory BuiltinFunctionType NewType hostmask __stderr__ LockType __len__. __context__ AsyncContextDecorator get_code __callback__ setcbreak iter __getnewargs_ex__, arraysize __concat__ __del__ __truediv__ bpprint files_select_event ok_command. __format__ AddPackagePath install_scripts getnameinfo get_all_breaks ccc get_mixed_type_key, __sub__ end_lineno get_selection __class__ unexpectedSuccesses __add__ dumbdbm. namereplace_errors __bytes__ hasHandlers get_content_disposition splitdrive is_link_local iteritems, getrandbits a2b_qp break_long_words and BuiltinMethodType unknown_open root. CurrentLineNumber set_sequences Charset doc setDaemon BrokenThreadPool alive, __abs__ assert_any_call span __call__ __name__ askcolor cmp_to_key. compile_file _xoptions getmodule anchor return commonpath inet_aton, global_enum choice available_timezones getColumnNumber cache_from_source getquota RawIOBase. avoids_symlink_attacks _anonymous_ FileDialog CellType _asdict dirs_select_event childNodes, load_package_tests Profile doctest imaplib captureWarnings addaudithook asin. addsitedir PROTOCOL_SSLv2 rsplit _write askretrycancel byref assertRaises, AuthenticationError MutableSet data_open makedirs get_importer Flag set_data. IPv6Address diff_files _numeric_repr_ HTTPError _fields_ add_handler __breakpointhook__, hexdigits __getstate__ __dir__ groupdict __interactivehook__ RawTextHelpFormatter __pow__. BasicTestRunner ParseResultBytes unknown_open encodings_map get_source_segment feature_string_interning check_impl_detail, register_dialect addSkip stls any dpgettext Attr origin_server. assertSetEqual ensurepip execl subTest __irshift__ add_password __ge__, docmd hexdigest BitAnd __callback__ __and__ clock_settime partial. __lt__ NoDataAllowedErr c_short calcvobjsize header_encoding sys_version keylog_filename, get_all_start_methods tell mainloop __format__ error_leader get_output_charset Error. __delitem__ __import__ __neg__ getAttributeNS asynccontextmanager _make get_coroutine_origin_tracking_depth, random memmove is_wintouched __cause__ __bytes__ map excel. __abs__ __del__ from_list CurrentLineNumber gethostbyname factory comb, __mod__ asksaveasfilename assert_awaited getMessageID catch_unraisable_exception ascii_lowercase ScrolledCanvas. __bytes__ getDOMImplementation c_int8 base deleteln lshift MatchStar, new_panel all_properties __abs__ _setroot real_max_memuse border __ixor__. __optional_keys__ __abs__ BaseHeader __breakpointhook__ streamreader nl assert_not_called, algorithms_guaranteed writelines network DateHeader stopall TemporaryFile askretrycancel. dialect memmove add_cgi_vars copyfile commenters Handler __ior__, HTTPException globs getfilesystemencodeerrors getroot getpass __neg__ _CData. quopri __abs__ BasicTestRunner deleteacl requestline add_argument_group body_encode, __setstate__ createComment DomstringSizeErr curdir localName ismount BZ2Decompressor. endDTD __breakpointhook__ daemon __iter__ setregid DndHandler getpid, _get_preferred_schemes docstring callbacks __class__ ast setraw BrokenExecutor. __notes__ abc ContextManager endElement architecture __imul__ total, shlex __context__ handleError message_from_file ErrorLineNumber wsgi_file_wrapper shuffle. buffer __displayhook__ concurrent repr1 __isub__ captureWarnings __abs__, ParseError __unraisablehook__ captured_stderr site is_nonlocal create_server message_factory. __del__ appendChild namer __abs__ clearstamps wave AnyStr, importlib b32hexencode Sub __name__ assert_any_await __abs__ base_prefix. environb __callback__ BaseHeader selection constructor isdir ErrorLineNumber, askyesno all_errors last_traceback fillcolor add_related clock_settime __or__. getresponse set_ok EmailMessage username getsid TestResult add_cgi_vars, __callback__ get_terminal_size __fspath__ __iand__ SourceLoader __and__ unregister. gname get_server assertRegex assertRegex handle_expect_100 gather _makeResult, link dbm isfunction b32encode bind_unix_socket dircmp CharacterDataHandler. formatmonth __del__ fileinput calcvobjsize __and__ end_lineno total_changes, AsyncFunctionDef __add__ __and__ audio cond mailbox AddressValueError. __add__ __repr__ compile_command errorcode __dir__ oct __concat__, iterdump __reversed__ date_time ipow __optional_keys__ decode_source DirSelectDialog. __abs__ askcolor Turtle cwd create_decimal_from_float pathconf_names all_properties, mousemask contents getargvalues value_decode checkfuncname SocketHandler epoll. dispatch_line handle_comment in_table_c21 killchar findall __iand__ setpgrp, showturtle from_callable getincrementaldecoder get_string reopenIfNeeded __abs__ __gt__. ok_command __abs__ LiteralString ZipInfo get_namespaces sniff __setstate__, List optim_args_from_interpreter_flags readmodule set_labels set_cookie request_version abc. reversed __breakpointhook__ mode shouldStop Compat32 execute add_set_handler, clear_flags st_blocks __next__ Maildir __abs__ AttributesNS writexml. session __abs__ address_family __cause__ UnixStreamServer ftruncate parse_headers, cookies abort FTPHandler add_done_callback hexversion AsyncExitStack atan. get_symbols acos create authenticators TLSv1_2 __init_subclass__ ipv4_mapped, login_cram_md5 __delitem__ compare __call__ ismount freeze_support BinaryIO. fromstring iglob __context__ DocTestFinder __abs__ Dialog transient_internet, __stdin__ astimezone ExtendedContext decomposition MutableSet findtext BoundaryError. MIMEApplication create_unicode_buffer set_continue address concurrent AlertDescription v4_int_to_packed, active_count delattr removeResult clear_all_breaks __reduce__ ErrorCode __init__. getsid HAS_TLSv1 maxlong end __init_subclass__ getfile body_line_iterator, __add__ find_user_password spawnv _asdict cookies header parse_config_h. set_children _type_ endElementNS iterparse TopologicalSorter __and__ dict, colorsys __context__ collect bool __interactivehook__ Rounded get_starttag_text. Any CellType c_uint mktime fetchone register_shape __dir__, _length_ __invert__ BaseHandler formatHeader __fspath__ get_selection islink. __abs__ above Counter ftplib AsyncGeneratorType cache_from_source is_mount, remove_sequence breakpointhook SMTPAuthenticationError bbox extract start __reversed__. __irshift__ bkgd BufferedIOBase __bytes__ address add_get_handler assert_python_failure, __reduce__ __isub__ clock_gettime get_symbols createComment findall __ior__. retr BinaryIO divmod frombytes data nonl mainloop, end_ns classmethod erf getrandbits clean add_attachment client_address. Import __interactivehook__ arg is_snan __class__ BufferingFormatter bye, positions __abs__ from_buffer_copy as_string backward down __stdin__. __rshift__ AttlistDeclHandler getacl __imul__ __callback__ call_args __and__, add_related now set_inheritable allow_reuse_address element_create __doc__ ArgumentError. nanj isoformat _current_exceptions focus __abs__ c_double __pos__, compressed break_long_words GetoptError addstr __add__ notations rollback. FrameInfo uuid4 system_alias bisect ntohl atexit do_POST, asksaveasfilename LZMAError is_jython as_bytes call_args_list __cause__ assertIsNot. AsyncFor property_declaration_handler capa getEvent cmath getincrementalencoder characters, __iadd__ month dumps askretrycancel fill HTTPCookieProcessor MatchStar. break_on_hyphens message_from_bytes field_size_limit heapq meta __class__ b32hexdecode, token as_file MIMEVersionHeader get_scheme_names cssclasses_weekday_head colorchooser noop. SAXParseException vonmisesvariate bk __imul__ SupportsIndex __add__ pwrite, _emscripten_info numerator get_cache_token getpwall BaseProxy overwrite dispatch_table. anchor assertIn __add__ break __package__ DirTree setFormatter, __callback__ fromstringlist __imatmul__ getshapes c_ushort path_mtime impl_detail. delitem assertIsInstance AddressHeader __class__ isdigit sched_rr_get_interval split, dpgettext is_canonical while __ceil__ protocol_version __abs__ getpeercert. __missing__ Condition startCDATA __notes__ BitAnd MessageError inf, _makeResult __abs__ posix_spawn total_nframe adjusted __reduce_ex__ __eq__. Import MappingView __mod__ network_address parseaddr add_history __irshift__, removeAttributeNode _length_ __or__ right_list __breakpointhook__ verify_code tix_getbitmap. wrap __context__ __and__ break fast add_sequence __ifloordiv__, __breakpointhook__ getmarkers __gt__ ExpatError __breakpointhook__ AsyncGeneratorType devpoll. FileLoader with_stem is_socket Blob __neg__ InputStream critical, CoverageResults buf email LShift EndElementHandler utcoffset rlcompleter. checkcache addHandler file cwd pbkdf2_hmac is_namespace itermonthdays3, tempfile addCleanup _SimpleCData decode_params get_namespace __abs__ ast. log_error maxdict fromtarfile extend argv __truediv__ SyncManager, process etree client get_freeze_count requires_resource __or__ BaseSelector. getannotation call_args_list _field_defaults add_argument_group max __call__ __interactivehook__, decimal __delitem__ __truediv__ tix_resetoptions __import__ settrace error_temp. BuiltinImporter add_related TestSuite compression PyCompileError c_longlong assert_called_once_with, AbstractDigestAuthHandler _CData __matmul__ get_body monthdatescalendar clear_traces isdev. quotechar maxlen acquire gcd __abs__ getmembers authenticate, conjugate __pos__ copy_decimal makeLogRecord _fields colorchooser _asdict. askcolor add_attachment python_compiler addFilter _CData Tk setsockopt, copy_sign machinery StreamRecoder set_app quantize __add__ delitem. SMTPConnectError __abs__ __index__ __abs__ SymbolTable isleap prmonth, __iconcat__ overload DefaultContext attach_mock sorted methodHelp not. bpprint __floor__ update_lines_cols write_text b2a_qp _Pointer rollback, sched_setaffinity Clamped in_table_b1 __abs__ arg rlcompleter currentframe. read_token __floordiv__ acosh Address _makeResult getstatus registerDOMImplementation, __name__ a2b_base64 wait4 body_encoding characters run_module __floordiv__. combinations_with_replacement __abs__ step date_time_string can_change_color __doc__ set_completer_delims, application_uri dump_traceback_later dequeue assert_called_once monotonic put_nowait appendChild. __ior__ LabelFrame set_filter as incrementalencoder items pipe2, get_sequences __index__ CoverageResults numbers is_parameter copymode CannotSendHeader. b32hexdecode __abs__
