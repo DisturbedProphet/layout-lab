@@ -19,6 +19,7 @@ const FAMILY_COLORS: Record<string, string> = {
   Alternation: '#6BA8B2',
   Transitional: '#8D94C7',
   Historic: '#C97A82',
+  Experimental: '#B889C4',
   Generated: '#7399C6',
   Personalized: '#D2A86E',
 };

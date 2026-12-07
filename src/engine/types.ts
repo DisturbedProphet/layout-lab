@@ -41,7 +41,7 @@ export interface CorpusCatalogItem {
   file?: string; // present for large static corpora under /corpora/
 }
 
-export type LayoutFamily = 'Modern Roll' | 'Alternation' | 'Transitional' | 'Historic' | 'Generated' | 'Personalized';
+export type LayoutFamily = 'Modern Roll' | 'Alternation' | 'Transitional' | 'Historic' | 'Experimental' | 'Generated' | 'Personalized';
 
 export interface KeyboardLayout {
   id: string;

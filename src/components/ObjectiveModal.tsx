@@ -16,7 +16,8 @@ import {
   MetricWeights,
   WeightProfile,
 } from '../engine/types';
-import { analyzeLayout, DEFAULT_WEIGHTS } from '../engine/analyzer';
+import { analyzeLayout, computeCompositeScore, DEFAULT_WEIGHTS } from '../engine/analyzer';
+import { IDEAL_FINGER_LOAD } from '../engine/geometry';
 import { GradeBadge } from './FathomUI';
 
 interface ObjectiveModalProps {
@@ -107,25 +108,73 @@ export const ObjectiveModal: React.FC<ObjectiveModalProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  // Baseline Balanced ranking so users immediately see who climbs/drops as they drag sliders!
-  const balancedRankMap = useMemo(() => {
-    const scored = layouts
-      .map((l) => ({ id: l.id, score: analyzeLayout(l, geometry, corpus, DEFAULT_WEIGHTS).overallScore }))
-      .sort((a, b) => b.score - a.score);
-    const map = new Map<string, number>();
-    scored.forEach((s, idx) => map.set(s.id, idx + 1));
-    return map;
+  // Precompute geometry/corpus metrics ONCE per (layouts, geometry, corpus) so dragging sliders
+  // re-evaluates only computeCompositeScore (~0.1ms across 300+ layouts instead of 400ms!).
+  const precomputedLayouts = useMemo(() => {
+    return layouts.map((layout) => {
+      const base = analyzeLayout(layout, geometry, corpus, DEFAULT_WEIGHTS);
+      let fingerBalanceError = 0;
+      for (let f = 0; f < 8; f++) {
+        const excess = Math.abs(base.fingerUsage[f] - IDEAL_FINGER_LOAD[f]);
+        fingerBalanceError += excess * (f === 0 || f === 7 ? 1.5 : 1.0) * 0.25;
+      }
+      return {
+        layout,
+        base,
+        scoreInputs: {
+          sfb: base.sfb,
+          sfs: base.sfs,
+          fullScissors: base.fullScissors,
+          halfScissors: base.halfScissors,
+          lsb: base.lsb,
+          redirects: base.redirects,
+          badRedirects: base.badRedirects,
+          inwardRolls: base.inwardRolls,
+          outwardRolls: base.outwardRolls,
+          alternation: base.alternation,
+          travelPerKey: base.travelPerKey,
+          keyEffort: base.keyEffort,
+          homeRow: base.homeRow,
+          pinkyOffHome: base.pinkyOffHome,
+          handImbalance: base.handImbalance,
+          fingerBalanceError,
+          shortcutScore: base.shortcutScore,
+        },
+      };
+    });
   }, [layouts, geometry, corpus]);
 
+  // Baseline Balanced ranking so users immediately see who climbs/drops as they drag sliders!
+  const balancedRankMap = useMemo(() => {
+    const scored = [...precomputedLayouts]
+      .sort((a, b) => (b.base.overallScore - a.base.overallScore) || (b.base.rawScore - a.base.rawScore));
+    const map = new Map<string, number>();
+    scored.forEach((s, idx) => map.set(s.layout.id, idx + 1));
+    return map;
+  }, [precomputedLayouts]);
+
   const liveTop6 = useMemo(() => {
-    return layouts
-      .map((layout) => ({
-        layout,
-        metrics: analyzeLayout(layout, geometry, corpus, draftWeights),
-      }))
+    return precomputedLayouts
+      .map(({ layout, base, scoreInputs }) => {
+        const overallScore = computeCompositeScore(scoreInputs, draftWeights, true);
+        const rawScore = computeCompositeScore(scoreInputs, draftWeights, false);
+        const grade: typeof base.grade =
+          overallScore >= 90 ? 'S+' :
+          overallScore >= 85 ? 'S' :
+          overallScore >= 80 ? 'A+' :
+          overallScore >= 74 ? 'A' :
+          overallScore >= 68 ? 'B+' :
+          overallScore >= 60 ? 'B' :
+          overallScore >= 52 ? 'C' :
+          overallScore >= 42 ? 'D' : 'F';
+        return {
+          layout,
+          metrics: { ...base, overallScore, rawScore, grade },
+        };
+      })
       .sort((a, b) => (b.metrics.overallScore - a.metrics.overallScore) || (b.metrics.rawScore - a.metrics.rawScore))
       .slice(0, 6);
-  }, [layouts, geometry, corpus, draftWeights]);
+  }, [precomputedLayouts, draftWeights]);
 
   const selectedProfile = profiles.find((p) => p.id === selectedId);
 

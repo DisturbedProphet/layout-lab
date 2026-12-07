@@ -10,6 +10,7 @@ import {
   Sparkles,
   Trash2,
   Trophy,
+  Upload,
 } from 'lucide-react';
 import {
   CompiledCorpus,
@@ -90,6 +91,7 @@ export function App() {
   const [selectedLayoutId, setSelectedLayoutId] = useState<string>('graphite');
   const [compareIds, setCompareIds] = useState<string[]>(['graphite', 'recurva']);
   const [showImportModal, setShowImportModal] = useState<boolean>(false);
+  const [importModalTab, setImportModalTab] = useState<'import' | 'builder' | 'archive'>('import');
   const [showCorpusModal, setShowCorpusModal] = useState<boolean>(false);
   const [showObjectiveModal, setShowObjectiveModal] = useState<boolean>(false);
   const [exportLayout, setExportLayout] = useState<KeyboardLayout | null>(null);
@@ -168,6 +170,15 @@ export function App() {
       const exists = prev.some((l) => l.id === layout.id);
       if (exists) return prev.map((l) => (l.id === layout.id ? layout : l));
       return [layout, ...prev];
+    });
+  };
+
+  const handleSaveCustomLayoutsBatch = (incoming: KeyboardLayout[]) => {
+    if (incoming.length === 0) return;
+    setCustomLayouts((prev) => {
+      const existingIds = new Set(prev.map((l) => l.id));
+      const fresh = incoming.filter((l) => !existingIds.has(l.id));
+      return [...fresh, ...prev];
     });
   };
 
@@ -350,6 +361,33 @@ export function App() {
             >
               <BookOpen size={15} style={{ color: page === 'research' ? '#7399C6' : undefined }} />
               <span>Research Atlas</span>
+            </button>
+
+            <div className="sidebar-group">Library</div>
+
+            <button
+              type="button"
+              className="sidebar-nav-item"
+              onClick={() => {
+                setImportModalTab('import');
+                setShowImportModal(true);
+              }}
+            >
+              <Upload size={15} style={{ color: '#6BA8B2' }} />
+              <span>Import Layout</span>
+            </button>
+
+            <button
+              type="button"
+              className="sidebar-nav-item"
+              onClick={() => {
+                setImportModalTab('archive');
+                setShowImportModal(true);
+              }}
+            >
+              <Database size={15} style={{ color: '#D2A86E' }} />
+              <span>AKL Archive</span>
+              <span className="sidebar-badge">1.8k</span>
             </button>
 
             {/* Saved Custom / Forged / Personalized Layouts */}
@@ -561,7 +599,10 @@ export function App() {
                   onInspect={handleInspect}
                   onCompare={handleCompare}
                   onOpenForge={() => setPage('optimize')}
-                  onOpenImport={() => setShowImportModal(true)}
+                  onOpenImport={() => {
+                    setImportModalTab('import');
+                    setShowImportModal(true);
+                  }}
                   customCorpusText={customCorpusText}
                   onApplyCustomCorpus={handleApplyCustomCorpus}
                 />
@@ -685,11 +726,20 @@ export function App() {
       {showImportModal && (
         <ImportModal
           geometry={geometry}
+          corpus={corpus}
+          weights={weights}
+          existingLayouts={allLayouts}
+          initialTab={importModalTab}
           onClose={() => setShowImportModal(false)}
-          onImport={(layout) => {
+          onImport={(layout, inspectAfter = true) => {
             handleSaveCustomLayout(layout);
-            handleInspect(layout.id);
+            if (inspectAfter) handleInspect(layout.id);
             showToast(`Imported "${layout.name}" into your library`);
+          }}
+          onImportBatch={(batch) => {
+            handleSaveCustomLayoutsBatch(batch);
+            if (batch[0]) handleInspect(batch[0].id);
+            showToast(`Batch-imported ${batch.length} custom layouts into your library`);
           }}
         />
       )}

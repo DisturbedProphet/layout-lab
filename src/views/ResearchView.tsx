@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Compass, Cpu, Fingerprint, Hand, Layers } from 'lucide-react';
+import { BookOpen, Compass, Cpu, ExternalLink, Fingerprint, Globe, Hand, Layers } from 'lucide-react';
 import { PageHeader } from '../components/FathomUI';
 
 export const ResearchView: React.FC = () => {
@@ -175,6 +175,100 @@ export const ResearchView: React.FC = () => {
               <strong style={{ color: '#6EB59A' }}>Tabu-Guided Iterated Local Search (ILS):</strong> Evaluates steepest-ascent 2-opt neighborhoods while remembering recently swapped slot pairs in a tabu tenure matrix (with aspiration overrides) and applying double-bridge kicks to escape local basins.
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* AKL Community Ecosystem & Reference Directory */}
+      <div className="glass" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Globe size={16} style={{ color: '#6BA8B2' }} />
+          <div>
+            <div className="section-label">AKL Community Resources, Analyzers &amp; Layout Databases</div>
+            <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+              Layout Lab&apos;s 289 built-in curated layouts and 1,835-layout searchable Community Archive are verified against these open-source AKL databases.
+            </div>
+          </div>
+        </div>
+
+        <div className="grid-3">
+          {[
+            {
+              group: 'Guides & Theory',
+              color: '#6EB59A',
+              links: [
+                { name: 'Keyboard Layout Wiki', url: 'https://layouts.wiki/guides/start/intro/', desc: 'Getting started & layout fundamentals' },
+                { name: 'Keyboard Layouts Doc', url: 'https://docs.google.com/document/d/1W0jhfqJI2ueJ2FNseR4YAFpNfsUM-_FlREHbpNGmC2o', desc: 'In-depth typing & layout theory' },
+                { name: 'Pascal Getreuer’s Alt Guide', url: 'https://getreuer.info/posts/keyboards/alt-layouts/', desc: 'Clear intro to modern alt layouts' },
+                { name: 'DreymaR’s Big Bag', url: 'https://dreymar.colemak.org/', desc: 'Angle-mod, Wide-mod, Extend & Colemak mods' },
+                { name: 'Emulayout', url: 'https://emulayout.github.io/', desc: 'Try cmini & magic layouts in browser' },
+                { name: 'Monkeytype Fingermap', url: 'https://fingermap.monkeytype.com/', desc: 'Inspect bigrams & finger patterns' },
+              ],
+            },
+            {
+              group: 'Analyzers & Databases',
+              color: '#7399C6',
+              links: [
+                { name: 'Apsu / cmini (Database)', url: 'https://github.com/Apsu/cmini', desc: 'AKL Discord analyzer & 4,000+ layout repo' },
+                { name: 'Cmini Browser', url: 'https://cminibrowser.com/', desc: 'Browse cmini layouts on the web' },
+                { name: 'Oxeylyzer & Playground', url: 'https://o-x-e-y.github.io/layouts/playground', desc: 'Rust analyzer & curated layout playground' },
+                { name: 'Cyanophage', url: 'https://cyanophage.github.io/', desc: 'Visual layout database & effort graphs' },
+                { name: 'Keycraft (Split Ergo)', url: 'https://github.com/rbscholtus/keycraft/', desc: 'Split-keyboard analyzer & .klf collection' },
+                { name: 'Keysolve & Genkey', url: 'https://semilin.github.io/genkey', desc: 'Classic Go generator & web analyzer' },
+              ],
+            },
+            {
+              group: 'Generators, Battles & Tools',
+              color: '#D2A86E',
+              links: [
+                { name: 'Keyboard Layout Battles', url: 'https://keyboard-layout-battles.fly.dev/', desc: 'Elo-based crowd-sourced layout evaluator' },
+                { name: 'Mana (Magic Key CLI)', url: 'https://github.com/Zakkkk/mana', desc: 'Analyzer for adaptive magic-key layouts' },
+                { name: 'Algae (Low-SFB CLI)', url: 'https://github.com/ExternalTime/algae', desc: 'Generator focused on minimizing SFBs' },
+                { name: 'Keyrita (Desktop GUI)', url: 'https://github.com/youngbrycecode/Keyrita', desc: 'Desktop layout analyzer GUI' },
+                { name: 'gfruit’s Words Filter', url: 'https://gfruit.github.io/typing/words-filter.html', desc: 'Find words matching specific bigrams/fingers' },
+                { name: 'Shai’s Cleaned iWeb Corpus', url: 'https://colemak.com/pub/corpus/iweb-corpus-samples-cleaned.txt.xz', desc: '90M-word standard English corpus' },
+              ],
+            },
+          ].map((col) => (
+            <div
+              key={col.group}
+              style={{
+                padding: '12px 13px',
+                borderRadius: 13,
+                background: 'var(--bg-well)',
+                border: '1px solid var(--stroke)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 8,
+              }}
+            >
+              <div className="section-label" style={{ color: col.color }}>{col.group}</div>
+              {col.links.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 1,
+                    padding: '6px 8px',
+                    borderRadius: 8,
+                    textDecoration: 'none',
+                    background: 'rgba(255,255,255,0.02)',
+                    border: '1px solid transparent',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, fontSize: 12.5, fontWeight: 600 }}>
+                    <span>{item.name}</span>
+                    <ExternalLink size={11} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
+                  </div>
+                  <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{item.desc}</div>
+                </a>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </>

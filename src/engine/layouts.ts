@@ -1,4 +1,5 @@
 import { KeyboardLayout } from './types';
+import { HARVESTED_CURATED_LAYOUTS } from './harvestedLayouts';
 
 function parseRows(r0: string, r1: string, r2: string): string[] {
   const keys = [...r0.replace(/\s+/g, ''), ...r1.replace(/\s+/g, ''), ...r2.replace(/\s+/g, '')];
@@ -669,6 +670,7 @@ export const BUILTIN_LAYOUTS: KeyboardLayout[] = [
     description:
       'The traditional French national keyboard standard—useful as a historical baseline alongside QWERTY when benchmarking on the French corpus.',
   },
+  ...HARVESTED_CURATED_LAYOUTS,
 ];
 
 export const QWERTY_KEYS = BUILTIN_LAYOUTS[0].keys;

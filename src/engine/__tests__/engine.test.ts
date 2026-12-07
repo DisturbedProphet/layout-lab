@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BUILTIN_LAYOUTS, validateLayoutKeys } from '../layouts';
+import { parseCustomLayoutInput } from '../layoutParser';
 import { GEOMETRIES } from '../geometry';
 import { blendCorpusTexts, getBuiltinCorpus } from '../corpora';
 import {
@@ -34,12 +35,16 @@ import {
 import { KeystrokeSample } from '../types';
 
 describe('Layout Lab Core Engine', () => {
-  it('validates all 44 built-in layouts have unique IDs and 30 unique keys covering a-z', () => {
-    expect(BUILTIN_LAYOUTS.length).toBeGreaterThanOrEqual(44);
+  it('validates all 280+ built-in layouts have unique IDs and 30 unique keys covering a-z', () => {
+    expect(BUILTIN_LAYOUTS.length).toBeGreaterThanOrEqual(280);
     const ids = new Set<string>();
+    const grids = new Set<string>();
     for (const layout of BUILTIN_LAYOUTS) {
       expect(ids.has(layout.id), `Duplicate layout id: ${layout.id}`).toBe(false);
       ids.add(layout.id);
+      const sig = layout.keys.join('');
+      expect(grids.has(sig), `Duplicate 30-key grid on ${layout.name}`).toBe(false);
+      grids.add(sig);
       const check = validateLayoutKeys(layout.keys);
       expect(check.valid, `${layout.name} errors: ${check.errors.join(', ')}`).toBe(true);
     }
@@ -628,4 +633,88 @@ describe('Layout Lab Core Engine', () => {
     );
     expect(superMetrics.sfb).toBeLessThan(whorfProse.sfb);
   }, 20000);
+
+  it('auto-detects and parses custom layouts from cmini JSON, Oxey/DOF JSON, Keycraft .klf, Genkey, Kanata, QMK, and ZMK', () => {
+    const graphite = BUILTIN_LAYOUTS.find((l) => l.id === 'graphite')!;
+    const qwerty = BUILTIN_LAYOUTS[0];
+
+    // 1. Apsu/cmini JSON
+    const cminiKeys: Record<string, { row: number; col: number; finger: string }> = {};
+    graphite.keys.forEach((ch, idx) => {
+      cminiKeys[ch] = { row: Math.floor(idx / 10), col: idx % 10, finger: 'LI' };
+    });
+    const cminiRes = parseCustomLayoutInput(JSON.stringify({ name: 'Graphite Test', keys: cminiKeys }));
+    expect(cminiRes.format).toBe('cmini-json');
+    expect(cminiRes.candidates[0].valid).toBe(true);
+    expect(cminiRes.candidates[0].keys).toEqual(graphite.keys);
+
+    // 2. Oxey Playground JSON
+    const oxeyRes = parseCustomLayoutInput(
+      JSON.stringify({ name: 'QWERTY Oxey', author: 'Sholes', year: 1873, layout: qwerty.keys.join('') })
+    );
+    expect(oxeyRes.format).toBe('oxey-json');
+    expect(oxeyRes.candidates[0].valid).toBe(true);
+    expect(oxeyRes.candidates[0].keys).toEqual(qwerty.keys);
+
+    // 3. Keycraft .klf
+    const klfRes = parseCustomLayoutInput(`
+      # https://example.com
+      rowstag
+      ~ b l d w z ' f o u j ;
+      ~ n r t s g y h a e i ,
+      ~ q x m c v k p , . / ~
+    `);
+    expect(klfRes.format).toBe('keycraft-klf');
+    expect(klfRes.candidates[0].valid).toBe(true);
+    expect(klfRes.candidates[0].keys).toEqual(graphite.keys);
+
+    // 4. Genkey format
+    const genkeyRes = parseCustomLayoutInput(`
+      APT
+      q c d l x z y o u /
+      r s t h k p n e i a
+      w g b m v j f ' , .
+      0 1 2 3 3 4 4 5 6 7
+      0 1 2 3 3 4 4 5 6 7
+      0 1 2 3 3 4 4 5 6 7
+    `);
+    expect(genkeyRes.format).toBe('genkey');
+    expect(genkeyRes.candidates[0].valid).toBe(true);
+    expect(genkeyRes.candidates[0].name).toBe('APT');
+
+    // 5. Kanata (deflayer ...)
+    const kanataRes = parseCustomLayoutInput(
+      `(deflayer base q w e r t y u i o p a s d f g h j k l scln z x c v b n m comm dot slsh)`
+    );
+    expect(kanataRes.format).toBe('kanata');
+    expect(kanataRes.candidates[0].valid).toBe(true);
+    expect(kanataRes.candidates[0].keys).toEqual(qwerty.keys);
+
+    // 6. QMK KC_*
+    const qmkRes = parseCustomLayoutInput(
+      `LAYOUT(KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P, KC_A, KC_S, KC_D, KC_F, KC_G, KC_H, KC_J, KC_K, KC_L, KC_SCLN, KC_Z, KC_X, KC_C, KC_V, KC_B, KC_N, KC_M, KC_COMM, KC_DOT, KC_SLSH)`
+    );
+    expect(qmkRes.format).toBe('qmk');
+    expect(qmkRes.candidates[0].valid).toBe(true);
+    expect(qmkRes.candidates[0].keys).toEqual(qwerty.keys);
+
+    // 7. ZMK &kp
+    const zmkRes = parseCustomLayoutInput(
+      `&kp Q &kp W &kp E &kp R &kp T &kp Y &kp U &kp I &kp O &kp P &kp A &kp S &kp D &kp F &kp G &kp H &kp J &kp K &kp L &kp SEMI &kp Z &kp X &kp C &kp V &kp B &kp N &kp M &kp COMMA &kp DOT &kp FSLH`
+    );
+    expect(zmkRes.format).toBe('zmk');
+    expect(zmkRes.candidates[0].valid).toBe(true);
+    expect(zmkRes.candidates[0].keys).toEqual(qwerty.keys);
+
+    // 8. Batch JSON array
+    const batchRes = parseCustomLayoutInput(
+      JSON.stringify([
+        { name: 'Batch A', keys: qwerty.keys },
+        { name: 'Batch B', keys: graphite.keys },
+      ])
+    );
+    expect(batchRes.format).toBe('batch-json');
+    expect(batchRes.candidates).toHaveLength(2);
+    expect(batchRes.candidates.every((c) => c.valid)).toBe(true);
+  });
 });

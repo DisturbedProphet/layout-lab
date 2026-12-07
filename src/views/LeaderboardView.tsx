@@ -112,6 +112,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
   const [sortDir, setSortDir] = useState<'desc' | 'asc'>('desc');
   const [search, setSearch] = useState('');
   const [familyFilter, setFamilyFilter] = useState<string>('all');
+  const [visibleLimit, setVisibleLimit] = useState<number>(60);
   const [showCustomCorpus, setShowCustomCorpus] = useState(false);
   const [draftCorpus, setDraftCorpus] = useState(customCorpusText);
 
@@ -467,6 +468,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
               { value: 'Modern Roll', label: 'Modern Roll' },
               { value: 'Alternation', label: 'Alternation' },
               { value: 'Transitional', label: 'Transitional' },
+              { value: 'Experimental', label: 'Experimental' },
               { value: 'Historic', label: 'Historic' },
               { value: 'Generated', label: 'Generated' },
               { value: 'Personalized', label: 'Personalized' },
@@ -501,7 +503,7 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
               </tr>
             </thead>
             <tbody>
-              {filteredSorted.map(({ layout, metrics }, idx) => {
+              {filteredSorted.slice(0, visibleLimit).map(({ layout, metrics }, idx) => {
                 const pinIdx = compareIds.indexOf(layout.id);
                 const isPinned = pinIdx >= 0;
                 const activeRank = activeRankById.get(layout.id) ?? idx + 1;
@@ -592,6 +594,30 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
             </tbody>
           </table>
         </div>
+
+        {filteredSorted.length > visibleLimit && (
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', paddingTop: 4 }}>
+            <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
+              Showing top {visibleLimit} of {filteredSorted.length} matching layouts
+            </span>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button
+                type="button"
+                className="glass-btn compact"
+                onClick={() => setVisibleLimit((v) => v + 60)}
+              >
+                Show 60 More
+              </button>
+              <button
+                type="button"
+                className="glass-btn compact"
+                onClick={() => setVisibleLimit(filteredSorted.length)}
+              >
+                Show All ({filteredSorted.length})
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Interactive Pareto Frontier Explorer */}
