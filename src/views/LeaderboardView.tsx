@@ -30,6 +30,7 @@ import {
   RingGauge,
 } from '../components/FathomUI';
 import { ParetoScatter } from '../components/ParetoScatter';
+import { LeaderboardCharts } from '../components/LeaderboardCharts';
 
 type SortKey =
   | 'overallScore'
@@ -619,6 +620,9 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({
           </div>
         )}
       </div>
+
+      {/* Distribution Histogram & Family Range Benchmarks */}
+      <LeaderboardCharts layouts={layouts} metricsById={metricsById} onInspect={onInspect} />
 
       {/* Interactive Pareto Frontier Explorer */}
       <ParetoScatter layouts={layouts} metricsById={metricsById} onInspect={onInspect} />

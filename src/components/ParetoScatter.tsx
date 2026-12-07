@@ -113,8 +113,30 @@ const ParetoScatterInner: React.FC<{
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-          <span style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>X:</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+          {[
+            { label: 'SFB vs Rolls', x: 'sfb' as AxisKey, y: 'inwardRolls' as AxisKey },
+            { label: 'Alt vs Bad Redir', x: 'badRedirects' as AxisKey, y: 'alternation' as AxisKey },
+            { label: 'Effort vs Home', x: 'keyEffort' as AxisKey, y: 'homeRow' as AxisKey },
+            { label: 'Travel vs Score', x: 'travelPerKey' as AxisKey, y: 'overallScore' as AxisKey },
+          ].map((pr) => {
+            const active = xAxis === pr.x && yAxis === pr.y;
+            return (
+              <button
+                key={pr.label}
+                type="button"
+                className={active ? 'glow-btn' : 'glass-btn compact'}
+                style={active ? { padding: '4px 9px', fontSize: 11 } : { fontSize: 11 }}
+                onClick={() => {
+                  setXAxis(pr.x);
+                  setYAxis(pr.y);
+                }}
+              >
+                {pr.label}
+              </button>
+            );
+          })}
+          <span style={{ fontSize: 11, color: 'var(--text-tertiary)', marginLeft: 4 }}>X:</span>
           <select className="glass-select" value={xAxis} onChange={(e) => setXAxis(e.target.value as AxisKey)}>
             {(Object.keys(AXES) as AxisKey[]).map((k) => (
               <option key={k} value={k}>{AXES[k].label}</option>
@@ -164,7 +186,8 @@ const ParetoScatterInner: React.FC<{
             const isPareto = paretoIds.has(p.layout.id);
             const isHover = hoveredId === p.layout.id;
             const color = FAMILY_COLORS[p.layout.family] ?? '#95A4B8';
-            const r = isHover ? 8.2 : isPareto ? 6.5 : 5;
+            const denseCloud = points.length > 80;
+            const r = isHover ? 7.8 : isPareto ? 6.0 : denseCloud ? 3.5 : 5;
             return (
               <g
                 key={p.layout.id}
@@ -173,8 +196,8 @@ const ParetoScatterInner: React.FC<{
                 onMouseLeave={() => setHoveredId(null)}
                 onClick={() => onInspect(p.layout.id)}
               >
-                {isPareto && <circle cx={cx} cy={cy} r={r + 3.5} fill="none" stroke={color} strokeOpacity={0.45} strokeWidth={1.3} />}
-                <circle cx={cx} cy={cy} r={r} fill={color} fillOpacity={isHover ? 1 : 0.85} stroke="#121720" strokeWidth={1.3} />
+                {isPareto && <circle cx={cx} cy={cy} r={r + 3.2} fill="none" stroke={color} strokeOpacity={0.55} strokeWidth={1.3} />}
+                <circle cx={cx} cy={cy} r={r} fill={color} fillOpacity={isHover ? 1 : isPareto ? 0.95 : denseCloud ? 0.55 : 0.85} stroke="#121720" strokeWidth={denseCloud && !isPareto && !isHover ? 0.7 : 1.3} />
                 {(isPareto || isHover || p.layout.id === 'qwerty' || p.layout.id === 'colemak-dh') && (
                   <text
                     x={cx > width - 115 ? cx - r - 5 : cx + r + 5}

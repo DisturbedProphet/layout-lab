@@ -41,6 +41,7 @@ import { HeatmapMode, KeyboardVisualizer } from '../components/KeyboardVisualize
 import { RadarChart } from '../components/RadarChart';
 import { FingerChart } from '../components/FingerChart';
 import { FingerMatrix } from '../components/FingerMatrix';
+import { InspectorCharts } from '../components/InspectorCharts';
 import { GEOMETRY_LIST } from '../engine/geometry';
 import { BUILTIN_CORPUS_TEXTS, getBuiltinCorpus } from '../engine/corpora';
 
@@ -485,6 +486,14 @@ export const InspectorView: React.FC<InspectorViewProps> = ({
           ]}
         />
       </div>
+
+      {/* Trigram Cadence Donut, Per-Finger fSpeed Bottlenecks, and Cross-Hardware/Corpus Charts */}
+      <InspectorCharts
+        layoutName={activeLayout.name}
+        metrics={metrics}
+        crossGeoScores={crossGeoScores}
+        crossCorpusScores={crossCorpusScores}
+      />
 
       {/* Smart Swap Advisor + Hardest/Smoothest Words */}
       <div className="grid-2">

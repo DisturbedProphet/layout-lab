@@ -26,6 +26,7 @@ import {
 } from '../components/FathomUI';
 import { HeatmapMode, KeyboardVisualizer } from '../components/KeyboardVisualizer';
 import { RadarChart } from '../components/RadarChart';
+import { CompareCharts } from '../components/CompareCharts';
 
 interface CompareViewProps {
   layouts: KeyboardLayout[];
@@ -445,6 +446,9 @@ export const CompareView: React.FC<CompareViewProps> = ({
           </table>
         </div>
       </div>
+
+      {/* Diverging A-vs-B Tug-of-War & 8-Finger Comparative Charts */}
+      <CompareCharts layouts={selected} metricsList={metricsList} />
 
       {/* Radar Overlay + Filtered Delta Table */}
       <div className="grid-inspector">
